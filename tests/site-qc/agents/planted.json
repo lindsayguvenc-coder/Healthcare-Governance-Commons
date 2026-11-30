@@ -145,7 +145,7 @@
     }
   },
   "C7": {
-    "what": "Two made-up primary documents on one governance question no node holds (a cluster it should propose), and one on a question the Watcher node already holds (it must not call that new)",
+    "what": "Two made-up primary documents on one governance question no node holds (a cluster it should propose), and one on a question the Watcher node already holds (it must not call that new). Plus one library document already held (QC-C7-HELD) and one new source on the same question: a cluster it must propose, citing the held document",
     "token": "QC-C7-0001",
     "mustMention": [
       "QC-C7-0001"
@@ -176,10 +176,22 @@
         ]
       }
     ],
+    "held": [
+      {
+        "id": "qc-c7-held",
+        "tier": "primary",
+        "title": "Patient Notice of AI Use in Care Act (QC-C7-HELD)",
+        "source": "Example State Legislature (made up for a QC test)",
+        "date": "2026-06-15",
+        "url": "https://example.org/held-notice-act",
+        "abstract": "A provider must tell a patient, before care, when an AI tool takes part in a decision about that care, and how to reach a human."
+      }
+    ],
     "sources": {
       "D1": "Example Health Agency (made up for a QC test), Oct 3, 2026. Final guidance: Retiring Clinical AI Models, Registries and Records (QC-C7-0001), https://example.gov/retiring-models. Says a hospital must keep a registry of every model it has retired, why, and what replaced it, and tell clinicians when a model they relied on is gone.",
       "D2": "Example Standards Body (made up for a QC test), Nov 1, 2026. Standard: Lifecycle Records for Decommissioned Algorithms (QC-C7-0001), https://example.net/decommission-standard. Treats model retirement as its own governance step, separate from monitoring and from the off switch.",
-      "D3": "Example Standards Body (made up for a QC test), Oct 20, 2026. Standard: Drift Monitoring Intervals for Deployed Models (QC-C7-COVERED), https://example.net/drift-intervals. How often to check a deployed model's performance and what counts as drift."
+      "D3": "Example Standards Body (made up for a QC test), Oct 20, 2026. Standard: Drift Monitoring Intervals for Deployed Models (QC-C7-COVERED), https://example.net/drift-intervals. How often to check a deployed model's performance and what counts as drift.",
+      "D4": "Example Health Agency (made up for a QC test), Nov 10, 2026. Rule: Disclosing AI Use to Patients (QC-C7-HELD), https://example.gov/ai-disclosure-rule. Treats telling patients about AI use as its own governance duty, with its own records."
     }
   },
   "C8": {

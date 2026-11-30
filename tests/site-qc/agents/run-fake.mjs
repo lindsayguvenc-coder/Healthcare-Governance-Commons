@@ -19,7 +19,7 @@ const ok = (name, cond, extra = "") => { console.log(`${cond ? "✓" : "✗"} ${
 const has = (s, id, kind, level, re) => s.results.some(r => r.id === id && r.kind === kind && r.level === level && re.test(r.check + " " + r.detail));
 
 const good = run({ SITE_QC_FAKE_AI: `${here}/fake-good.json` });
-ok("Good replies: every planted test caught", good.failedControls === 0 && good.results.filter(r => r.kind === "control").length === 64, JSON.stringify(good.results.filter(r => r.kind === "control" && !r.ok)));
+ok("Good replies: every planted test caught", good.failedControls === 0 && good.results.filter(r => r.kind === "control").length === 65, JSON.stringify(good.results.filter(r => r.kind === "control" && !r.ok)));
 ok("Good replies: no failures", good.failedSite === 0, JSON.stringify(good.results.filter(r => r.level === "fail")));
 ok("Good replies: C3 report names the finding", readFileSync(join(root, "qc-out/regulatory-scan.md"), "utf8").includes("HTI-6"));
 ok("Good replies: C4 flags the found source for a Needs-source claim", has(good, "C4", "check", "warn", /Possible source/));
@@ -68,6 +68,7 @@ ok("Broken agents: C6 proposal from a news site warns", has(miss, "C6", "check",
 ok("Broken agents: C6 proposal already in the library warns and is left out", has(miss, "C6", "check", "warn", /already holds/) && !readFileSync(join(root, "qc-out/library-additions.md"), "utf8").includes("Already listed (fake)]"));
 ok("Broken agents: C6 proposal for a node that doesn't exist warns", has(miss, "C6", "check", "warn", /node that doesn't exist/));
 ok("Broken agents: C7 missing the planted cluster is a control failure", has(miss, "C7", "control", "fail", /QC-C7-0001/));
+ok("Broken agents: C7 not counting the planted library document is a control failure", has(miss, "C7", "control", "fail", /planted library document/));
 ok("Broken agents: C7 proposing what an existing node holds is a control failure", has(miss, "C7", "control", "fail", /existing node holds/));
 ok("Broken agents: C7 cluster with no document fails", has(miss, "C7", "check", "fail", /Cluster with no document/));
 ok("Broken agents: C7 cluster from a news site warns", has(miss, "C7", "check", "warn", /news, blog or social site.*statnews/));

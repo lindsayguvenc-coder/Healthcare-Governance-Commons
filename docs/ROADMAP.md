@@ -166,13 +166,36 @@ Updated Nov 23: C3, C4, the forming scan (C7) and review queue triage (C8, on it
       Planted test QC-C7-0001: two made-up primary documents on model
       retirement (a cluster it should propose) and one on drift intervals,
       which the Watcher node already holds (it must not call that new).
+      Nov 30, after its first real run missed consent and disclosure (it
+      found only summaries of the state laws): the primary library documents
+      tagged to Forming Territory now go in as already held, each counting as
+      one document toward a cluster (marked "in the library" in the report),
+      and when it finds only a summary it searches the issuer's own site for
+      the original. Planted test QC-C7-HELD: one held document plus one new
+      source on patient notice; it must propose that cluster citing the held
+      one. Not done: web fetch (reading pages in full), held back on cost.
+      Still open: dismissed clusters can come back, since nothing records a no.
       Decided Nov 17: a separate agent from C6 (library additions). Future
       possibility: start from the list C6 saved of what it read that week.
       Done Nov 27 (docs/new-agent-checklist.md): a row in the Site QC
       crosswalk Sheet (it replaced the old G1 roadmap row), the agent in the
       Agent Fleet QC page's Commons upkeep set (v2).
-      Still to do: a real run with the temporary key (about 2 calls and up to
-      12 searches a month), then a month in quiet mode before on.
+      Done Nov 30: the first real run with a temporary key (2 calls, 12
+      searches, about 250k input tokens; planted test found). Still to do: a
+      temporary-key run of the Nov 30 change (PR #88), then a month in quiet
+      mode before on.
+- [ ] **On hold: model retirement and decommissioning** (from the first real
+      C7 run, Nov 30, `docs/forming-scan/2026-11-30.md`, PR #87). Lindsay
+      agrees with the question, but only the retirement and decommissioning
+      half (change notification stays with vendor-risk). No node until the
+      evidence is ready: the first run's documents were read only in part
+      (FDA discussion paper, CNIL/HAS guide) or were weak for this question
+      (a preprint on research reproducibility, CHAI slide headings).
+      **Test case** for recording C7 outcomes (held, dismissed, accepted),
+      not built yet: a held cluster should come back as it gains evidence,
+      showing what's new since the last scan, not be re-proposed from scratch
+      or dropped. The CHAI playbooks are already in the library, so after
+      PR #88 they may count as one of its two documents.
 - [ ] **Review queue triage.** The queue exists (node page buttons → private
       Intake tab, approve or reject). Built Nov 23 as **C8** in
       `scripts/site-agents.mjs`, **on its planted test file only**: it

@@ -222,6 +222,29 @@
       "url": "https://example.net/decommission-standard"
      }
     ]
+   },
+   {
+    "working_name": "Patient notice of AI use",
+    "question": "When must a patient be told AI took part in their care?",
+    "forming_component": "Consent and disclosure",
+    "closest_nodes": [
+     "stop"
+    ],
+    "why_not_existing": "No node holds telling the patient (QC-C7-HELD).",
+    "evidence": [
+     {
+      "title": "Patient Notice of AI Use in Care Act (QC-C7-HELD)",
+      "issuer": "Example State Legislature",
+      "date": "2026-06",
+      "url": "https://example.org/held-notice-act"
+     },
+     {
+      "title": "Disclosing AI Use to Patients (QC-C7-HELD)",
+      "issuer": "Example Health Agency",
+      "date": "2026-11",
+      "url": "https://example.gov/ai-disclosure-rule"
+     }
+    ]
    }
   ],
   "covered": [
