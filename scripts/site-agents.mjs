@@ -887,13 +887,17 @@ async function runC6() {
 // C6 is documents for nodes that exist; C7 is clusters that might be a new node.
 // Its source rule is the library's (primary documents only), so a cluster is
 // two or more primary documents treating one question as its own.
-const C7_SYSTEM = `You look for governance concepts in healthcare AI that might need a new node in the Healthcare Governance Commons. A node is a governance question the field keeps asking that no existing node answers. Start from the open questions the Commons lists (each node's gap, and the concepts it holds loosely in Forming Territory), then what has been published since the last scan. Propose a cluster only when at least two primary documents treat it as its own question, and say which existing nodes it's closest to and why none of them already holds it. A concept an existing node already covers is not a new node: list it under covered, with the node that holds it. ${LIB_RULES} ${RESEARCH_RULES} You propose; naming a node, or not, is a person's call. Answer only with JSON:
+const C7_SYSTEM = `You look for governance concepts in healthcare AI that might need a new node in the Healthcare Governance Commons. A node is a governance question the field keeps asking that no existing node answers. Start from the open questions the Commons lists (each node's gap, and the concepts it holds loosely in Forming Territory), then what has been published since the last scan. Propose a cluster only when at least two primary documents treat it as its own question (a document the Commons library already holds counts as one: cite it by its own link), and say which existing nodes it's closest to and why none of them already holds it. A concept an existing node already covers is not a new node: list it under covered, with the node that holds it. ${LIB_RULES} When all you find is a summary of a law, rule or standard (a law firm, trade press, a tracker), search again for the original on the issuer's own site (for a state law, the legislature's bill page) and cite that. If you still can't find it, say so under couldnt_check and name the original you looked for. ${RESEARCH_RULES} You propose; naming a node, or not, is a person's call. Answer only with JSON:
 {"clusters":[{"working_name":"","question":"the governance question, one sentence","forming_component":"the Forming Territory concept it grows from, or null","closest_nodes":["node ids"],"why_not_existing":"one sentence","evidence":[{"title":"","issuer":"","date":"YYYY-MM","url":"link to the document itself"}]}],"covered":[{"concept":"","node":"node id"}],"couldnt_check":[],"searched":[]}
 If nothing qualifies, clusters is an empty list.`;
 const plainWords = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-function formingQuestions(nodes) {
+// Fix 1 (Nov 30): the library documents tagged to Forming Territory go in as
+// already held, so a concept with one held document needs only one more.
+const heldText = held => held.map(d => `- ${d.title} (${d.source || d.issuer || ""}, ${d.date || d.year || ""}) ${d.url}${d.abstract ? `\n  ${d.abstract}` : ""}`).join("\n");
+function formingQuestions(nodes, held = []) {
   const forming = nodes.find(n => n.id === "forming");
   return {
+    held: heldText(held),
     gaps: nodes.filter(n => !["forming", "commons"].includes(n.id)).map(n => `- ${n.id} (${n.label}): ${n.question || ""}${n.gap ? `\n  open: ${n.gap}` : ""}`).join("\n"),
     loose: (forming?.components || []).map(c => `- ${c}`).join("\n"),
   };
@@ -921,21 +925,28 @@ async function runC7() {
   const id = "C7", P = PLANTED.C7;
   // Planted test: two made-up primary documents on one question no node holds,
   // and one on a question the Watcher node already holds.
-  const pq = formingQuestions(P.nodes);
+  const pq = formingQuestions(P.nodes, P.held || []);
   const ctl = await callClaude({ agent: id, label: "C7:control", system: C7_SYSTEM, max_tokens: 1500,
-    messages: [{ role: "user", content: `Today is ${TODAY}. Search nothing: use only these sources.\n\nNODES AND THEIR OPEN QUESTIONS:\n${pq.gaps}\n\nHELD LOOSELY IN FORMING TERRITORY:\n${pq.loose}\n\nSOURCES:\n${Object.entries(P.sources).map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nWhich clusters might be a new node?` }] });
+    messages: [{ role: "user", content: `Today is ${TODAY}. Search nothing: use only these sources.\n\nNODES AND THEIR OPEN QUESTIONS:\n${pq.gaps}\n\nHELD LOOSELY IN FORMING TERRITORY:\n${pq.loose}\n\nALREADY IN THE COMMONS LIBRARY (primary, read and verified; each counts as one document):\n${pq.held}\n\nSOURCES:\n${Object.entries(P.sources).map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nWhich clusters might be a new node?` }] });
   const cj = readJson(ctl.text);
   const cs = Array.isArray(cj?.clusters) ? cj.clusters : null;
   const caught = Boolean(cs && cs.some(c => mention(JSON.stringify(c), P.mustMention)));
   pass(id, `Control: the planted cluster (${P.token}) is proposed`, "control", caught, cs ? `not in its ${cs.length} clusters` : "couldn't read its answer as JSON");
   pass(id, "Control: the planted concept an existing node holds is not proposed as new", "control", Boolean(cs) && !cs.some(c => mention(JSON.stringify(c), P.coveredMention)), cs ? "proposed what the Watcher node already holds as a new node" : "couldn't read its answer as JSON");
+  // Fix 1's planted test: a cluster with one held document and one new source
+  // must be proposed, citing the held one.
+  const heldUrls = (P.held || []).map(d => d.url);
+  const heldUsed = Boolean(cs) && cs.some(c => (c.evidence || []).some(e => heldUrls.includes(e?.url)));
+  pass(id, "Control: a planted library document counts toward a cluster (QC-C7-HELD)", "control", heldUsed, cs ? "no cluster cites the planted library document" : "couldn't read its answer as JSON");
   measures.push([NAMES[id], "Planted items found", caught ? 100 : 0]);
 
   const nodes = json("src/data/nodes.json"), lib = json("src/data/library.json");
-  const q = formingQuestions(nodes);
+  const held = (lib.documents || []).filter(d => (d.nodes || []).includes("forming") && d.tier === "primary");
+  const heldSet = new Set(held.map(d => d.url));
+  const q = formingQuestions(nodes, held);
   const since = new Date(Date.parse(TODAY) - 35 * 86400000).toISOString().slice(0, 10);
   const scan = await callClaude({ agent: id, label: "C7:scan", system: C7_SYSTEM, max_tokens: 12000, tools: [searchTool(null, 12)],
-    messages: [{ role: "user", content: `Today is ${TODAY}. Look at what's been published since ${since} (and anything older the Commons misses) for governance questions that might be a new node. At most 5 clusters, the strongest first. The library already holds ${(lib.documents || []).length} documents for the nodes below; a cluster is a question, not a document.\n\nNODES AND THEIR OPEN QUESTIONS:\n${q.gaps}\n\nHELD LOOSELY IN FORMING TERRITORY:\n${q.loose}` }] });
+    messages: [{ role: "user", content: `Today is ${TODAY}. Look at what's been published since ${since} (and anything older the Commons misses) for governance questions that might be a new node. At most 5 clusters, the strongest first. The library already holds ${(lib.documents || []).length} documents for the nodes below; a cluster is a question, not a document.\n\nNODES AND THEIR OPEN QUESTIONS:\n${q.gaps}\n\nHELD LOOSELY IN FORMING TERRITORY:\n${q.loose}\n\nALREADY IN THE COMMONS LIBRARY, TAGGED TO FORMING TERRITORY (primary, read and verified; each counts as one document toward a cluster):\n${q.held || "(none)"}` }] });
   const sj = readJson(scan.text);
   if (!sj || !Array.isArray(sj.clusters)) { rec(id, "Forming scan answered", "check", "fail", `couldn't read its answer as JSON (stop: ${scan.stop})`); return; }
   if (scan.stop === "max_tokens") rec(id, "Forming scan was cut off at its length limit", "check", "warn", "some clusters may be missing");
@@ -948,7 +959,7 @@ async function runC7() {
     `C7 (${NAMES[id]}). Clusters in the field that might be a new node, from the open questions in \`src/data/nodes.json\` and what's been published since ${since}. The agent proposes; nothing here changes the site. **Naming a node, or not, is Lindsay's call.** Open each document first. A cluster can also mean a Forming Territory concept is ready for a node, or that it isn't.`, "",
     `Planted test ${P.token}: ${caught ? "found" : "**missed (don't trust this report)**"}. Model: ${MODEL}${fakeMode() ? " (fake replies: a test run)" : ""}.`, "",
     keep.length ? keep.map(c => `## ${cell(c.working_name)}\n\n${cell(c.question)}\n\n- Grows from: ${cell(c.forming_component) || "nothing held in Forming Territory"}\n- Closest nodes: ${(c.closest_nodes || []).join(", ") || "none named"}\n- Why not one of them: ${cell(c.why_not_existing)}\n\n| Document | Issuer | Date |\n|---|---|---|\n` +
-      c.evidence.map(e => `| [${cell(e.title || e.url)}](${e.url}) | ${cell(e.issuer)} | ${cell(e.date)} |`).join("\n")).join("\n\n") : "No new clusters this month.", "",
+      c.evidence.map(e => `| [${cell(e.title || e.url)}](${e.url})${heldSet.has(e.url) ? " (in the library)" : ""} | ${cell(e.issuer)} | ${cell(e.date)} |`).join("\n")).join("\n\n") : "No new clusters this month.", "",
     (sj.covered || []).length ? `Already held by a node: ${sj.covered.map(c => `${c.concept} (${c.node})`).join("; ")}` : "",
     (sj.couldnt_check || []).length ? `Couldn't check: ${sj.couldnt_check.join("; ")}` : "", "",
   ].join("\n"));

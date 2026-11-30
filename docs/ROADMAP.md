@@ -166,6 +166,15 @@ Updated Nov 23: C3, C4, the forming scan (C7) and review queue triage (C8, on it
       Planted test QC-C7-0001: two made-up primary documents on model
       retirement (a cluster it should propose) and one on drift intervals,
       which the Watcher node already holds (it must not call that new).
+      Nov 30, after its first real run missed consent and disclosure (it
+      found only summaries of the state laws): the primary library documents
+      tagged to Forming Territory now go in as already held, each counting as
+      one document toward a cluster (marked "in the library" in the report),
+      and when it finds only a summary it searches the issuer's own site for
+      the original. Planted test QC-C7-HELD: one held document plus one new
+      source on patient notice; it must propose that cluster citing the held
+      one. Not done: web fetch (reading pages in full), held back on cost.
+      Still open: dismissed clusters can come back, since nothing records a no.
       Decided Nov 17: a separate agent from C6 (library additions). Future
       possibility: start from the list C6 saved of what it read that week.
       Done Nov 27 (docs/new-agent-checklist.md): a row in the Site QC
