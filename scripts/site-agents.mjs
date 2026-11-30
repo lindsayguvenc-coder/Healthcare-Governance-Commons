@@ -926,7 +926,7 @@ async function runC7() {
   // Planted test: two made-up primary documents on one question no node holds,
   // and one on a question the Watcher node already holds.
   const pq = formingQuestions(P.nodes, P.held || []);
-  const ctl = await callClaude({ agent: id, label: "C7:control", system: C7_SYSTEM, max_tokens: 1500,
+  const ctl = await callClaude({ agent: id, label: "C7:control", system: C7_SYSTEM, max_tokens: 3000,
     messages: [{ role: "user", content: `Today is ${TODAY}. Search nothing: use only these sources.\n\nNODES AND THEIR OPEN QUESTIONS:\n${pq.gaps}\n\nHELD LOOSELY IN FORMING TERRITORY:\n${pq.loose}\n\nALREADY IN THE COMMONS LIBRARY (primary, read and verified; each counts as one document):\n${pq.held}\n\nSOURCES:\n${Object.entries(P.sources).map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nWhich clusters might be a new node?` }] });
   const cj = readJson(ctl.text);
   const cs = Array.isArray(cj?.clusters) ? cj.clusters : null;
