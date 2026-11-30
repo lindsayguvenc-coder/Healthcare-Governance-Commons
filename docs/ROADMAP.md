@@ -180,8 +180,22 @@ Updated Nov 23: C3, C4, the forming scan (C7) and review queue triage (C8, on it
       Done Nov 27 (docs/new-agent-checklist.md): a row in the Site QC
       crosswalk Sheet (it replaced the old G1 roadmap row), the agent in the
       Agent Fleet QC page's Commons upkeep set (v2).
-      Still to do: a real run with the temporary key (about 2 calls and up to
-      12 searches a month), then a month in quiet mode before on.
+      Done Nov 30: the first real run with a temporary key (2 calls, 12
+      searches, about 250k input tokens; planted test found). Still to do: a
+      temporary-key run of the Nov 30 change (PR #88), then a month in quiet
+      mode before on.
+- [ ] **On hold: model retirement and decommissioning** (from the first real
+      C7 run, Nov 30, `docs/forming-scan/2026-11-30.md`, PR #87). Lindsay
+      agrees with the question, but only the retirement and decommissioning
+      half (change notification stays with vendor-risk). No node until the
+      evidence is ready: the first run's documents were read only in part
+      (FDA discussion paper, CNIL/HAS guide) or were weak for this question
+      (a preprint on research reproducibility, CHAI slide headings).
+      **Test case** for recording C7 outcomes (held, dismissed, accepted),
+      not built yet: a held cluster should come back as it gains evidence,
+      showing what's new since the last scan, not be re-proposed from scratch
+      or dropped. The CHAI playbooks are already in the library, so after
+      PR #88 they may count as one of its two documents.
 - [ ] **Review queue triage.** The queue exists (node page buttons → private
       Intake tab, approve or reject). Built Nov 23 as **C8** in
       `scripts/site-agents.mjs`, **on its planted test file only**: it
