@@ -1,4 +1,8 @@
 name: Site QC agents
+# The mode goes in each run's title, so the Actions list shows quiet and off
+# runs for what they are: a green check on a quiet or off run means it ran,
+# not that everything passed.
+run-name: "Site QC agents · ${{ (vars.SITE_QC_AGENTS || vars.SITE_QC_MODE || 'off') == 'on' && 'on' || (vars.SITE_QC_AGENTS || vars.SITE_QC_MODE || 'off') == 'quiet' && 'QUIET: results on this page only, no issue, no email' || 'OFF: nothing checked' }}${{ inputs.fake != '' && format(' · fake replies ({0})', inputs.fake) || '' }}${{ inputs.key_check == 'yes' && ' · key check only' || '' }}${{ inputs.pages_only == 'yes' && ' · library pages only' || '' }}"
 
 # Batch 4 of the Site QC crosswalk (scripts/site-agents.mjs): the AI agents.
 #   C3 Regulatory scan, weekly. In "on" mode, findings come as a pull request

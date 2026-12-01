@@ -13,6 +13,10 @@ New repository variable** (or tap an existing one to change it).
 | **Quiet** | `SITE_QC_MODE` = `quiet` | Every check runs and the log is kept. Results show on the run's own page in the Actions tab. No issue, no email, and the run doesn't go red. For burn-in. |
 | **On** | `SITE_QC_MODE` = `on` | Failures open or update one GitHub issue per workflow, which emails you. It closes itself when a run passes. |
 
+Each run's title in the Actions list says its mode (`· on`, `· QUIET: …`,
+`· OFF: nothing checked`), because GitHub shows a green check for any run that
+finished. On a quiet or off run, green means it ran, not that everything passed.
+
 ## Finer controls
 
 | Variable | Values | Does |
