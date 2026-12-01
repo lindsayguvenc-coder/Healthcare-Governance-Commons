@@ -30,7 +30,8 @@ run-name: "Site QC agents · ${{ (vars.SITE_QC_AGENTS || vars.SITE_QC_MODE || 'o
 
 on:
   schedule:
-    - cron: "47 15 * * 1"   # Mondays 15:47 UTC = 7:47 AM Pacific: C3, S2, C5 and C6, before the Monday review
+    - cron: "47 15 * * 0"   # Sundays 15:47 UTC = 7:47 AM Pacific: C3, S2, C5 and C6. Sunday, not Monday: GitHub has been starting
+                            # scheduled runs 6-14 hours late, so a Sunday start is still done before the Monday review (Dec 1, 2026)
     - cron: "53 15 1 * *"   # the 1st of each month, 15:53 UTC: C4 and C7
   workflow_dispatch:
     inputs:
@@ -56,7 +57,7 @@ permissions:
 jobs:
   agents:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45   # Mondays now run C3, S2, C5 and C6 together (the 1st: C4 and C7, shorter)
+    timeout-minutes: 45   # Sundays now run C3, S2, C5 and C6 together (the 1st: C4 and C7, shorter)
     env:
       MODE: ${{ vars.SITE_QC_AGENTS || vars.SITE_QC_MODE || 'off' }}
       SITE_QC_SKIP: ${{ vars.SITE_QC_SKIP }}

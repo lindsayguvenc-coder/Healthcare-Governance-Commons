@@ -22,7 +22,7 @@ finished. On a quiet or off run, green means it ran, not that everything passed.
 | Variable | Values | Does |
 |---|---|---|
 | `SITE_QC_DAILY` | off, quiet, on | Overrides `SITE_QC_MODE` for the daily site health check only. |
-| `SITE_QC_WEEKLY` | off, quiet, on | Overrides it for the Monday weekly checks only. |
+| `SITE_QC_WEEKLY` | off, quiet, on | Overrides it for the weekly checks only (Sundays). |
 | `SITE_QC_AGENTS` | off, quiet, on | Overrides it for the AI agents only (C3, C4, S2, C5, C6, C7: `.github/workflows/site-agents.yml`). These spend money, so they get their own switch. |
 | `SITE_QC_AGENT_MODEL` | a model id | The model the agents use. Unset: claude-sonnet-5-5, the same as the site's tools. |
 | `SITE_QC_SKIP` | check ids, comma-separated, e.g. `N3,F3` | Leaves those checks out of every run; the run says they were skipped. Ids are in the Site QC crosswalk Sheet. Agents too: `C3`, `C4`, `S2`, `C5`, `C6`, `C7`, `C8`. C8 (review queue triage) has no schedule and isn't under `SITE_QC_AGENTS`: it runs only when named (`--only C8`), and reads only its planted test file whatever it's given (its hard stop). No variable points it at real submissions. |
