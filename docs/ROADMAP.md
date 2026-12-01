@@ -51,7 +51,7 @@ she approves, decides, and stops. Nothing an agent finds goes live without her.
       clean (C3 regulatory.json, C5/C6 library.json, C4 checks claims and
       never writes, the forming scan proposes new nodes). Both lanes propose
       only, as pull requests; neither edits a data file.
-      - **Lane 1, C5 versions (weekly, Mondays with C3 and S2).** Every
+      - **Lane 1, C5 versions (weekly, Sundays with C3 and S2).** Every
         `library.json` entry and `toolbox.json` outside link, for a newer
         version, final release, next annual edition, published version of a
         preprint, or a page that says it moved. Drafts every week (5 now,
@@ -81,7 +81,7 @@ she approves, decides, and stops. Nothing an agent finds goes live without her.
         3. *Word pattern* (#77), kept underneath.
         Planted tests: QC-C5T-0001 (layer 1, code only, free) and the
         reader's rotating banner (seed in the report).
-      - **Lane 2, C6 additions (weekly, Mondays; decided Nov 17: the field
+      - **Lane 2, C6 additions (weekly, Sundays (moved from Mondays Dec 1, runs start late); decided Nov 17: the field
         moves fast, so better reasonably up to date).** Documents that
         meet `docs/library-criteria.md` and aren't in the library yet, by
         node. Code flags anything with no link, already in the library, on a

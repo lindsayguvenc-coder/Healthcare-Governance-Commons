@@ -1,4 +1,8 @@
 name: Site checks (weekly)
+# The mode goes in each run's title, so the Actions list shows quiet and off
+# runs for what they are: a green check on a quiet or off run means it ran,
+# not that everything passed.
+run-name: "Site checks (weekly) · ${{ (vars.SITE_QC_WEEKLY || vars.SITE_QC_MODE || 'off') == 'on' && 'on' || (vars.SITE_QC_WEEKLY || vars.SITE_QC_MODE || 'off') == 'quiet' && 'QUIET: results on this page only, no issue, no email' || 'OFF: nothing checked' }}"
 
 # Batch 3 of the Site QC crosswalk. Plain-code part (scripts/site-weekly.mjs): outside links, the Validation Protocol
 # Generator's fixed test case (live site vs this repo vs the saved
@@ -14,7 +18,8 @@ name: Site checks (weekly)
 
 on:
   schedule:
-    - cron: "37 15 * * 1"   # Mondays 15:37 UTC = 7:37 AM Pacific, before the Monday review
+    - cron: "37 15 * * 0"   # Sundays 15:37 UTC = 7:37 AM Pacific. Sunday, not Monday: GitHub has been starting scheduled
+                            # runs 6-14 hours late, so a Sunday start is still done before the Monday review (Dec 1, 2026)
   workflow_dispatch:
 
 permissions:

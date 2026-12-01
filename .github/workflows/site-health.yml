@@ -1,4 +1,8 @@
 name: Site health (daily)
+# The mode goes in each run's title, so the Actions list shows quiet and off
+# runs for what they are: a green check on a quiet or off run means it ran,
+# not that everything passed.
+run-name: "Site health (daily) · ${{ (vars.SITE_QC_DAILY || vars.SITE_QC_MODE || 'off') == 'on' && 'on' || (vars.SITE_QC_DAILY || vars.SITE_QC_MODE || 'off') == 'quiet' && 'QUIET: results on this page only, no issue, no email' || 'OFF: nothing checked' }}"
 
 # Batch 1 of the Site QC crosswalk: plain-code checks against the live site,
 # every morning. scripts/site-health.mjs has the checks and their seeded
