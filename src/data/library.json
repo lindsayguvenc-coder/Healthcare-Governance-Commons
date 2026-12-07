@@ -1273,6 +1273,120 @@
       ],
       "abstract": "Cross-domain reference index of governance mechanisms across aviation, nuclear, laboratory medicine, financial services, pharmaceutical, and software engineering — indexed by mechanism type, loop location, and observed outcome. Each entry documents where the mechanism held, where it failed, and the honest complexity. Identifies five cross-domain structural patterns: separation from enforcement, distributed liability, explicit stop conditions, loop-level specificity, and transparency gaps. The most directly applicable cross-domain reference in the Commons library for practitioners designing clinical AI governance infrastructure.",
       "verified": "2026-11-14"
+    },
+    {
+      "id": "hl7-ai-transparency-fhir-2026",
+      "tier": "primary",
+      "title": "HL7 FHIR Implementation Guide: AI Transparency on FHIR, Edition 1 (STU 1, v1.0.0)",
+      "type": "standard",
+      "source": "HL7 International",
+      "year": "2026",
+      "date": "2026-11-30",
+      "status": "published, standard for trial use",
+      "url": "http://hl7.org/fhir/uv/aitransparency/1.0.0",
+      "nodes": [
+        "norm"
+      ],
+      "abstract": "A standard way to record in FHIR health data that AI was involved in producing or changing it: AI-influenced resources are labeled, with optional detail on the model and how it was used. Trial-use standard, not a requirement.",
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "nist-ai-800-4-2026",
+      "tier": "primary",
+      "title": "Challenges to the Monitoring of Deployed AI Systems (NIST AI 800-4)",
+      "type": "report",
+      "source": "NIST Center for AI Standards and Innovation",
+      "year": "2026",
+      "date": "2026-03",
+      "status": "final report",
+      "url": "https://doi.org/10.6028/NIST.AI.800-4",
+      "nodes": [
+        "watcher"
+      ],
+      "abstract": "Maps what makes AI hard to monitor after release: checking that systems behave as expected in real use, catching unforeseen outputs, and seeing unexpected consequences. Describes challenges; it is not a monitoring standard. Not specific to healthcare.",
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "pccp-guiding-principles-2023",
+      "tier": "primary",
+      "title": "Predetermined Change Control Plans for Machine Learning-Enabled Medical Devices: Guiding Principles",
+      "type": "guideline",
+      "source": "FDA, Health Canada, and UK MHRA",
+      "year": "2023",
+      "date": "2023-10-24",
+      "status": "final (joint guiding principles)",
+      "url": "https://www.fda.gov/media/173206/download",
+      "nodes": [
+        "h2"
+      ],
+      "abstract": "Five principles for plans that set out in advance which changes a manufacturer may make to a deployed machine-learning device, how they will be controlled, and how their effects will be assessed. The first: changes are focused and bounded, within the original intended use.",
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "fda-corrections-removals-806",
+      "tier": "primary",
+      "title": "21 CFR Part 806 — Reports of Corrections and Removals",
+      "type": "regulation",
+      "source": "FDA",
+      "year": "current",
+      "date": "eCFR text, checked 2026-12-07",
+      "status": "in force",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-806",
+      "nodes": [
+        "h4"
+      ],
+      "abstract": "Device manufacturers and importers report to FDA, within 10 working days, a correction or removal started to reduce a risk to health, and keep records of those they do not have to report. Applies to AI that is a device; not AI-specific.",
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "tjc-sentinel-event-policy",
+      "tier": "primary",
+      "title": "Sentinel Event Policy (Comprehensive Accreditation Manual for Hospitals)",
+      "type": "standard",
+      "source": "The Joint Commission",
+      "year": "2027",
+      "date": "2027-01",
+      "status": "published (January 2027 manual update)",
+      "url": "https://digitalassets.jointcommission.org/api/public/content/5fd61ffe2fc0443ba5bd027d81a91d7f",
+      "nodes": [
+        "escalation"
+      ],
+      "abstract": "The accreditor's rules for what counts as a sentinel event and how an organization responds, including analysis of causes and a corrective action plan. Not AI-specific; it is an existing channel an AI-related safety event can travel through.",
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "el-arab-2026-safeguards",
+      "tier": "primary",
+      "title": "Safeguards, residual failures, and human oversight in clinical agentic and related artificial intelligence workflows: a systematic scoping review",
+      "type": "peer-reviewed",
+      "source": "El Arab et al., Frontiers in Artificial Intelligence",
+      "year": "2026",
+      "date": "2026-11-20",
+      "status": "published",
+      "url": "https://doi.org/10.3389/frai.2026.1997557",
+      "nodes": [
+        "h1",
+        "override"
+      ],
+      "abstract": "Maps studies that tested technical and human safeguards in clinical AI workflows: what the safeguards did, which failures remained, how humans caught them, and what that oversight cost in effort. Covers agentic and related systems, so not every finding is about true agents.",
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "iso-42005-2025",
+      "tier": "primary",
+      "title": "ISO/IEC 42005:2025 — Information technology — Artificial intelligence — AI system impact assessment",
+      "type": "standard",
+      "source": "ISO/IEC JTC 1/SC 42",
+      "year": "2025",
+      "date": "2025-05",
+      "status": "published, edition 1 (paid standard)",
+      "url": "https://www.iso.org/standard/42005",
+      "nodes": [
+        "accountability",
+        "equity"
+      ],
+      "abstract": "Guidance for assessing and documenting how an AI system and its foreseeable uses may affect people, groups, and society across its life cycle. Guidance rather than certifiable requirements. Full text is paid.",
+      "verified": "2026-12-07"
     }
   ]
 }
