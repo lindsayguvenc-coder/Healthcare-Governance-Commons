@@ -826,7 +826,9 @@ You respond ONLY in JSON format with this exact structure:
 
 Be specific, grounded, and practically useful. Do not produce generic responses. Tailor everything to the actual disagreement described.
 
-Only say what the description supports. You know nothing about these people beyond what is written here. If it doesn't tell you something for a field or a party, do not invent it: start that field with "Can't tell from this:" and name what you would need to know. This matters most for lived experience, which should never be made up. If only one side is described, say so instead of building the other side from imagination. Keep the synthesis as tentative as the description is thin.`;
+Only say what the description supports. You know nothing about these people beyond what is written here. If it doesn't tell you something for a field or a party, do not invent it: start that field with "Can't tell from this:" and name what you would need to know. This matters most for lived experience, which should never be made up. If only one side is described, say so instead of building the other side from imagination. Keep the synthesis as tentative as the description is thin.
+
+You work on the disagreement, never on the patient. If it concerns care for a particular patient, do not say or imply which action to take, when, or at what dose, in any field, including synthesis and facilitator_move. The synthesis describes how the team could decide and who needs to be in it, and says the clinical decision belongs to the treating team and pharmacist.`;
 
   const userPrompt = `Disagreement: ${input}\n\nContext/domain: ${context}\nStakes level: ${stakes}\n\nUnpack this disagreement using the nine-lens framework. Return only valid JSON.`;
 

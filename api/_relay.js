@@ -19,6 +19,7 @@
 //     not stop a determined script. The rate limit and caps bound that case.
 const { isPaused } = require("./_pause.js");
 const { strongHit, strings, REFUSAL } = require("./_phi.js");
+const { asksForDose, givesDosing, ASK_REFUSAL, OUTPUT_REFUSAL } = require("./_dose.js");
 
 const Redis = require("ioredis");
 
@@ -115,6 +116,10 @@ async function relay(req, res) {
   const phi = strongHit(userText);
   if (phi) return res.status(400).json({ error: REFUSAL(phi), phi: true });
 
+  // Hard stop on dosing in the Transition tools (api/_dose.js).
+  const doseGuarded = body.purpose === "report" && body.tool === "transition";
+  if (doseGuarded && asksForDose(userText)) return res.status(400).json({ error: ASK_REFUSAL });
+
   const forwarded = {
     model: MODEL,
     max_tokens: Math.min(Number(body.max_tokens) || 1000, MAX_OUTPUT_TOKENS),
@@ -151,6 +156,9 @@ async function relay(req, res) {
       body: JSON.stringify(forwarded),
     });
     const data = await response.json();
+    if (doseGuarded && response.ok && givesDosing(strings(data.content).join("\n"))) {
+      return res.status(422).json({ error: OUTPUT_REFUSAL });
+    }
     return res.status(response.ok ? 200 : response.status).json(data);
   } catch (err) {
     return res.status(500).json({ error: err.message });
