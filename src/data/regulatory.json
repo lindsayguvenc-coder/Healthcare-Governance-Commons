@@ -309,6 +309,11 @@
      "text": "California AB 1979 (from Jan 1, 2027): when decision support informs care, a licensed provider keeps independent professional judgment",
      "binds": "health facilities, clinics, physician practices",
      "verified": true
+    },
+    {
+     "text": "CMS WISeR model (2026–2031; AZ, NJ, OH, OK, TX, WA): AI-assisted prior authorization in Original Medicare; a human clinician reviews every non-affirmation",
+     "binds": "model participant companies",
+     "verified": true
     }
    ],
    "recommended": [
