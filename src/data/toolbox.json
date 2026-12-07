@@ -51,8 +51,8 @@
    "kind": "External, open source"
   },
   "chai-card": {
-   "name": "CHAI Applied Model Card: a voluntary template for describing a model",
-   "url": "https://www.chai.org/workgroup/applied-model",
+   "name": "CHAI Applied Model Card: a voluntary draft template for describing a model",
+   "url": "https://registry.chai.org/applied-model-card",
    "kind": "External, voluntary template"
   },
   "maude": {
