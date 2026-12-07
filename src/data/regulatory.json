@@ -108,7 +108,7 @@
   "h2": {
    "required": [
     {
-     "text": "FDA predetermined change control plan guidance for AI devices (final, Dec 4, 2024): pre-authorized changes",
+     "text": "FDA predetermined change control plan guidance for AI devices (final, Dec 4, 2024; reissued Aug 18, 2025): pre-authorized changes",
      "binds": "device makers",
      "verified": true
     },
@@ -174,7 +174,7 @@
   "threshold_review": {
    "required": [
     {
-     "text": "FDA change control plan guidance (final, Dec 2024)",
+     "text": "FDA change control plan guidance (final, Dec 2024; reissued Aug 2025)",
      "binds": "device makers",
      "verified": true
     },
