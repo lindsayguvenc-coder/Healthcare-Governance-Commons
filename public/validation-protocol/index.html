@@ -773,11 +773,11 @@ const DOCUMENT_SLOTS = [
   {
     id: 'contract', label: 'Your vendor contract and anything the vendor discloses', required: false,
     description: 'What the vendor has agreed to tell you: training data, validation, known limits, notice before model updates.',
-    hint: 'Since HTI-5 (effective Dec 28, 2026) certified EHRs no longer have to show this, so the contract is where it is guaranteed.',
+    hint: 'HTI-5 ends the requirement for certified EHRs to show this on Dec 28, 2026, so the contract is where to guarantee it.',
   },
   {
     id: 'model_card', label: 'Model card, if your vendor provides one', required: false,
-    description: 'Vendor document describing intended use, training population, known limitations, default threshold. Voluntary since HTI-5.',
+    description: 'Vendor document describing intended use, training population, known limitations, default threshold. HTI-5 ends the certified EHR requirement on Dec 28, 2026.',
     hint: 'Some vendors still publish one (CHAI has a voluntary template). If not, the report lists what to ask for.',
   },
   {
@@ -876,7 +876,7 @@ function renderUploadPaused() {
       <div class="phase-tag">Step 1 of 3 · Before you start</div>
       <h1 class="phase-title">Your answers<br><em>build the protocol</em></h1>
       <p class="phase-desc">
-        You don't upload anything. The protocol is built from your answers to the questions that follow, so have the documents below open while you answer. Your own validation results matter most. A vendor model card helps but is no longer required (HTI-5, effective Dec 28, 2026); if you don't have one, the report tells you what to ask for in the contract.
+        You don't upload anything. The protocol is built from your answers to the questions that follow, so have the documents below open while you answer. Your own validation results matter most. A vendor model card helps, though HTI-5 ends the federal requirement for certified EHRs on Dec 28, 2026; if you don't have one, the report tells you what to ask for in the contract.
       </p>
       <div class="upload-shell">
         <div class="upload-shell-title">What you'll need handy</div>
@@ -1025,7 +1025,7 @@ function getSectionOrg() {
       { id: 'q1_version', text: 'Model or software version being validated', type: 'text', placeholder: 'Optional — a revalidation is tied to a specific version' },
       { id: 'q1_modelcard', text: 'Has the vendor given you a model card or similar disclosure (training data, validation, known limits)?', type: 'select',
         options: ['Yes — a model card or equivalent','Partial — some disclosure, not a full card','No — the vendor has not provided one','Built in-house — we have our own documentation','Unsure'],
-        note: 'Federal rules no longer require certified EHRs to show this (ONC HTI-5, effective Dec 28, 2026). Check the current source; as of Nov 2026.' },
+        note: 'ONC HTI-5 ends the federal requirement for certified EHRs to show this on Dec 28, 2026. Check the current source; as of Nov 2026.' },
       { id: 'q2_usetype', text: 'Which best describes how your organization plans to use this AI system?', type: 'select',
         options: [
           'Triage / prioritization — direct impact on care sequencing',

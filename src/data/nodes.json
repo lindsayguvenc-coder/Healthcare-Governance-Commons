@@ -17,7 +17,7 @@
    "Semantic equivalence definitions"
   ],
   "contention": "Who owns and maintains the schema — and how vendor compliance is enforced",
-  "gap": "No adopted cross-vendor schema standard. The one federal model-card requirement for certified EHRs (ONC HTI-1 source attributes) was removed by HTI-5 (published Oct 28, 2026; effective Dec 28, 2026); ONC may restore some later. Voluntary templates such as CHAI's Applied Model Card remain (as of Oct 2026).",
+  "gap": "No adopted cross-vendor schema standard. The one federal model-card requirement for certified EHRs (ONC HTI-1 source attributes) ends on Dec 28, 2026 under HTI-5 (published Oct 28, 2026); ONC may restore some later. Voluntary templates such as CHAI's Applied Model Card remain (as of Oct 2026).",
   "mandatory": true,
   "matrixReady": false,
   "matrixLabel": null,

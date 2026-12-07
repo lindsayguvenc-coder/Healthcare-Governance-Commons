@@ -12,7 +12,7 @@
   "No stop-using point set for sensitivity. The tool no longer invents one. Set the lowest sensitivity you would accept from intended use and harm; until then there is no hard stop on missed cases.",
   "Net benefit not computed: the trade-off question (false alarms accepted per caught case) was not answered.",
   "VENDOR_DEMOGRAPHICS_NOT_RECORDED: What the vendor disclosed about the patients in its training data isn't recorded (Section 1), so the compatibility table can't be completed. Get it from the vendor (model card or contract).",
-  "NO_MODEL_CARD: No model card or equivalent disclosure. Since HTI-5 (effective Dec 28, 2026) certified EHRs no longer have to provide one, so ask for it in the contract: intended use, training data and its demographics, validation results with sample sizes, known limits, and notice before model updates. Until then, bias assessment rests on the vendor's word and your own local numbers.",
+  "NO_MODEL_CARD: No model card or equivalent disclosure. HTI-5 ends the requirement for certified EHRs to provide one on Dec 28, 2026, so ask for it in the contract: intended use, training data and its demographics, validation results with sample sizes, known limits, and notice before model updates. Until you have it, bias assessment rests on the vendor's word and your own local numbers.",
   "RECORDING_INCONSISTENCIES: race_ethnicity have known recording inconsistencies that limit audit reliability."
  ],
  "biasSummaryRating": "critical",
@@ -119,7 +119,7 @@
   {
    "biasGapFlags": [
     "VENDOR_DEMOGRAPHICS_NOT_RECORDED: What the vendor disclosed about the patients in its training data isn't recorded (Section 1), so the compatibility table can't be completed. Get it from the vendor (model card or contract).",
-    "NO_MODEL_CARD: No model card or equivalent disclosure. Since HTI-5 (effective Dec 28, 2026) certified EHRs no longer have to provide one, so ask for it in the contract: intended use, training data and its demographics, validation results with sample sizes, known limits, and notice before model updates. Until then, bias assessment rests on the vendor's word and your own local numbers.",
+    "NO_MODEL_CARD: No model card or equivalent disclosure. HTI-5 ends the requirement for certified EHRs to provide one on Dec 28, 2026, so ask for it in the contract: intended use, training data and its demographics, validation results with sample sizes, known limits, and notice before model updates. Until you have it, bias assessment rests on the vendor's word and your own local numbers.",
     "RECORDING_INCONSISTENCIES: race_ethnicity have known recording inconsistencies that limit audit reliability."
    ],
    "mode": "full",
@@ -846,7 +846,7 @@
     {
      "content": {
       "dataUseAndRetention": "Not answered",
-      "note": "These terms decide whether you can monitor it yourself and react to updates. They matter more since HTI-5 removed the federal model-card requirement for certified EHRs.",
+      "note": "These terms decide whether you can monitor it yourself and react to updates. They matter more because HTI-5 ends the federal model-card requirement for certified EHRs on Dec 28, 2026.",
       "noticeBeforeModelUpdates": "Not answered",
       "performanceDataAccess": "Not answered",
       "suspendWithoutPenalty": "Not answered"
@@ -905,7 +905,7 @@
        "No stop-using point set for sensitivity. The tool no longer invents one. Set the lowest sensitivity you would accept from intended use and harm; until then there is no hard stop on missed cases.",
        "Net benefit not computed: the trade-off question (false alarms accepted per caught case) was not answered.",
        "VENDOR_DEMOGRAPHICS_NOT_RECORDED: What the vendor disclosed about the patients in its training data isn't recorded (Section 1), so the compatibility table can't be completed. Get it from the vendor (model card or contract).",
-       "NO_MODEL_CARD: No model card or equivalent disclosure. Since HTI-5 (effective Dec 28, 2026) certified EHRs no longer have to provide one, so ask for it in the contract: intended use, training data and its demographics, validation results with sample sizes, known limits, and notice before model updates. Until then, bias assessment rests on the vendor's word and your own local numbers.",
+       "NO_MODEL_CARD: No model card or equivalent disclosure. HTI-5 ends the requirement for certified EHRs to provide one on Dec 28, 2026, so ask for it in the contract: intended use, training data and its demographics, validation results with sample sizes, known limits, and notice before model updates. Until you have it, bias assessment rests on the vendor's word and your own local numbers.",
        "RECORDING_INCONSISTENCIES: race_ethnicity have known recording inconsistencies that limit audit reliability."
       ],
       "noGapsNote": null,
@@ -1001,7 +1001,7 @@
         "targetDate": "Not set"
        },
        {
-        "description": "NO_MODEL_CARD: No model card or equivalent disclosure. Since HTI-5 (effective Dec 28, 2026) certified EHRs no longer have to provide one, so ask for it in the contract: intended use, training data and its demographics, validation results with sample sizes, known limits, and notice before model updates. Until then, bias assessment rests on the vendor's word and your own local numbers.",
+        "description": "NO_MODEL_CARD: No model card or equivalent disclosure. HTI-5 ends the requirement for certified EHRs to provide one on Dec 28, 2026, so ask for it in the contract: intended use, training data and its demographics, validation results with sample sizes, known limits, and notice before model updates. Until you have it, bias assessment rests on the vendor's word and your own local numbers.",
         "number": 13,
         "owner": "Unassigned",
         "status": "Open",

@@ -4,7 +4,7 @@
   "norm": {
    "required": [
     {
-     "text": "ONC HTI-1 source attributes for predictive tools in certified EHRs. Removed by HTI-5 (final Oct 26, 2026)",
+     "text": "ONC HTI-1 source attributes for predictive tools in certified EHRs. HTI-5 (final Oct 26, 2026) ends this requirement on Dec 28, 2026",
      "binds": "EHR developers",
      "verified": true
     }
@@ -421,7 +421,7 @@
      "verified": true
     },
     {
-     "text": "ONC HTI-1 source attributes. Removed by HTI-5",
+     "text": "ONC HTI-1 source attributes. HTI-5 ends this requirement on Dec 28, 2026",
      "binds": "EHR developers",
      "verified": true
     },
