@@ -214,6 +214,11 @@
      "text": "CLIA laboratory director responsibilities, 42 CFR 493.1445 (lab AI only)",
      "binds": "labs",
      "verified": true
+    },
+    {
+     "text": "California AB 1979 (from Jan 1, 2027): AI can't independently perform a clinical function that requires a license",
+     "binds": "health facilities, clinics, physician practices",
+     "verified": true
     }
    ],
    "recommended": [
@@ -298,6 +303,11 @@
     {
      "text": "Colorado HB26-1139 (from Jan 1, 2027): no medical-necessity denial on AI output alone without human review; AI in utilization review must be periodically reviewed and disclosed to regulators",
      "binds": "insurers and utilization reviewers",
+     "verified": true
+    },
+    {
+     "text": "California AB 1979 (from Jan 1, 2027): when decision support informs care, a licensed provider keeps independent professional judgment",
+     "binds": "health facilities, clinics, physician practices",
      "verified": true
     }
    ],
@@ -585,6 +595,10 @@
   {
    "when": "Jan 1, 2027",
    "what": "Colorado HB26-1139: human review of AI-aided medical-necessity denials"
+  },
+  {
+   "when": "Jan 1, 2027",
+   "what": "California AB 1979: limits on AI in clinical care"
   },
   {
    "when": "Dec 2, 2027",
