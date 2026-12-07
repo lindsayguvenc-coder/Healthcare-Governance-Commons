@@ -834,8 +834,8 @@
         "watcher",
         "h3"
       ],
-      "abstract": "Common terms and a classification of attacks on AI systems. For predictive AI it covers evasion, poisoning, and privacy attacks; for generative AI it adds supply chain attacks, direct and indirect prompt injection, misuse, and security of AI agents. Attacks are sorted by lifecycle stage, attacker goals, capabilities, and knowledge, with known mitigations and their limits. Built on the AI RMF's security and resilience concepts.",
-      "verified": "2026-11-14"
+      "abstract": "Common terms and a classification of attacks on AI systems. For predictive AI it covers evasion, poisoning, and privacy attacks; for generative AI it adds supply chain attacks, direct and indirect prompt injection, misuse, and security of AI agents. Attacks are sorted by lifecycle stage, attacker goals, capabilities, and knowledge, with known mitigations and their limits. Built on the AI RMF's security and resilience concepts. A public draft of the next edition (NIST SP 2400-102 E2026, Nov 9, 2026) is open for comment through Dec 18, 2026; this 2025 edition is still the latest final one.",
+      "verified": "2026-12-07"
     },
     {
       "id": "future-ai-2025",
