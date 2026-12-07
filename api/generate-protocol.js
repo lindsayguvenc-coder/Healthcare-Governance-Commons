@@ -690,7 +690,7 @@ function buildSection6(answers, tiersResult, nodesResult, isFullProtocol) {
           noticeBeforeModelUpdates: answers.q_contract_updates || "Not answered",
           dataUseAndRetention: answers.q_contract_datause || "Not answered",
           suspendWithoutPenalty: answers.q_contract_exit || "Not answered",
-          note: "These terms decide whether you can monitor it yourself and react to updates. They matter more since HTI-5 removed the federal model-card requirement for certified EHRs.",
+          note: "These terms decide whether you can monitor it yourself and react to updates. They matter more because HTI-5 ends the federal model-card requirement for certified EHRs on Dec 28, 2026.",
         },
       },
       {
