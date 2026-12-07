@@ -294,6 +294,11 @@
      "text": "Utah SB 319 (from Jan 1, 2027): disclose AI in prior authorization; adverse determinations reflect independent medical judgment",
      "binds": "insurers",
      "verified": false
+    },
+    {
+     "text": "Colorado HB26-1139 (from Jan 1, 2027): no medical-necessity denial on AI output alone without human review; AI in utilization review must be periodically reviewed and disclosed to regulators",
+     "binds": "insurers and utilization reviewers",
+     "verified": true
     }
    ],
    "recommended": [
@@ -576,6 +581,10 @@
   {
    "when": "Jan 1, 2027",
    "what": "Utah SB 319 and Georgia SB 544: human judgment on AI-aided prior authorization denials"
+  },
+  {
+   "when": "Jan 1, 2027",
+   "what": "Colorado HB26-1139: human review of AI-aided medical-necessity denials"
   },
   {
    "when": "Dec 2, 2027",
