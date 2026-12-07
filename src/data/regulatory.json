@@ -493,6 +493,11 @@
      "text": "Section 1557, 45 CFR 92.210: identify and mitigate discrimination risk in decision support tools (since May 1, 2025; in force)",
      "binds": "covered entities",
      "verified": true
+    },
+    {
+     "text": "California SB 503 (from Jan 1, 2027): make reasonable efforts to identify and reduce bias risk in clinical decision support AI; deployers monitor it regularly; complying is not a defense to a discrimination claim",
+     "binds": "developers and deployers",
+     "verified": true
     }
    ],
    "recommended": [
@@ -599,6 +604,10 @@
   {
    "when": "Jan 1, 2027",
    "what": "California AB 1979: limits on AI in clinical care"
+  },
+  {
+   "when": "Jan 1, 2027",
+   "what": "California SB 503: bias duties for clinical decision support AI"
   },
   {
    "when": "Dec 2, 2027",
