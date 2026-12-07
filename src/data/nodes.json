@@ -1300,6 +1300,7 @@
    "Procurement design",
    "Consent and disclosure",
    "Model decommissioning",
+   "AI content in the clinical record",
    "Patient and community voice",
    "Standing in contestation",
    "Representation in equity monitoring"
@@ -1330,6 +1331,11 @@
      },
      {
       "label": "Model decommissioning",
+      "sublabel": null,
+      "desc": ""
+     },
+     {
+      "label": "AI content in the clinical record",
       "sublabel": null,
       "desc": ""
      }
