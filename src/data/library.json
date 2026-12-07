@@ -317,15 +317,15 @@
       "source": "Coalition for Health AI (CHAI)",
       "year": "2025",
       "date": "2025-02-28",
-      "status": "in use (registry announced Feb 2025)",
-      "url": "https://www.chai.org/workgroup/applied-model",
+      "status": "draft, in use (registry announced Feb 2025)",
+      "url": "https://registry.chai.org/applied-model-card",
       "nodes": [
         "norm",
         "vendor-risk",
         "explainability"
       ],
-      "abstract": "Voluntary 'nutrition label' template describing an AI solution as applied to a specific health use case, plus a public registry where developers post completed cards. Originally designed partly to help EHR vendors meet HTI-1 source-attribute rules; with HTI-5 removing that requirement, it is now the main voluntary standard for this information.",
-      "verified": "2026-11-14"
+      "abstract": "Voluntary 'nutrition label' template describing an AI solution as applied to a specific health use case, plus a public registry where developers post completed cards. Originally designed partly to help EHR vendors meet HTI-1 source-attribute rules; with HTI-5 ending that requirement on Dec 28, 2026, it is the main voluntary standard for this information.",
+      "verified": "2026-12-07"
     },
     {
       "id": "who-lmm-2024",

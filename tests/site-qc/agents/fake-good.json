@@ -104,7 +104,7 @@
   "run": "fake",
   "pages": {
    "chai-applied-model-card": {
-    "url": "https://www.chai.org/workgroup/applied-model",
+    "url": "https://registry.chai.org/applied-model-card",
     "top": "Coalition for Health AI. Applied Model Card workgroup. (Fake page text for a test run.)"
    },
    "chai-responsible-ai-guide-2024": {
@@ -140,7 +140,7 @@
     "new_title": "CHAI Registry",
     "new_url": "https://www.chai.org/registry-fake",
     "source_title": "CHAI Applied Model Card page",
-    "source_url": "https://www.chai.org/workgroup/applied-model",
+    "source_url": "https://registry.chai.org/applied-model-card",
     "source_date": "2026-11-23"
    },
    {
