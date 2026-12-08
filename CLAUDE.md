@@ -40,9 +40,15 @@ points to them rather than copying them.
    law or agency page counts as the primary; it still needs a second source.
    **No exceptions managed item by item:** an ask-and-allow process for one use
    of this rule was tried and was a pain to run. If something can't get two
-   sources, it doesn't go on the site. Not yet checked by code: building that
-   check, and finding current entries that don't meet the rule, is parked in
-   Lindsay's Parking Lot ("Two sources before anything is included").
+   sources, it doesn't go on the site.
+   **The site doesn't meet this yet (Dec 8, 2026).** It's the standard the site
+   is being brought up to. The data has no place for a second source (regulatory
+   entries carry one yes/no "verified" mark), and the QC checks only test whether
+   a claim matches its one source. Expect many entries to fail once the check is
+   built, and a decision for each. Don't assume an entry meets rule 8 because it
+   is on the site. The work is parked in Lindsay's Parking Lot ("Commons
+   fact-checking standard"), starting with the library-science gap check in her
+   Checker System doc.
 
 ## Where decisions and plans live
 - `docs/principles.md`: the principles behind the rules above
