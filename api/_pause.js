@@ -7,7 +7,10 @@
 // REPORTS_PAUSED in Vercel stays as the emergency switch: "1" or "all" pauses every
 // report tool; a comma list ("roi,transition") pauses just those; "0" or unset adds none.
 const TOOLS = ["vpg", "roi", "transition"];
-const PAUSED_IN_CODE = [];
+// Dec 8, 2026: the Transition tools are paused until no patient treatment advice can
+// get out of them, under any circumstances (issue #95 follow-up; Parking Lot "Transition
+// tools" row, A to G). Coming off this list needs Lindsay's yes, through a PR.
+const PAUSED_IN_CODE = ["transition"];
 
 function pausedTools() {
   const env = String(process.env.REPORTS_PAUSED || "").trim().toLowerCase();
