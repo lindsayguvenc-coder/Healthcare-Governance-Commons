@@ -103,7 +103,7 @@ jobs:
           title_prefix="Site health:"
           open=$(gh issue list -R "$REPO" --state open --search "\"$title_prefix\" in:title" --json number --jq '.[0].number // empty')
           if [ ! -f qc-out/site-health.json ]; then
-            body="The site health check didn't finish, so nothing was checked today. That's a failure of the checker, not necessarily the site. Run log: $RUN @lindsayguvenc-coder"
+            body="The site health check didn't finish, so nothing was checked today. That's a failure of the checker, not necessarily the site. Run log: $RUN"
             title="$title_prefix checker didn't run (Now)"
             push_title="Commons daily check didn't run"; push_line="Nothing was checked today. That's the checker, not necessarily the site."
           else
@@ -122,7 +122,7 @@ jobs:
             title="$title_prefix $((site + ctl)) failing (Now)"
             body="$(cat qc-out/issue/body.md)
 
-          This issue closes itself the first morning everything passes. @lindsayguvenc-coder"
+          This issue closes itself the first morning everything passes."
           fi
           if [ -n "$open" ]; then
             gh issue edit "$open" -R "$REPO" --title "$title"

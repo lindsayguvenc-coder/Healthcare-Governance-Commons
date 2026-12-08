@@ -138,7 +138,7 @@ jobs:
           fi
           if [ ! -f qc-out/site-weekly.json ]; then
             title="$title_prefix checker didn't run (Today)"
-            body="The weekly site checks didn't finish, so nothing was checked this week. Run log: $RUN @lindsayguvenc-coder"
+            body="The weekly site checks didn't finish, so nothing was checked this week. Run log: $RUN"
             push_title="Commons weekly check didn't run"; push_line="Nothing was checked this week. That's the checker, not necessarily the site."
           else
             site=$(jq '.failedSite' qc-out/site-weekly.json)
@@ -156,7 +156,7 @@ jobs:
             title="$title_prefix $((site + ctl)) failing (This week)"
             body="$(cat qc-out/issue/body.md)
 
-          Closes itself the first week everything passes. @lindsayguvenc-coder"
+          Closes itself the first week everything passes."
           fi
           if [ -n "$open" ]; then
             gh issue edit "$open" -R "$REPO" --title "$title"

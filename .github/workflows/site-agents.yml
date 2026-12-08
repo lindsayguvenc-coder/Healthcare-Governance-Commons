@@ -215,7 +215,7 @@ jobs:
             git add "docs/$dir/$day.md" && git commit -qm "$title $day: $n to review"
             git push -q origin "$branch"
             warn=""; [ "$missed" -gt 0 ] && warn="**The planted test was missed this run: don't trust this report.** "
-            gh pr create --base main --head "$branch" --title "$title $day: $n to review" --body "${warn}${todo} Close it when done. Run: $RUN @lindsayguvenc-coder" \
+            gh pr create --base main --head "$branch" --title "$title $day: $n to review" --body "${warn}${todo} Close it when done. Run: $RUN" \
               && echo "$title" >> "$RUNNER_TEMP/prs-opened.txt" \
               || echo "::error::Couldn't open the $id pull request. Turn on Settings → Actions → General → Allow GitHub Actions to create and approve pull requests. The report is in the run's download."
             git switch -q --detach "$start"
@@ -256,7 +256,7 @@ jobs:
           open=$(gh issue list -R "$REPO" --state open --search "\"$title_prefix\" in:title" --json number --jq '.[0].number // empty')
           f=qc-out/site-agents.json
           if [ ! -f "$f" ]; then
-            title="$title_prefix agents didn't run (Today)"; body="The Site QC agents didn't finish, so nothing was checked. Run log: $RUN @lindsayguvenc-coder"
+            title="$title_prefix agents didn't run (Today)"; body="The Site QC agents didn't finish, so nothing was checked. Run log: $RUN"
             push_title="Commons agents didn't run"; push_line="Nothing was checked this week. Open the issue for the run log."
           else
             site=$(jq '.failedSite' "$f"); ctl=$(jq '.failedControls' "$f")
@@ -281,7 +281,7 @@ jobs:
             title="$title_prefix $((site + ctl)) need you (This week)"
             body="$(cat qc-out/issue/body.md)
 
-          Reports are in the run's download. @lindsayguvenc-coder"
+          Reports are in the run's download."
           fi
           if [ -n "$open" ]; then gh issue edit "$open" -R "$REPO" --title "$title"; gh issue comment "$open" -R "$REPO" --body "$body"; url="$(issue_url "$open")"
           else url="$(gh issue create -R "$REPO" --title "$title" --body "$body")"; fi
