@@ -3,6 +3,7 @@ name: Commons checks
 # Mechanical drift checks on every pull request and push to main.
 # Fails the check if a node is missing from the map, a link goes nowhere,
 # a data file falls out of sync, or the regulatory layer goes stale.
+# On main or the Monday run, a failure also pushes to the phone (F-21).
 
 on:
   pull_request:
@@ -33,3 +34,16 @@ jobs:
         run: |
           (cd tests/replay && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund --no-save playwright)
           CHROME=/usr/bin/google-chrome node tests/site-qc/agents/run-fake.mjs
+
+      # F-21 (Dec 8, 2026): with GitHub's failed-run email off, the Monday run and the run after a merge to main
+      # push to the phone when they fail (they include the treatment-text scan). A pull request's own run doesn't:
+      # its result shows on the pull request page.
+      - name: If this failed on main or on the Monday run, say so on the phone
+        if: failure() && github.event_name != 'pull_request'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          PUSH_TITLE: "Commons checks failed on main"
+          PUSH_BODY: "The drift and safety checks (map, links, data sync, treatment-text scan, guards, build) failed on the live branch. Open the run to see which step."
+          PUSH_LINK: ${{ format('{0}/{1}/actions/runs/{2}', github.server_url, github.repository, github.run_id) }}
+          PUSH_PRIORITY: high
+        run: node scripts/push.mjs
