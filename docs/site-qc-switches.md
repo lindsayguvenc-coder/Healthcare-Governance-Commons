@@ -90,6 +90,20 @@ top line, and a tap through to the issue or run. Email isn't an alarm here.
   phone side is in doubt (instant delivery turned itself off once, F-15).
 - A push carries no visitor data: only the check's own words and a GitHub link.
 
+## What an issue and a run page say (F-22, F-23, Dec 8, 2026)
+
+`scripts/qc-issue.mjs` writes both, from the checks' own results:
+
+- **The issue**, top to bottom: how bad and what to do, in one line; a broken
+  checker on its own ("don't trust its all-clears"); each failure in plain
+  words with what to do, safety and privacy first; warnings folded and
+  grouped ("30 like this: known accessibility issue …"); codes, details and
+  the run log at the bottom. The push carries the top line.
+- **The run page's first line** says the mode and the answer: "Site OK: every
+  check passed · checks ON", "Not OK: …", "QUIET (results here only, no issue,
+  no push): …", or "OFF: nothing was checked". A green run on its own says
+  nothing; this line does.
+
 GitHub can also email you when a scheduled run fails, separately from these
 issues. In quiet mode runs never go red, so that can't happen. Your own
 notification settings for that: github.com → Settings → Notifications → Actions.
