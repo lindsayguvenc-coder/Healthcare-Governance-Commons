@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: 20
       - name: Drift checks
-        run: node scripts/check.mjs && node scripts/dose-stop-test.cjs && node scripts/treatment-gate-test.cjs && node scripts/held-record-test.cjs && node scripts/treatment-text-scan.cjs
+        run: node scripts/check.mjs && node scripts/dose-stop-test.cjs && node scripts/treatment-gate-test.cjs && node scripts/held-record-test.cjs && node scripts/treatment-text-scan.cjs && node scripts/push-selftest.mjs
       - name: PR guards (disclaimers, privacy inventory, outside scripts, secrets, decisions)
         run: node scripts/pr-guards.mjs
         # Repository variable SITE_QC_PR=warn shows failures without failing the
