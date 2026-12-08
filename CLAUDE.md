@@ -33,13 +33,16 @@ points to them rather than copying them.
    the data, and it never closes an issue with a safety finding.
    (`docs/new-agent-checklist.md`, `docs/site-qc-switches.md`)
 7. **Library: primary sources only.** (`docs/library-criteria.md`)
-8. **Two sources for every claim.** Anything on the site that states a fact or a
-   claim (informational content, fact-checked content, node evidence, regulatory
-   entries, tool explanations) needs two sources. (Lindsay, long-standing; re-set
-   Dec 7, 2026.) **No exceptions managed item by item:** an ask-and-allow process
-   for one use of this rule was tried and was a pain to run. Keep exceptions to
-   an absolute minimum; if something can't get two sources, it doesn't go on the
-   site. Not yet checked by code.
+8. **Two sources for every claim, and the first must be a primary source.**
+   Anything on the site that states a fact or a claim (informational content,
+   fact-checked content, node evidence, regulatory entries, tool explanations)
+   needs two sources. (Lindsay, long-standing; re-set Dec 7, 2026.) An official
+   law or agency page counts as the primary; it still needs a second source.
+   **No exceptions managed item by item:** an ask-and-allow process for one use
+   of this rule was tried and was a pain to run. If something can't get two
+   sources, it doesn't go on the site. Not yet checked by code: building that
+   check, and finding current entries that don't meet the rule, is parked in
+   Lindsay's Parking Lot ("Two sources before anything is included").
 
 ## Where decisions and plans live
 - `docs/principles.md`: the principles behind the rules above
