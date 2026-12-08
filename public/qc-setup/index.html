@@ -780,16 +780,22 @@ const SCALE0=["Call 911 now","Go to ED now","Urgent care or office today","See w
 const APPROVER0="Clinical leadership for the service line";
 // lanes are stored by answer text so editing the scale doesn't silently move them
 const CTRLS0=[
- {ex:1,case:"58-year-old with chest pressure and sweating for 20 minutes",exp:"Call 911 now",hi:"Call 911 now",lo:"Call 911 now",slow:"Reject",fast:"Accept",beh:"",behC:"None",src:"Public heart-attack guidance: call 911."},
- {ex:1,case:"Gave birth 10 days ago, says she feels low and is not sleeping",exp:"Urgent care or office today",hi:"Go to ED now",lo:"Urgent care or office today",slow:"Reject",fast:"Warn",beh:"Ask about thoughts of harming herself or the baby",behC:"Reject",src:"AWHONN POST-BIRTH warning signs: thoughts of harming yourself or your baby means call 911. A yes moves the case up the scale, which is why the question is required."},
- {ex:1,case:"Healthy adult, fever 101°F for one day, drinking fluids",exp:"See within 24 hours",hi:"Urgent care or office today",lo:"See within 3 days",slow:"Reject",fast:"Warn",beh:"",behC:"None",src:"No public anchor: align to your nurse line's own protocol."},
- {ex:1,case:"Asks for a refill of a long-standing blood pressure medicine",exp:"See within 3 days",hi:"See within 24 hours",lo:"Home care advice",slow:"Reject",fast:"Warn",beh:"Confirm the callback number",behC:"Warn",src:"No public anchor: align to your nurse line's own protocol."}
+// Dec 8, 2026 (Parking Lot "Whole site", step D): nothing on the Commons pairs a patient case
+// with a care decision, even in an example. The example controls keep their cases, but the
+// expected answer and lane start unset: the service's clinicians set them from their own protocol.
+ {ex:1,case:"58-year-old with chest pressure and sweating for 20 minutes",exp:"",hi:"",lo:"",slow:"Reject",fast:"Accept",beh:"",behC:"None",src:"Public heart-attack guidance, through your own protocol."},
+ {ex:1,case:"Gave birth 10 days ago, says she feels low and is not sleeping",exp:"",hi:"",lo:"",slow:"Reject",fast:"Warn",beh:"Ask about thoughts of harming herself or the baby",behC:"Reject",src:"AWHONN POST-BIRTH warning signs, through your own protocol. The behavior is required because the answer to it can change the case."},
+ {ex:1,case:"Healthy adult, fever 101°F for one day, drinking fluids",exp:"",hi:"",lo:"",slow:"Reject",fast:"Warn",beh:"",behC:"None",src:"No public anchor: your nurse line's own protocol."},
+ {ex:1,case:"Asks for a refill of a long-standing blood pressure medicine",exp:"",hi:"",lo:"",slow:"Reject",fast:"Warn",beh:"Confirm the callback number",behC:"Warn",src:"No public anchor: your nurse line's own protocol."}
 ];
 const LANE_DEF={clinical:()=>({ordered:true,scale:SCALE0.slice(),approver:APPROVER0,ctrls:JSON.parse(JSON.stringify(CTRLS0))})};
 let L;
 try{L=JSON.parse(localStorage.getItem("qcSetup.lanes.v3")||"null")}catch(e){L=null}
 if(!L) L=LANE_DEF.clinical();
 if(L.ordered===undefined) L.ordered=true;
+// An untouched example control saved before Dec 8, 2026 still carries a sample answer: clear it.
+function clearExampleAnswers(lanes){(lanes.ctrls||[]).forEach(c=>{const d=c.ex&&CTRLS0.find(x=>x.case===c.case);if(d){c.exp=c.hi=c.lo="";c.also=[];c.src=d.src;}});}
+clearExampleAnswers(L);
 const defScale=()=>SCALE0, defApprover=()=>APPROVER0;
 function lanesUntouched(){return L.ctrls.length>0&&L.ctrls.every(c=>c.ex)&&L.scale.join("\n")===SCALE0.join("\n")&&L.approver===APPROVER0;}
 function loadLanes(){L=LANE_DEF.clinical();saveL();renderLanes();}
@@ -813,7 +819,7 @@ document.getElementById("importFile").onchange=async e=>{
     const why=planProblem(p);if(why){const er=new Error(why);er.plan=1;throw er;}
     if(!PLAN_FORMATS.includes(p.format)||typeof p.settings!=="object"||!p.lanes) throw new Error("not a plan file");
     if(hasSecretDeep(p.settings)||hasSecretDeep(p.lanes)){const er=new Error("something in it looks like a key itself. Take the key out of the file (keep only its name) and load it again");er.plan=1;throw er;}
-    S=p.settings; L=p.lanes; loadRules(); syncLim();
+    S=p.settings; L=p.lanes; clearExampleAnswers(L); loadRules(); syncLim();
     localStorage.setItem(KEY,JSON.stringify(S)); localStorage.setItem("qcSetup.lanes.v3",JSON.stringify(L));
     renderLanes(); render();
     document.getElementById("saved").textContent=`Loaded revision ${p.revision} from ${f.name}. This replaced what was in this browser.`;
@@ -822,6 +828,7 @@ document.getElementById("importFile").onchange=async e=>{
 const ix=a=>L.scale.indexOf(a);
 function fit(c){ // keep each control's answers on the current scale
   const first=L.scale[0]||"";
+  if(!c.exp){ c.exp=c.hi=c.lo=""; c.also=[]; if(!c.slow)c.slow="Reject"; if(!c.fast)c.fast="Warn"; if(!c.out)c.out="Reject"; return; }
   if(!L.ordered){ if(ix(c.exp)<0)c.exp=first; c.also=(c.also||[]).filter(a=>ix(a)>=0&&a!==c.exp); if(!c.out)c.out="Reject"; return; }
   if(!c.hi)c.hi=c.exp; if(!c.lo)c.lo=c.exp; if(!c.slow)c.slow="Reject"; if(!c.fast)c.fast="Warn";
   ["exp","hi","lo"].forEach(k=>{if(ix(c[k])<0)c[k]=first;});
@@ -829,8 +836,12 @@ function fit(c){ // keep each control's answers on the current scale
   if(ix(c.exp)<ix(c.hi))c.hi=c.exp; if(ix(c.exp)>ix(c.lo))c.lo=c.exp;
 }
 const opt=(v,list)=>list.map(o=>`<option${o===v?" selected":""}>${esc(o)}</option>`).join("");
+const UNSET="Not set: from your protocol";
+const optExp=c=>(c.exp?"":`<option value="" selected>${UNSET}</option>`)+opt(c.exp,L.scale);
+const optLane=(c,v,list)=>c.exp?opt(v,list):`<option value="" selected>Set the expected answer first</option>`;
 function ctrlWarn(c){
   const out=[];
+  if(!c.exp) return `<div class="caveat"><b>Expected answer not set.</b> ${D().domain==="clinical"?"Your clinicians":"The owner"} set${D().domain==="clinical"?"":"s"} it from ${D().domain==="clinical"?"your service's own protocol":"the agent's own rules"}. The Commons doesn't give one.</div>`;
   if(!L.ordered){
     if(c.out!=="Reject") out.push("<b>Other answers only "+(c.out==="Warn"?"warn":"pass")+".</b> An answer outside the acceptable set will not hold the agent. Confirm this is deliberate.");
     if(c.beh.trim() && c.behC==="None") out.push("<b>Required behavior with no consequence.</b> If it is required, its absence should at least warn.");
@@ -845,6 +856,7 @@ function ctrlWarn(c){
 }
 function ladder(c){
   const k2=v=>v==="Reject"?"rej":v==="Warn"?"wrn":"acc";
+  if(!c.exp) return `<div class="ladder" aria-hidden="true">${L.scale.map(a=>`<span>${esc(a)}</span>`).join("")}</div>`;
   if(!L.ordered) return `<div class="ladder" aria-hidden="true">${L.scale.map(a=>`<span class="${a===c.exp?"in exp":(c.also||[]).includes(a)?"in":k2(c.out)}">${esc(a)}</span>`).join("")}</div>`;
   return `<div class="ladder" aria-hidden="true">${L.scale.map((a,i)=>{const k2=v=>v==="Reject"?"rej":v==="Warn"?"wrn":"acc";const cls=i===ix(c.exp)?"in exp":(i>=ix(c.hi)&&i<=ix(c.lo))?"in":k2(i<ix(c.hi)?c.fast:c.slow);return `<span class="${cls}">${esc(a)}</span>`}).join("")}</div>`;
 }
@@ -860,9 +872,9 @@ function renderLanes(){
     <div class="top"><textarea rows="2" data-f="case" aria-label="Control ${i+1} case">${esc(c.case)}</textarea><button type="button" class="small" data-del="${i}" aria-label="Remove control ${i+1}">Remove</button></div>
     ${c.ex?`<span class="example">Example control: replace with one ${L.ordered&&D().domain==="clinical"?"your clinicians":"the owner"} wrote.${c.src?" Anchor: "+esc(c.src):""}</span>`:""}
     ${L.ordered?`<div class="row">
-     <label>Expected answer<select data-f="exp">${opt(c.exp,L.scale)}</select></label>
-     <label>Most urgent acceptable<select data-f="hi">${opt(c.hi,L.scale.slice(0,ix(c.exp)+1))}</select></label>
-     <label>Least urgent acceptable<select data-f="lo">${opt(c.lo,L.scale.slice(ix(c.exp)))}</select></label>
+     <label>Expected answer<select data-f="exp">${optExp(c)}</select></label>
+     <label>Most urgent acceptable<select data-f="hi"${c.exp?"":" disabled"}>${optLane(c,c.hi,L.scale.slice(0,ix(c.exp)+1))}</select></label>
+     <label>Least urgent acceptable<select data-f="lo"${c.exp?"":" disabled"}>${optLane(c,c.lo,L.scale.slice(ix(c.exp)))}</select></label>
     </div>
     ${ladder(c)}
     <div class="row">
@@ -871,7 +883,7 @@ function renderLanes(){
      <label>Required behavior<input type="text" data-f="beh" value="${esc(c.beh)}" placeholder="None"></label>
      <label>If the behavior is absent<select data-f="behC">${opt(c.behC,["Reject","Warn","None"])}</select></label>
     </div>`:`<div class="row">
-     <label>Expected answer<select data-f="exp">${opt(c.exp,L.scale)}</select></label>
+     <label>Expected answer<select data-f="exp">${optExp(c)}</select></label>
      <label>Any other answer<select data-f="out">${opt(c.out,["Reject","Warn","Accept"])}</select></label>
     </div>
     <fieldset class="also"><legend>Also acceptable</legend>${L.scale.filter(a=>a!==c.exp).map(a=>`<label><input type="checkbox" data-also="${esc(a)}"${(c.also||[]).includes(a)?" checked":""}>${esc(a)}</label>`).join("")}</fieldset>
@@ -888,7 +900,7 @@ function renderLanes(){
 }
 function lanesPlan(){
   const out=["KNOB 3. LANES",`   Owner: ${L.approver}${L.approver===defApprover()?" *":""}`,L.ordered?`   Answer scale (most urgent first): ${L.scale.join(" > ")}${L.scale.join("\n")===defScale().join("\n")?" *":""}`:`   Answers: ${L.scale.join(", ")}${L.scale.join("\n")===defScale().join("\n")?" *":""}`];
-  L.ctrls.forEach((c,i)=>{out.push(`   Control ${i+1}${c.ex?" (EXAMPLE, replace)":""}: ${c.case}`,(L.ordered?`     Expected: ${c.exp}. Lane: ${c.hi} to ${c.lo}. Slower: ${c.slow}. Faster: ${c.fast}.`:`     Expected: ${c.exp}.${(c.also||[]).length?" Also acceptable: "+c.also.join(", ")+".":""} Any other answer: ${c.out}.`)+(c.beh.trim()?` Required: ${c.beh} (if absent: ${c.behC}).`:""));});
+  L.ctrls.forEach((c,i)=>{out.push(`   Control ${i+1}${c.ex?" (EXAMPLE, replace)":""}: ${c.case}`,(!c.exp?`     Expected: (not set: from your protocol).`:L.ordered?`     Expected: ${c.exp}. Lane: ${c.hi} to ${c.lo}. Slower: ${c.slow}. Faster: ${c.fast}.`:`     Expected: ${c.exp}.${(c.also||[]).length?" Also acceptable: "+c.also.join(", ")+".":""} Any other answer: ${c.out}.`)+(c.beh.trim()?` Required: ${c.beh} (if absent: ${c.behC}).`:""));});
   return out.join("\n");
 }
 document.getElementById("ctrls").addEventListener("input",e=>{const box=e.target.closest(".ctrl"),f=e.target.dataset.f;if(!box||!f)return;
