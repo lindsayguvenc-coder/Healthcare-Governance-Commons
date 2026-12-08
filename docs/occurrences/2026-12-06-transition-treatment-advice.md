@@ -13,10 +13,13 @@ Parking Lot "Whole site", step G. Written Dec 8, 2026. Short on purpose.
 - **Vercel's own request logs** are kept 1 hour on the Hobby plan, so nothing from the window is left.
 - Lindsay's note (Nov 14, 2026): no one outside had used the Commons tools, as far as she knew. That is her knowledge, not a record.
 
-**Check still open:** the Anthropic Console's usage for the site's own API key, Nov 5 to Dec 8. If it shows no calls beyond known test runs, no visitor got any AI answer at all. If it shows calls, they can't be traced to a tool or an answer, and the result stays unknown.
+**Usage check, done Dec 8, 2026** (Anthropic Console cost data, grouped by API key, Nov 5 to Dec 8; Lindsay pulled it, Claude read it):
+- A key named ANTHROPIC_API_KEY (apikey_011vPnJcx…), the name the site's key has in Vercel, was used once: $0.04 on Nov 5 UTC (evening of Nov 4 Pacific), right when PR #21 turned the Transition reports back on.
+- No ANTHROPIC_API_KEY use after that. All other usage in the window belongs to Lindsay's named keys: the Commons agents, the Agent QC Monitor, Prompt Carat and temporary test keys.
+- **Reading:** no sign that any visitor got an AI answer from the site in the window. **Caveat:** this rests on the site's Vercel key being that ANTHROPIC_API_KEY. Several keys share that name and the key's value in Vercel wasn't matched, so it is very likely, not proven.
 
 ## Classification
-Unsafe output from a live tool's code path: **yes** (found in testing). Visitor exposure: **unknown**. Patient harm: **none known**.
+Unsafe output from a live tool's code path: **yes** (found in testing). Visitor exposure: **no sign of any** (usage check above, with its caveat). Patient harm: **none known**.
 
 ## What was done
 - PR #96 (Dec 7): dose-word stop on the Transition tools. Not enough: wording only, one tool family.
