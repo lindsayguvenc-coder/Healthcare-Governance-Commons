@@ -2,7 +2,7 @@ name: Site QC agents
 # The mode goes in each run's title, so the Actions list shows quiet and off
 # runs for what they are: a green check on a quiet or off run means it ran,
 # not that everything passed.
-run-name: "Site QC agents · ${{ (vars.SITE_QC_AGENTS || vars.SITE_QC_MODE || 'off') == 'on' && 'on' || (vars.SITE_QC_AGENTS || vars.SITE_QC_MODE || 'off') == 'quiet' && 'QUIET: results on this page only, no issue, no email' || 'OFF: nothing checked' }}${{ inputs.fake != '' && format(' · fake replies ({0})', inputs.fake) || '' }}${{ inputs.key_check == 'yes' && ' · key check only' || '' }}${{ inputs.pages_only == 'yes' && ' · library pages only' || '' }}"
+run-name: "Site QC agents · ${{ (vars.SITE_QC_AGENTS || vars.SITE_QC_MODE || 'off') == 'on' && 'on' || (vars.SITE_QC_AGENTS || vars.SITE_QC_MODE || 'off') == 'quiet' && 'QUIET: results on this page only, no issue, no email' || 'OFF: nothing checked' }}${{ inputs.fake != '' && format(' · fake replies ({0})', inputs.fake) || '' }}${{ inputs.key_check == 'yes' && ' · key check only' || '' }}${{ inputs.pages_only == 'yes' && ' · library pages only' || '' }}${{ inputs.plant == 'yes' && ' · PLANTED push test, nothing checked' || '' }}"
 
 # Batch 4 of the Site QC crosswalk (scripts/site-agents.mjs): the AI agents.
 #   C3 Regulatory scan, weekly. In "on" mode, findings come as a pull request
@@ -24,7 +24,11 @@ run-name: "Site QC agents · ${{ (vars.SITE_QC_AGENTS || vars.SITE_QC_MODE || 'o
 # A missing, expired or out-of-credit key is a failure, never a quiet skip.
 #
 # The off switch (docs/site-qc-switches.md): SITE_QC_AGENTS overrides
-# SITE_QC_MODE for this workflow only; unset means off. SITE_QC_SKIP=C3,C4,S2,C5,C6,C7
+# SITE_QC_MODE for this workflow only; unset means off.
+# F-21 (Dec 8, 2026): when the agents need Lindsay (the issue below opens or
+# updates, or reports wait as pull requests), the top line goes to her phone
+# as an ntfy push (scripts/push.mjs, the NTFY_TOPIC secret). The issue and the
+# pull requests stay the record. SITE_QC_SKIP=C3,C4,S2,C5,C6,C7
 # leaves agents out. The key is the SITE_QC_ANTHROPIC_KEY secret, separate from
 # the site's own key in Vercel.
 
@@ -47,6 +51,9 @@ on:
       pages_only:
         description: "Library pages only: type yes to read every library page, compare its top with last run's, and print what was seen (no AI, no spend; the agents box is ignored)"
         default: ""
+      plant:
+        description: "Planted push test: type yes to send one PLANTED TEST push through the real push step (no agents run, no spend, no issue)"
+        default: ""
 
 permissions:
   contents: write        # C3's findings branch
@@ -59,7 +66,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45   # Sundays now run C3, S2, C5 and C6 together (the 1st: C4 and C7, shorter)
     env:
-      MODE: ${{ vars.SITE_QC_AGENTS || vars.SITE_QC_MODE || 'off' }}
+      MODE: ${{ inputs.plant == 'yes' && 'off' || vars.SITE_QC_AGENTS || vars.SITE_QC_MODE || 'off' }}
       SITE_QC_SKIP: ${{ vars.SITE_QC_SKIP }}
       SITE_QC_AGENT_MODEL: ${{ vars.SITE_QC_AGENT_MODEL }}
       SITE_QC_C5_BLOCK: ${{ vars.SITE_QC_C5_BLOCK }}
@@ -71,6 +78,7 @@ jobs:
     steps:
       - name: Switch is ${{ env.MODE }}
         run: |
+          if [ "${{ inputs.plant }}" = "yes" ]; then echo "::notice::Planted push test: no agents run, nothing is spent, no issue is opened. One PLANTED TEST push goes to the phone through the real push step."; exit 0; fi
           case "$MODE" in
             off) echo "::notice::Site QC agents are switched off (MODE=off). Nothing ran and nothing was spent. Turn on with SITE_QC_AGENTS or SITE_QC_MODE: quiet or on." ;;
             quiet) echo "::notice::Quiet mode: the agents run and the log is kept, but no issue or pull request is opened and no email is sent." ;;
@@ -79,7 +87,7 @@ jobs:
           esac
 
       - uses: actions/checkout@v5
-        if: env.MODE != 'off'
+        if: env.MODE != 'off' || inputs.plant == 'yes'
       - uses: actions/setup-node@v5
         if: env.MODE != 'off'
         with:
@@ -179,6 +187,7 @@ jobs:
 
       - name: Findings as pull requests, one per report (never merged here)
         if: always() && env.MODE == 'on' && (inputs.fake || '') == '' && hashFiles('qc-out/site-agents.json') != ''
+        id: prs
         env:
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -199,6 +208,7 @@ jobs:
             git push -q origin "$branch"
             warn=""; [ "$missed" -gt 0 ] && warn="**The planted test was missed this run: don't trust this report.** "
             gh pr create --base main --head "$branch" --title "$title $day: $n to review" --body "${warn}${todo} Close it when done. Run: $RUN @lindsayguvenc-coder" \
+              && echo "$title" >> "$RUNNER_TEMP/prs-opened.txt" \
               || echo "::error::Couldn't open the $id pull request. Turn on Settings → Actions → General → Allow GitHub Actions to create and approve pull requests. The report is in the run's download."
             git switch -q --detach "$start"
           }
@@ -206,27 +216,40 @@ jobs:
           pr C5 library-versions library-versions "Library versions" "C5 found these against src/data/library.json and toolbox.json. Nothing in the site changes from this PR: read each source, then edit the data files yourself per docs/library-criteria.md (a source that changes status keeps its entry; a superseded one moves to retired)."
           pr C6 library-additions library-additions "Library additions" "C6 proposes these for src/data/library.json. Nothing in the site changes from this PR: open each document, check it's the original, then add the ones you want yourself."
           pr C7 forming-scan forming-scan "Forming scan" "C7 proposes these clusters as possible new nodes. Nothing in the site changes from this PR: open each document; naming a node, or not, is your call, made in src/data/nodes.json yourself."
+          # for the phone push (F-21): which reports now wait as pull requests
+          if [ -f "$RUNNER_TEMP/prs-opened.txt" ]; then
+            echo "opened=$(paste -sd, "$RUNNER_TEMP/prs-opened.txt" | sed 's/,/, /g')" >> "$GITHUB_OUTPUT"
+            echo "count=$(wc -l < "$RUNNER_TEMP/prs-opened.txt")" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Open, update or close the issue
         # fake runs are tests: they never open an issue or a pull request
         if: always() && env.MODE == 'on' && inputs.key_check != 'yes' && (inputs.fake || '') == '' && inputs.pages_only != 'yes'
+        id: issue
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           REF: ${{ github.ref_name }}
           MAIN: ${{ github.event.repository.default_branch }}
+          SERVER: ${{ github.server_url }}
+          PRS: ${{ steps.prs.outputs.opened }}
+          PR_COUNT: ${{ steps.prs.outputs.count }}
         # F-24 (Dec 8, 2026): issue #95 was closed by a passing run on an unmerged
         # branch, while the live site still had the problem. Two hard rules now:
         #   1. Only a run on the main branch can close the issue. A branch run comments, never closes.
         #   2. An issue with a safety finding (S2) is never closed by the agents at all. It closes
         #      by hand, after the live-site check named in docs/site-qc-switches.md.
         run: |
+          issue_url() { echo "$SERVER/$REPO/issues/$1"; }
+          say() { { echo "push=yes"; echo "title=$1"; echo "priority=$2"; echo "link=$3"; echo "body<<PUSH_END"; echo "$4"; echo "PUSH_END"; } >> "$GITHUB_OUTPUT"; }
+          reports=""; [ -n "$PRS" ] && reports=" Also ${PR_COUNT// /} report(s) to review as pull requests: $PRS."
           title_prefix="Site agents:"
           open=$(gh issue list -R "$REPO" --state open --search "\"$title_prefix\" in:title" --json number --jq '.[0].number // empty')
           f=qc-out/site-agents.json
           if [ ! -f "$f" ]; then
             title="$title_prefix agents didn't run (Today)"; body="The Site QC agents didn't finish, so nothing was checked. Run log: $RUN @lindsayguvenc-coder"
+            push_title="Commons agents didn't run"; push_line="Nothing was checked this week. Open the issue for the run log."
           else
             site=$(jq '.failedSite' "$f"); ctl=$(jq '.failedControls' "$f")
             if [ "$site" -eq 0 ] && [ "$ctl" -eq 0 ]; then
@@ -239,11 +262,18 @@ jobs:
                   gh issue close "$open" -R "$REPO" --comment "The agents pass on \`$MAIN\`. Closing. $RUN"
                 fi
               fi
+              if [ -n "$PRS" ]; then say "Commons agents: ${PR_COUNT// /} report(s) to review" default "$SERVER/$REPO/pulls" "The agents pass. Waiting as pull requests: $PRS."; fi
               echo "All clear."; exit 0
             fi
             fails=$(jq -r '.results[] | select(.level=="fail") | "- " + (if .kind=="control" then "**[control]** " else "" end) + .id + " · " + .check + (if .detail != "" then " — " + .detail else "" end)' "$f")
             warns=$(jq -r '.results[] | select(.level=="warn") | "- " + .id + " · " + .check + (if .detail != "" then " — " + .detail else "" end)' "$f")
-            if [ "$ctl" -gt 0 ]; then what="$ctl planted test(s) were missed: an agent is broken, so don't trust its all-clear lines until it's fixed."; else what="$site finding(s) need you."; fi
+            if [ "$ctl" -gt 0 ]; then
+              what="$ctl planted test(s) were missed: an agent is broken, so don't trust its all-clear lines until it's fixed."
+              push_title="Commons agents: an agent is broken"; push_line="$what$reports"
+            else
+              what="$site finding(s) need you."
+              push_title="Commons agents: $site need you"; push_line="$what$reports"
+            fi
             title="$title_prefix $((site + ctl)) need you (This week)"
             body="$what
 
@@ -254,8 +284,22 @@ jobs:
 
           Reports, run log and CSV for the Agent Fleet QC page: $RUN @lindsayguvenc-coder"
           fi
-          if [ -n "$open" ]; then gh issue edit "$open" -R "$REPO" --title "$title"; gh issue comment "$open" -R "$REPO" --body "$body"
-          else gh issue create -R "$REPO" --title "$title" --body "$body"; fi
+          if [ -n "$open" ]; then gh issue edit "$open" -R "$REPO" --title "$title"; gh issue comment "$open" -R "$REPO" --body "$body"; url="$(issue_url "$open")"
+          else url="$(gh issue create -R "$REPO" --title "$title" --body "$body")"; fi
+          say "$push_title" high "$url" "$push_line"
+
+      # F-21 (Dec 8, 2026): the alarm goes to Lindsay's phone as an ntfy push. The issue and pull requests stay the
+      # record; the push carries the top line and a link. A push that can't go after its retries (or a missing
+      # NTFY_TOPIC secret) fails this step, so the run goes red.
+      - name: Push to the phone
+        if: always() && (steps.issue.outputs.push == 'yes' || inputs.plant == 'yes')
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          PUSH_TITLE: "${{ inputs.plant == 'yes' && 'PLANTED TEST: Commons agents alarm' || steps.issue.outputs.title }}"
+          PUSH_BODY: "${{ inputs.plant == 'yes' && 'A planted test of the Commons agents alarm. No agent ran. If this reached your phone, the alarm path works.' || steps.issue.outputs.body }}"
+          PUSH_LINK: "${{ inputs.plant == 'yes' && format('{0}/{1}/actions/runs/{2}', github.server_url, github.repository, github.run_id) || steps.issue.outputs.link }}"
+          PUSH_PRIORITY: "${{ inputs.plant == 'yes' && 'high' || steps.issue.outputs.priority }}"
+        run: node scripts/push.mjs
 
       - name: Mark the run failed if anything failed
         if: env.MODE == 'on' && (steps.run.outcome == 'failure' || steps.gate.outcome == 'failure')

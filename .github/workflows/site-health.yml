@@ -2,14 +2,15 @@ name: Site health (daily)
 # The mode goes in each run's title, so the Actions list shows quiet and off
 # runs for what they are: a green check on a quiet or off run means it ran,
 # not that everything passed.
-run-name: "Site health (daily) · ${{ (vars.SITE_QC_DAILY || vars.SITE_QC_MODE || 'off') == 'on' && 'on' || (vars.SITE_QC_DAILY || vars.SITE_QC_MODE || 'off') == 'quiet' && 'QUIET: results on this page only, no issue, no email' || 'OFF: nothing checked' }}"
+run-name: "Site health (daily) · ${{ (vars.SITE_QC_DAILY || vars.SITE_QC_MODE || 'off') == 'on' && 'on' || (vars.SITE_QC_DAILY || vars.SITE_QC_MODE || 'off') == 'quiet' && 'QUIET: results on this page only, no issue, no email' || 'OFF: nothing checked' }}${{ inputs.plant == 'yes' && ' · PLANTED push test, nothing checked' || '' }}"
 
 # Batch 1 of the Site QC crosswalk: plain-code checks against the live site,
 # every morning. scripts/site-health.mjs has the checks and their seeded
 # controls (planted cases with a known answer, so a broken checker shows up).
 #
-# If anything fails it opens (or updates) one GitHub issue, which emails
-# Lindsay. It says whether the site failed or the checker did. When everything
+# If anything fails it opens (or updates) one GitHub issue (the record) and
+# pushes the top line to Lindsay's phone (F-21). It says whether the site
+# failed or the checker did. When everything
 # passes again, it closes the issue. The run log and a CSV for the Agent Fleet
 # QC page are kept as a download on each run.
 
@@ -17,6 +18,12 @@ on:
   schedule:
     - cron: "23 14 * * *"   # 14:23 UTC = 6:23 AM Pacific (7:23 in summer)
   workflow_dispatch:
+    inputs:
+      plant:
+        description: "yes: send a PLANTED TEST push through the real push step (the checks don't run, no issue)"
+        type: choice
+        options: ["no", "yes"]
+        default: "no"
 
 permissions:
   contents: read
@@ -29,11 +36,12 @@ jobs:
       SITE: https://healthcare-governance-commons.vercel.app
       # The switch (docs/site-qc-switches.md). Repository variables, set in
       # Settings > Secrets and variables > Actions > Variables. Unset means off.
-      MODE: ${{ vars.SITE_QC_DAILY || vars.SITE_QC_MODE || 'off' }}
+      MODE: ${{ inputs.plant == 'yes' && 'off' || vars.SITE_QC_DAILY || vars.SITE_QC_MODE || 'off' }}
       SITE_QC_SKIP: ${{ vars.SITE_QC_SKIP }}
     steps:
       - name: Switch is ${{ env.MODE }}
         run: |
+          if [ "${{ inputs.plant }}" = "yes" ]; then echo "::notice::Planted push test: the checks don't run and no issue is opened. One PLANTED TEST push goes to the phone through the real push step."; exit 0; fi
           case "$MODE" in
             off) echo "::notice::Site health (daily) is switched off (MODE=off). Nothing was checked. Turn it on with the SITE_QC_MODE repository variable: quiet or on." ;;
             quiet) echo "::notice::Quiet mode: checks run and the log is kept, but no issue is opened and no email is sent." ;;
@@ -42,7 +50,7 @@ jobs:
           esac
 
       - uses: actions/checkout@v5
-        if: env.MODE != 'off'
+        if: env.MODE != 'off' || inputs.plant == 'yes'
       - uses: actions/setup-node@v5
         if: env.MODE != 'off'
         with:
@@ -78,28 +86,38 @@ jobs:
 
       - name: Open, update or close the issue
         if: always() && env.MODE == 'on'
+        id: issue
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          SERVER: ${{ github.server_url }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
+          issue_url() { echo "$SERVER/$REPO/issues/$1"; }
+          say() { { echo "push=yes"; echo "title=$1"; echo "priority=$2"; echo "link=$3"; echo "body<<PUSH_END"; echo "$4"; echo "PUSH_END"; } >> "$GITHUB_OUTPUT"; }
           title_prefix="Site health:"
           open=$(gh issue list -R "$REPO" --state open --search "\"$title_prefix\" in:title" --json number --jq '.[0].number // empty')
           if [ ! -f qc-out/site-health.json ]; then
             body="The site health check didn't finish, so nothing was checked today. That's a failure of the checker, not necessarily the site. Run log: $RUN @lindsayguvenc-coder"
             title="$title_prefix checker didn't run (Now)"
+            push_title="Commons daily check didn't run"; push_line="Nothing was checked today. That's the checker, not necessarily the site."
           else
             site=$(jq '.failedSite' qc-out/site-health.json)
             ctl=$(jq '.failedControls' qc-out/site-health.json)
             if [ "$site" -eq 0 ] && [ "$ctl" -eq 0 ]; then
-              if [ -n "$open" ]; then gh issue close "$open" -R "$REPO" --comment "All checks pass and every planted control was caught. Closing. $RUN"; fi
+              if [ -n "$open" ]; then
+                gh issue close "$open" -R "$REPO" --comment "All checks pass and every planted control was caught. Closing. $RUN"
+                say "Commons daily check: all clear again" default "$(issue_url "$open")" "Every check passed and every planted control was caught. The issue is closed."
+              fi
               echo "All clear."; exit 0
             fi
             list=$(jq -r '.results[] | select(.ok|not) | "- " + (if .kind=="control" then "**[control]** " else "" end) + .id + " · " + .check + (if .detail != "" then " — " + .detail else "" end)' qc-out/site-health.json)
             if [ "$ctl" -gt 0 ]; then
               what="$ctl planted control(s) were not caught, so the checker or the protection it tests is broken. Treat this like a reject: don't trust today's all-clear lines until it's fixed."
+              push_title="Commons daily check: a checker is broken"; push_line="$what"
             else
               what="$site check(s) failed on the live site."
+              push_title="Commons daily check: $site failing"; push_line="$what"
             fi
             title="$title_prefix $((site + ctl)) failing (Now)"
             body="$what
@@ -113,9 +131,24 @@ jobs:
           if [ -n "$open" ]; then
             gh issue edit "$open" -R "$REPO" --title "$title"
             gh issue comment "$open" -R "$REPO" --body "$body"
+            url="$(issue_url "$open")"
           else
-            gh issue create -R "$REPO" --title "$title" --body "$body"
+            url="$(gh issue create -R "$REPO" --title "$title" --body "$body")"
           fi
+          say "$push_title" high "$url" "$push_line"
+
+      # F-21 (Dec 8, 2026): the alarm goes to Lindsay's phone as an ntfy push. The issue above stays the record;
+      # the push carries the top line and the issue's link. No push, no alarm: a push that can't go after its
+      # retries (or a missing NTFY_TOPIC secret) fails this step, so the run goes red.
+      - name: Push to the phone
+        if: always() && (steps.issue.outputs.push == 'yes' || inputs.plant == 'yes')
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          PUSH_TITLE: "${{ inputs.plant == 'yes' && 'PLANTED TEST: Commons daily check alarm' || steps.issue.outputs.title }}"
+          PUSH_BODY: "${{ inputs.plant == 'yes' && 'A planted test of the Commons alarm. Nothing is wrong with the site. If this reached your phone, the alarm path works.' || steps.issue.outputs.body }}"
+          PUSH_LINK: "${{ inputs.plant == 'yes' && format('{0}/{1}/actions/runs/{2}', github.server_url, github.repository, github.run_id) || steps.issue.outputs.link }}"
+          PUSH_PRIORITY: "${{ inputs.plant == 'yes' && 'high' || steps.issue.outputs.priority }}"
+        run: node scripts/push.mjs
 
       - name: Mark the run failed if anything failed
         if: env.MODE == 'on' && (steps.run.outcome == 'failure')

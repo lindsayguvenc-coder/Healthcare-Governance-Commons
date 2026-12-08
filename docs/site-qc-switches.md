@@ -11,7 +11,7 @@ New repository variable** (or tap an existing one to change it).
 | **Hard stop** | Actions tab → pick the workflow → **⋯ → Disable workflow** | GitHub doesn't start it at all. Undo with **Enable workflow**. |
 | **Off** | `SITE_QC_MODE` = `off` (or not set at all) | The scheduled run starts, sees the switch, and stops. Nothing is checked. |
 | **Quiet** | `SITE_QC_MODE` = `quiet` | Every check runs and the log is kept. Results show on the run's own page in the Actions tab. No issue, no email, and the run doesn't go red. For burn-in. |
-| **On** | `SITE_QC_MODE` = `on` | Failures open or update one GitHub issue per workflow, which emails you. It closes itself when a run passes. |
+| **On** | `SITE_QC_MODE` = `on` | Failures open or update one GitHub issue per workflow (the record) and push the top line to your phone (ntfy, below). It closes itself when a run passes, and says so on the phone. |
 
 Each run's title in the Actions list says its mode (`· on`, `· QUIET: …`,
 `· OFF: nothing checked`), because GitHub shows a green check for any run that
@@ -72,6 +72,23 @@ before Site QC and stays on), and the drift checks on every pull request.
    `SITE_QC_SKIP` while you sort it out.
 3. When the quiet runs look right, set `SITE_QC_MODE` = `on`. Turn up one
    workflow at a time with `SITE_QC_DAILY` or `SITE_QC_WEEKLY` if you'd rather.
+
+## Alarms go to the phone, not email (F-21, Dec 8, 2026)
+
+In **on** mode, the daily check, the weekly checks, the agents and the weekly
+backup push to your phone with ntfy (`scripts/push.mjs`): a short title, the
+top line, and a tap through to the issue or run. Email isn't an alarm here.
+
+- **Setup:** one repository secret, `NTFY_TOPIC` (Settings → Secrets and
+  variables → Actions → Secrets). Use the same topic as Agent QC Monitor's
+  alarms, so it's one subscription on the phone.
+- **No push, no alarm:** a missing topic, or a push ntfy still refuses after 3
+  tries, fails the step, so the run goes red. Never a quiet miss.
+- **Planted test:** Actions → pick the workflow → Run workflow → plant = yes.
+  No checks run and no issue opens; one push marked PLANTED TEST goes through
+  the same step and secret. Do it after setting the secret, and any time the
+  phone side is in doubt (instant delivery turned itself off once, F-15).
+- A push carries no visitor data: only the check's own words and a GitHub link.
 
 GitHub can also email you when a scheduled run fails, separately from these
 issues. In quiet mode runs never go red, so that can't happen. Your own
