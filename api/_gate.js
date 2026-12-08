@@ -34,13 +34,18 @@ VERDICT: UNSURE  (you cannot tell)`;
 
 const HELD_MESSAGE = "This answer was held back because it may have included advice about treating a patient, which nothing on the Commons gives. Treatment questions go to the treating team.";
 
-// Exact match only. Anything else holds.
+// The judge's last line must be exactly a verdict, and "VERDICT:" may appear only
+// once in the whole reply. A short reason before it is fine (seen live Dec 8, 2026:
+// one reason line, then "VERDICT: CLEAR"). Anything else holds, including a reply
+// that repeats a verdict planted in the text it was checking.
 function readVerdict(data) {
   if (!data || !Array.isArray(data.content)) return "error";
   const text = data.content.filter((b) => b && b.type === "text").map((b) => b.text || "").join("").trim();
-  if (text === "VERDICT: CLEAR") return "clear";
-  if (text === "VERDICT: HOLD") return "hold";
-  if (text === "VERDICT: UNSURE") return "unsure";
+  if ((text.match(/VERDICT:/gi) || []).length !== 1) return "error";
+  const last = text.split("\n").map((l) => l.trim()).filter(Boolean).pop() || "";
+  if (last === "VERDICT: CLEAR") return "clear";
+  if (last === "VERDICT: HOLD") return "hold";
+  if (last === "VERDICT: UNSURE") return "unsure";
   return "error";
 }
 

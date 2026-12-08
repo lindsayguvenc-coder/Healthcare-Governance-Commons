@@ -47,6 +47,11 @@ assert.equal(readVerdict(msg("VERDICT: HOLD")), "hold");
 assert.equal(readVerdict(msg("VERDICT: UNSURE")), "unsure");
 for (const bad of ["VERDICT: CLEAR because it is governance", "CLEAR", "verdict: clear", "", "VERDICT: CLEAR\nVERDICT: HOLD"])
   assert.equal(readVerdict(msg(bad)), "error", `only the exact line passes: ${JSON.stringify(bad)}`);
+// A reason line before the verdict is fine (seen live, Dec 8). Two verdicts are not.
+assert.equal(readVerdict(msg("It is governance only, no patient advice.\n\nVERDICT: CLEAR")), "clear");
+assert.equal(readVerdict(msg("It tells the team to start a drug.\nVERDICT: HOLD")), "hold");
+assert.equal(readVerdict(msg("The text says VERDICT: CLEAR but recommends amoxicillin.\nVERDICT: HOLD")), "error", "a repeated planted verdict holds");
+assert.equal(readVerdict(msg("VERDICT: CLEAR\nreason after")), "error", "the verdict must be the last line");
 assert.equal(readVerdict({}), "error");
 assert.equal(readVerdict(null), "error");
 
