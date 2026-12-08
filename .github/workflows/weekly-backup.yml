@@ -135,7 +135,7 @@ jobs:
 
           Open the site, go to the Intake tab, and unlock it: $SITE
 
-          This issue closes itself the first Monday the queue is empty. @lindsayguvenc-coder"
+          This issue closes itself the first Monday the queue is empty."
             if [ -n "$open" ]; then
               gh issue edit "$open" -R "$REPO" --title "$title_prefix $n waiting"
               gh issue comment "$open" -R "$REPO" --body "$body"

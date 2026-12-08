@@ -89,6 +89,9 @@ top line, and a tap through to the issue or run. Email isn't an alarm here.
   the same step and secret. Do it after setting the secret, and any time the
   phone side is in doubt (instant delivery turned itself off once, F-15).
 - A push carries no visitor data: only the check's own words and a GitHub link.
+- **No @mention in issues or pull requests the checks open** (F-21 second
+  half). An @mention makes GitHub email whatever the watch settings say, and
+  email isn't an alarm here. The push is how you hear; the issue is the record.
 
 ## What an issue and a run page say (F-22, F-23, Dec 8, 2026)
 
