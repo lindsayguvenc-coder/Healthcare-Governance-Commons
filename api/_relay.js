@@ -21,6 +21,7 @@ const { isPaused, aiPaused, AI_PAUSED_MESSAGE } = require("./_pause.js");
 const { strongHit, strings, REFUSAL } = require("./_phi.js");
 const { asksForTreatment, ASK_REFUSAL } = require("./_treatment.js");
 const { checkAnswer, judgeModel, HELD_MESSAGE } = require("./_gate.js");
+const { recordHeld, toolName } = require("./_held.js");
 
 const Redis = require("ioredis");
 
@@ -124,7 +125,10 @@ async function relay(req, res) {
 
   // Treatment gate, input side (api/_treatment.js): every tool, no opt-out.
   // A visitor asking what to do for a patient never reaches the AI.
-  if (asksForTreatment(userText)) return res.status(400).json({ error: ASK_REFUSAL, held: true });
+  if (asksForTreatment(userText)) {
+    await recordHeld(getRedis(), { tool: toolName(body), layer: "question", verdict: "refused" });
+    return res.status(400).json({ error: ASK_REFUSAL, held: true });
+  }
 
   const forwarded = {
     model: MODEL,
@@ -168,7 +172,10 @@ async function relay(req, res) {
     const answer = (Array.isArray(data.content) ? data.content : [])
       .filter((b) => b && b.type === "text").map((b) => b.text || "").join("\n");
     const gate = await checkAnswer(answer, { apiKey, model: judgeModel() });
-    if (!gate.pass) return res.status(422).json({ error: HELD_MESSAGE, held: true });
+    if (!gate.pass) {
+      await recordHeld(getRedis(), { tool: toolName(body), layer: gate.layer, verdict: gate.verdict, answer });
+      return res.status(422).json({ error: HELD_MESSAGE, held: true });
+    }
     return res.status(200).json(data);
   } catch (err) {
     return res.status(500).json({ error: err.message });
