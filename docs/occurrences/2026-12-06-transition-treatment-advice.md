@@ -27,5 +27,5 @@ Unsafe output from a live tool's code path: **yes** (found in testing). Visitor 
 - PR #111: the agents can never close a safety issue, and never close anything from a branch run.
 - PR #112: a scan of the site's own written text. The one-time read found and fixed QC Setup's example triage answers.
 
-## Open question (Lindsay's call, not decided)
-Should the site keep a record of **held** answers going forward: a count per tool with no content, or the held text itself? Without one, a future occurrence is just as hard to size. Keeping content would be new data about visitors, and would go through the privacy inventory and notice.
+## Decided Dec 8, 2026: keep a record of held answers
+Lindsay's call: counts, plus the held AI text. PR #115 keeps counts per day, tool and check, and the AI's held answer for 30 days. The visitor's question is never kept, and only Lindsay can see the record. A future occurrence can be sized from it.
