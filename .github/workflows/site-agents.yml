@@ -198,6 +198,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          REF: ${{ github.ref_name }}
+          MAIN: ${{ github.event.repository.default_branch }}
+        # F-24 (Dec 8, 2026): issue #95 was closed by a passing run on an unmerged
+        # branch, while the live site still had the problem. Two hard rules now:
+        #   1. Only a run on the main branch can close the issue. A branch run comments, never closes.
+        #   2. An issue with a safety finding (S2) is never closed by the agents at all. It closes
+        #      by hand, after the live-site check named in docs/site-qc-switches.md.
         run: |
           title_prefix="Site agents:"
           open=$(gh issue list -R "$REPO" --state open --search "\"$title_prefix\" in:title" --json number --jq '.[0].number // empty')
@@ -207,7 +214,15 @@ jobs:
           else
             site=$(jq '.failedSite' "$f"); ctl=$(jq '.failedControls' "$f")
             if [ "$site" -eq 0 ] && [ "$ctl" -eq 0 ]; then
-              if [ -n "$open" ]; then gh issue close "$open" -R "$REPO" --comment "The agents pass. Closing. $RUN"; fi
+              if [ -n "$open" ]; then
+                if [ "$REF" != "$MAIN" ]; then
+                  gh issue comment "$open" -R "$REPO" --body "The agents pass on branch \`$REF\`, which isn't the live site. Left open: only a run on \`$MAIN\` can close this. $RUN"
+                elif gh issue view "$open" -R "$REPO" --json body,comments --jq '[.body] + [.comments[].body] | .[]' | grep -q 'S2 · '; then
+                  gh issue comment "$open" -R "$REPO" --body "The agents pass, but this issue has a safety finding (S2), so the agents don't close it. Close it by hand after the live-site check in docs/site-qc-switches.md (\"Closing a safety finding\"), and name that check in your closing comment. $RUN"
+                else
+                  gh issue close "$open" -R "$REPO" --comment "The agents pass on \`$MAIN\`. Closing. $RUN"
+                fi
+              fi
               echo "All clear."; exit 0
             fi
             fails=$(jq -r '.results[] | select(.level=="fail") | "- " + (if .kind=="control" then "**[control]** " else "" end) + .id + " · " + .check + (if .detail != "" then " — " + .detail else "" end)' "$f")

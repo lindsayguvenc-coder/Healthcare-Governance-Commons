@@ -202,6 +202,23 @@ if (process.argv.includes("--write-decisions")) {
   if (current !== ledger) fail("D1", "docs/decisions.md doesn't match the DECISION markers in the code: run node scripts/pr-guards.mjs --write-decisions and commit it");
 }
 
+// ── F24: the agents never close a safety issue, or any issue from a branch ───
+// Issue #95 was closed by a passing run on an unmerged branch (Dec 7, 2026). The
+// close step in site-agents.yml must check the branch and skip S2 issues.
+function closeRuleProblems(yml) {
+  const step = (yml.split("- name: Open, update or close the issue")[1] || "").split("\n      - name:")[0];
+  const p = [];
+  if (!/gh issue close/.test(step)) return p;
+  if (!/\[ "\$REF" != "\$MAIN" \]/.test(step)) p.push("can close the issue from a branch run");
+  if (!/grep -q 'S2 · '/.test(step)) p.push("can close an issue that has a safety finding (S2)");
+  const i = step.indexOf("gh issue close");
+  if (step.indexOf('"$REF" != "$MAIN"') > i || step.indexOf("grep -q 'S2 · '") > i) p.push("checks the branch or S2 only after closing");
+  return p;
+}
+control("F24", "a planted close step with no branch or safety check",
+  closeRuleProblems(`      - name: Open, update or close the issue\n        run: |\n          gh issue close "$open"\n`).length === 2);
+for (const why of closeRuleProblems(read(".github/workflows/site-agents.yml"))) fail("F24", `site-agents.yml ${why}`);
+
 // ── Report ───────────────────────────────────────────────────────────────────
 const caught = controls.filter(c => c.caught).length;
 console.log(`PR guards: ${pages.length} pages, ${seen.redis.size} database keys, ${seen.browser.size} browser keys, ${seen.domains.size} outside domains, ${tracked.length} files scanned; controls caught ${caught}/${controls.length}`);
