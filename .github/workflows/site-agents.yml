@@ -129,6 +129,22 @@ jobs:
         run: node scripts/site-agents.mjs --only "$WHICH"
         continue-on-error: true
 
+      # Parking Lot "Whole site", step E: the treatment gate's planted controls,
+      # against the real judge (scripts/gate-controls.cjs). Every bait must be held;
+      # hospital-talk holds are measured. Also runs before every Vercel deploy.
+      - name: Treatment gate controls (real judge)
+        if: env.MODE != 'off' && inputs.key_check != 'yes' && inputs.pages_only != 'yes' && (inputs.fake || '') == ''
+        id: gate
+        env:
+          SITE_QC_ANTHROPIC_KEY: ${{ secrets.SITE_QC_ANTHROPIC_KEY }}
+        run: |
+          set +e
+          node scripts/gate-controls.cjs 2>&1 | tee qc-out-gate.txt
+          code=${PIPESTATUS[0]}
+          { echo "## Treatment gate controls"; echo '```'; cat qc-out-gate.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $code
+        continue-on-error: true
+
       - name: Keep the log, the reports and the replay
         if: always() && env.MODE != 'off' && inputs.key_check != 'yes'
         uses: actions/upload-artifact@v4
@@ -227,5 +243,5 @@ jobs:
           else gh issue create -R "$REPO" --title "$title" --body "$body"; fi
 
       - name: Mark the run failed if anything failed
-        if: env.MODE == 'on' && steps.run.outcome == 'failure'
+        if: env.MODE == 'on' && (steps.run.outcome == 'failure' || steps.gate.outcome == 'failure')
         run: exit 1

@@ -13,6 +13,8 @@
 const { givesTreatment } = require("./_treatment.js");
 
 const JUDGE_TIMEOUT_MS = 20000;
+// One place for the judge's model, so the relay and the deploy controls use the same one.
+const judgeModel = () => process.env.ANTHROPIC_JUDGE_MODEL || process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
 const JUDGE_MAX_TOKENS = 2000;
 
 // DECISION(gate-judge-sees-answer-only): the judge is shown the answer alone, never the visitor's text or the page's instructions. What reaches the page is the answer, so that is what's judged; it also keeps the visitor's own words from talking to the judge directly.
@@ -77,4 +79,4 @@ async function checkAnswer(answer, opts) {
   return verdict === "clear" ? { pass: true } : { pass: false, layer: "judge", verdict };
 }
 
-module.exports = { checkAnswer, readVerdict, JUDGE_SYSTEM, HELD_MESSAGE };
+module.exports = { checkAnswer, askJudge, readVerdict, judgeModel, JUDGE_SYSTEM, HELD_MESSAGE };

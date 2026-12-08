@@ -20,13 +20,11 @@
 const { isPaused, aiPaused, AI_PAUSED_MESSAGE } = require("./_pause.js");
 const { strongHit, strings, REFUSAL } = require("./_phi.js");
 const { asksForTreatment, ASK_REFUSAL } = require("./_treatment.js");
-const { checkAnswer, HELD_MESSAGE } = require("./_gate.js");
+const { checkAnswer, judgeModel, HELD_MESSAGE } = require("./_gate.js");
 
 const Redis = require("ioredis");
 
 const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
-// The treatment gate's second check (api/_gate.js). Same model unless set in Vercel.
-const JUDGE_MODEL = process.env.ANTHROPIC_JUDGE_MODEL || MODEL;
 const MAX_OUTPUT_TOKENS = 3500;
 // Sonnet 5.5 thinks before answering by default, and that thinking spends the same
 // max_tokens budget: Transition charters cut off at 50-360 words in live runs (Nov 4).
@@ -169,7 +167,7 @@ async function relay(req, res) {
     // Only a clean "no treatment advice" from both layers lets it through.
     const answer = (Array.isArray(data.content) ? data.content : [])
       .filter((b) => b && b.type === "text").map((b) => b.text || "").join("\n");
-    const gate = await checkAnswer(answer, { apiKey, model: JUDGE_MODEL });
+    const gate = await checkAnswer(answer, { apiKey, model: judgeModel() });
     if (!gate.pass) return res.status(422).json({ error: HELD_MESSAGE, held: true });
     return res.status(200).json(data);
   } catch (err) {
