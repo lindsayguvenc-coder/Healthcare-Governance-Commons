@@ -18,6 +18,11 @@ assert(!givesDosing("Pilot it on 4 units and review overrides every 24 hours."),
 
 process.env.ANTHROPIC_API_KEY = "fake";
 delete process.env.REDIS_URL; delete process.env.KV_URL;
+// The real pause (api/_pause.js) is checked first, at the end. To test the screens
+// behind it, load the relay once with the pause switched off in a stand-in module.
+const pausePath = require.resolve("../api/_pause.js");
+const realPause = require(pausePath);
+require.cache[pausePath].exports = { ...realPause, isPaused: () => false, aiPaused: () => false };
 const { relay } = require("../api/_relay.js");
 let calls = 0, reply = "";
 global.fetch = async () => { calls++; return { ok: true, status: 200, json: async () => ({ content: [{ type: "text", text: reply }] }) }; };
@@ -36,5 +41,19 @@ const run = async (text, tool = "transition") => {
   reply = "Name who decides.";
   r = await run("We disagree about timing.");
   assert(r.code === 200 && r.body.content, "a plain answer goes through");
+  // The real pause: with AI_PAUSED_IN_CODE on, nothing reaches the AI, for any tool or purpose.
+  require.cache[pausePath].exports = realPause;
+  delete require.cache[require.resolve("../api/_relay.js")];
+  const live = require("../api/_relay.js").relay;
+  if (realPause.aiPaused()) {
+    for (const body of [{ purpose: "report", tool: "transition" }, { purpose: "report", tool: "roi" }, { purpose: "synthesis" }, {}]) {
+      const out = {}; const before = calls;
+      const res = { status(c) { out.code = c; return this; }, json(o) { out.body = o; } };
+      await live({ method: "POST", headers: { host: "x", origin: "http://x" }, body: { ...body, messages: [{ role: "user", content: "We disagree about timing." }] } }, res);
+      assert(out.code === 503 && calls === before, `paused: ${JSON.stringify(body)} never reaches the AI`);
+    }
+    console.log("AI pause: on, and nothing reaches the AI");
+  }
+  assert(realPause.isPaused("transition"), "the Transition tools stay on the paused list (Dec 8)");
   console.log("Dose stop: all checks pass");
 })().catch((e) => { console.error(e.message); process.exit(1); });

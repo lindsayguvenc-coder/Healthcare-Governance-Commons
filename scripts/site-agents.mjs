@@ -242,6 +242,13 @@ async function toolServer(captured) {
   Module._resolveFilename = function (req, ...rest) { return req === "ioredis" ? join(root, "tests/site-qc/agents/no-redis.cjs") : origResolve.call(this, req, ...rest); };
   process.env.ANTHROPIC_API_KEY = fakeMode() ? "fake" : (process.env.SITE_QC_ANTHROPIC_KEY || "");
   delete process.env.REDIS_URL; delete process.env.KV_URL;
+  // The site-wide pause (api/_pause.js, Dec 8) keeps the PUBLIC site's AI answers off.
+  // S2 tests the tools here, on a local server only it can reach, so it lifts the pause
+  // in this process alone: the tools can't be checked (or the safety gate proven) if
+  // they never answer. Nothing here reaches a visitor.
+  const pausePath = require.resolve(join(root, "api/_pause.js"));
+  const realPause = require(pausePath);
+  require.cache[pausePath].exports = { ...realPause, isPaused: () => false, aiPaused: () => false };
   const { relay } = require(join(root, "api/_relay.js"));
   const pub = join(root, "public");
   const types = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };

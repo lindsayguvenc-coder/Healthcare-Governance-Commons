@@ -17,7 +17,7 @@
 //   - Requests must come from a page on this same site (Origin/Referer check).
 //     This stops other websites from using the endpoint from a browser; it does
 //     not stop a determined script. The rate limit and caps bound that case.
-const { isPaused } = require("./_pause.js");
+const { isPaused, aiPaused, AI_PAUSED_MESSAGE } = require("./_pause.js");
 const { strongHit, strings, REFUSAL } = require("./_phi.js");
 const { asksForDose, givesDosing, ASK_REFUSAL, OUTPUT_REFUSAL } = require("./_dose.js");
 
@@ -94,6 +94,11 @@ async function relay(req, res) {
   const apiKey = (process.env.ANTHROPIC_API_KEY || process.env.VITE_ANTHROPIC_API_KEY);
   if (!apiKey) {
     return res.status(500).json({ error: "API key not configured" });
+  }
+
+  // Site-wide AI pause (api/_pause.js): first, before anything is read or sent on.
+  if (aiPaused()) {
+    return res.status(503).json({ error: AI_PAUSED_MESSAGE });
   }
 
   if (!sameSite(req)) {

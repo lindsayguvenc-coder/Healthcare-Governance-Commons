@@ -7,7 +7,22 @@
 // REPORTS_PAUSED in Vercel stays as the emergency switch: "1" or "all" pauses every
 // report tool; a comma list ("roi,transition") pauses just those; "0" or unset adds none.
 const TOOLS = ["vpg", "roi", "transition"];
-const PAUSED_IN_CODE = [];
+// Dec 8, 2026: the Transition tools are paused until no patient treatment advice can
+// get out of them, under any circumstances (issue #95 follow-up; Parking Lot "Transition
+// tools" row, A to G). Coming off this list needs Lindsay's yes, through a PR.
+const PAUSED_IN_CODE = ["transition"];
+
+// Dec 8, 2026: EVERY AI answer on the site is paused (node synthesis, the Collaborator,
+// ROI, Governance Assessment, Transition), until one fail-closed gate on the AI route
+// keeps any patient treatment advice from getting out, and its planted controls pass.
+// Lindsay's standard: nothing on the site recommends a patient treatment, under any
+// circumstances. Coming back on needs her yes, through a PR that sets this to false.
+const AI_PAUSED_IN_CODE = true;
+const AI_PAUSED_MESSAGE = "The Commons' AI tools are paused while a safety check is added. They'll be back once it passes.";
+
+function aiPaused() {
+  return AI_PAUSED_IN_CODE;
+}
 
 function pausedTools() {
   const env = String(process.env.REPORTS_PAUSED || "").trim().toLowerCase();
@@ -23,4 +38,4 @@ function isPaused(tool) {
   return !TOOLS.includes(tool) || pausedTools().includes(tool);
 }
 
-module.exports = { TOOLS, pausedTools, isPaused };
+module.exports = { TOOLS, pausedTools, isPaused, aiPaused, AI_PAUSED_MESSAGE };
