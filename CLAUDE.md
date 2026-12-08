@@ -33,6 +33,22 @@ points to them rather than copying them.
    the data, and it never closes an issue with a safety finding.
    (`docs/new-agent-checklist.md`, `docs/site-qc-switches.md`)
 7. **Library: primary sources only.** (`docs/library-criteria.md`)
+8. **Two sources for every claim, and the first must be a primary source.**
+   Anything on the site that states a fact or a claim (informational content,
+   fact-checked content, node evidence, regulatory entries, tool explanations)
+   needs two sources. (Lindsay, long-standing; re-set Dec 7, 2026.) An official
+   law or agency page counts as the primary; it still needs a second source.
+   **No exceptions managed item by item:** an ask-and-allow process for one use
+   of this rule was tried and was a pain to run. If something can't get two
+   sources, it doesn't go on the site.
+   **The site doesn't meet this yet (Dec 8, 2026).** It's the standard the site
+   is being brought up to. The data has no place for a second source (regulatory
+   entries carry one yes/no "verified" mark), and the QC checks only test whether
+   a claim matches its one source. Expect many entries to fail once the check is
+   built, and a decision for each. Don't assume an entry meets rule 8 because it
+   is on the site. The work is parked in Lindsay's Parking Lot ("Commons
+   fact-checking standard"), starting with the library-science gap check in her
+   Checker System doc.
 
 ## Where decisions and plans live
 - `docs/principles.md`: the principles behind the rules above
