@@ -43,7 +43,7 @@ jobs:
         run: |
           if [ "${{ inputs.plant }}" = "yes" ]; then echo "::notice::Planted push test: the checks don't run and no issue is opened. One PLANTED TEST push goes to the phone through the real push step."; exit 0; fi
           case "$MODE" in
-            off) echo "::notice::Site health (daily) is switched off (MODE=off). Nothing was checked. Turn it on with the SITE_QC_MODE repository variable: quiet or on." ;;
+            off) echo "## OFF: Commons daily check is switched off. Nothing was checked." >> "$GITHUB_STEP_SUMMARY"; echo "::notice::Site health (daily) is switched off (MODE=off). Nothing was checked. Turn it on with the SITE_QC_MODE repository variable: quiet or on." ;;
             quiet) echo "::notice::Quiet mode: checks run and the log is kept, but no issue is opened and no email is sent." ;;
             on) echo "On: checks run; failures open or update one GitHub issue, which emails Lindsay." ;;
             *) echo "::error::Unknown MODE '$MODE'. Use off, quiet or on."; exit 1 ;;
@@ -62,6 +62,11 @@ jobs:
         run: node scripts/site-health.mjs
         continue-on-error: true
 
+      # F-23: the run page's first line says the mode and the answer, so a green run can't be misread.
+      - name: The answer, first
+        if: always() && env.MODE != 'off'
+        run: node scripts/qc-issue.mjs headline daily "$MODE" qc-out/site-health.json
+
       - name: Keep the log
         if: always() && env.MODE != 'off'
         uses: actions/upload-artifact@v4
@@ -75,7 +80,7 @@ jobs:
         run: |
           f=qc-out/site-health.json
           {
-            echo "## Quiet mode: no issue opened, no email"
+            echo "### Quiet mode: no issue opened, no push"
             if [ -f qc-out/site-browser.json ] && [ "$f" = "qc-out/site-weekly.json" ]; then extra=qc-out/site-browser.json; else extra=; fi
             if [ ! -f "$f" ]; then echo "The checks didn't finish. See the log above."; exit 0; fi
             echo
@@ -111,20 +116,11 @@ jobs:
               fi
               echo "All clear."; exit 0
             fi
-            list=$(jq -r '.results[] | select(.ok|not) | "- " + (if .kind=="control" then "**[control]** " else "" end) + .id + " · " + .check + (if .detail != "" then " — " + .detail else "" end)' qc-out/site-health.json)
-            if [ "$ctl" -gt 0 ]; then
-              what="$ctl planted control(s) were not caught, so the checker or the protection it tests is broken. Treat this like a reject: don't trust today's all-clear lines until it's fixed."
-              push_title="Commons daily check: a checker is broken"; push_line="$what"
-            else
-              what="$site check(s) failed on the live site."
-              push_title="Commons daily check: $site failing"; push_line="$what"
-            fi
+            # F-22: how bad + what to do first, a broken checker on its own, warnings grouped (scripts/qc-issue.mjs)
+            node scripts/qc-issue.mjs daily qc-out/site-health.json
+            push_title=$(cat qc-out/issue/push_title); push_line=$(cat qc-out/issue/push_line)
             title="$title_prefix $((site + ctl)) failing (Now)"
-            body="$what
-
-          $list
-
-          Run log and CSV for the Agent Fleet QC page: $RUN
+            body="$(cat qc-out/issue/body.md)
 
           This issue closes itself the first morning everything passes. @lindsayguvenc-coder"
           fi

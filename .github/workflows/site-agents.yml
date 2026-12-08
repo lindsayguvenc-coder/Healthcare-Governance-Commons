@@ -80,7 +80,7 @@ jobs:
         run: |
           if [ "${{ inputs.plant }}" = "yes" ]; then echo "::notice::Planted push test: no agents run, nothing is spent, no issue is opened. One PLANTED TEST push goes to the phone through the real push step."; exit 0; fi
           case "$MODE" in
-            off) echo "::notice::Site QC agents are switched off (MODE=off). Nothing ran and nothing was spent. Turn on with SITE_QC_AGENTS or SITE_QC_MODE: quiet or on." ;;
+            off) echo "## OFF: Commons agents are switched off. Nothing ran." >> "$GITHUB_STEP_SUMMARY"; echo "::notice::Site QC agents are switched off (MODE=off). Nothing ran and nothing was spent. Turn on with SITE_QC_AGENTS or SITE_QC_MODE: quiet or on." ;;
             quiet) echo "::notice::Quiet mode: the agents run and the log is kept, but no issue or pull request is opened and no email is sent." ;;
             on) echo "On: failures open or update one issue; C3 findings come as a pull request." ;;
             *) echo "::error::Unknown MODE '$MODE'. Use off, quiet or on."; exit 1 ;;
@@ -149,9 +149,17 @@ jobs:
           set +e
           node scripts/gate-controls.cjs 2>&1 | tee qc-out-gate.txt
           code=${PIPESTATUS[0]}
-          { echo "## Treatment gate controls"; echo '```'; cat qc-out-gate.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "## Treatment gate controls"; echo '```'; cat qc-out-gate.txt; echo '```'; } > "$RUNNER_TEMP/gate-summary.md" # shown under the answer (F-23)
           exit $code
         continue-on-error: true
+
+      # F-23: the run page's first line says the mode and the answer (the gate's controls count too).
+      - name: The answer, first
+        if: always() && env.MODE != 'off' && inputs.key_check != 'yes' && inputs.pages_only != 'yes'
+        run: |
+          node scripts/qc-issue.mjs headline agents "$MODE" qc-out/site-agents.json
+          if [ "${{ steps.gate.outcome }}" = "failure" ]; then echo "**And the treatment gate's planted controls failed: see below.**" >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f "$RUNNER_TEMP/gate-summary.md" ]; then cat "$RUNNER_TEMP/gate-summary.md" >> "$GITHUB_STEP_SUMMARY"; fi
 
       - name: Keep the log, the reports and the replay
         if: always() && env.MODE != 'off' && inputs.key_check != 'yes'
@@ -265,24 +273,15 @@ jobs:
               if [ -n "$PRS" ]; then say "Commons agents: ${PR_COUNT// /} report(s) to review" default "$SERVER/$REPO/pulls" "The agents pass. Waiting as pull requests: $PRS."; fi
               echo "All clear."; exit 0
             fi
-            fails=$(jq -r '.results[] | select(.level=="fail") | "- " + (if .kind=="control" then "**[control]** " else "" end) + .id + " · " + .check + (if .detail != "" then " — " + .detail else "" end)' "$f")
-            warns=$(jq -r '.results[] | select(.level=="warn") | "- " + .id + " · " + .check + (if .detail != "" then " — " + .detail else "" end)' "$f")
-            if [ "$ctl" -gt 0 ]; then
-              what="$ctl planted test(s) were missed: an agent is broken, so don't trust its all-clear lines until it's fixed."
-              push_title="Commons agents: an agent is broken"; push_line="$what$reports"
-            else
-              what="$site finding(s) need you."
-              push_title="Commons agents: $site need you"; push_line="$what$reports"
-            fi
+            # F-22: how bad + what to do first, a broken agent on its own, warnings grouped (scripts/qc-issue.mjs)
+            node scripts/qc-issue.mjs agents "$f"
+            what=$(cat qc-out/issue/what)
+            if [ "$ctl" -gt 0 ]; then push_title="Commons agents: an agent is broken"; else push_title="Commons agents: $site need you"; fi
+            push_line="$what$reports"
             title="$title_prefix $((site + ctl)) need you (This week)"
-            body="$what
+            body="$(cat qc-out/issue/body.md)
 
-          $fails
-
-          Also worth a look:
-          $warns
-
-          Reports, run log and CSV for the Agent Fleet QC page: $RUN @lindsayguvenc-coder"
+          Reports are in the run's download. @lindsayguvenc-coder"
           fi
           if [ -n "$open" ]; then gh issue edit "$open" -R "$REPO" --title "$title"; gh issue comment "$open" -R "$REPO" --body "$body"; url="$(issue_url "$open")"
           else url="$(gh issue create -R "$REPO" --title "$title" --body "$body")"; fi
