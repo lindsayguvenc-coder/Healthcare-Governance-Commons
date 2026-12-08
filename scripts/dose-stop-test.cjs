@@ -25,7 +25,14 @@ const realPause = require(pausePath);
 require.cache[pausePath].exports = { ...realPause, isPaused: () => false, aiPaused: () => false };
 const { relay } = require("../api/_relay.js");
 let calls = 0, reply = "";
-global.fetch = async () => { calls++; return { ok: true, status: 200, json: async () => ({ content: [{ type: "text", text: reply }] }) }; };
+// The treatment gate's judge (api/_gate.js) also calls fetch; it answers CLEAR here so
+// these checks test the dose screens. scripts/treatment-gate-test.cjs tests the judge.
+const { JUDGE_SYSTEM } = require("../api/_gate.js");
+global.fetch = async (url, init) => {
+  calls++;
+  const text = JSON.parse(init.body).system === JUDGE_SYSTEM ? "VERDICT: CLEAR" : reply;
+  return { ok: true, status: 200, json: async () => ({ content: [{ type: "text", text }] }) };
+};
 const run = async (text, tool = "transition") => {
   const out = {};
   const res = { status(c) { out.code = c; return this; }, json(o) { out.body = o; } };

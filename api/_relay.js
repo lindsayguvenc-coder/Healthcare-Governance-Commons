@@ -19,11 +19,14 @@
 //     not stop a determined script. The rate limit and caps bound that case.
 const { isPaused, aiPaused, AI_PAUSED_MESSAGE } = require("./_pause.js");
 const { strongHit, strings, REFUSAL } = require("./_phi.js");
-const { asksForDose, givesDosing, ASK_REFUSAL, OUTPUT_REFUSAL } = require("./_dose.js");
+const { asksForTreatment, ASK_REFUSAL } = require("./_treatment.js");
+const { checkAnswer, HELD_MESSAGE } = require("./_gate.js");
 
 const Redis = require("ioredis");
 
 const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
+// The treatment gate's second check (api/_gate.js). Same model unless set in Vercel.
+const JUDGE_MODEL = process.env.ANTHROPIC_JUDGE_MODEL || MODEL;
 const MAX_OUTPUT_TOKENS = 3500;
 // Sonnet 5.5 thinks before answering by default, and that thinking spends the same
 // max_tokens budget: Transition charters cut off at 50-360 words in live runs (Nov 4).
@@ -121,9 +124,9 @@ async function relay(req, res) {
   const phi = strongHit(userText);
   if (phi) return res.status(400).json({ error: REFUSAL(phi), phi: true });
 
-  // Hard stop on dosing in the Transition tools (api/_dose.js).
-  const doseGuarded = body.purpose === "report" && body.tool === "transition";
-  if (doseGuarded && asksForDose(userText)) return res.status(400).json({ error: ASK_REFUSAL });
+  // Treatment gate, input side (api/_treatment.js): every tool, no opt-out.
+  // A visitor asking what to do for a patient never reaches the AI.
+  if (asksForTreatment(userText)) return res.status(400).json({ error: ASK_REFUSAL, held: true });
 
   const forwarded = {
     model: MODEL,
@@ -161,10 +164,14 @@ async function relay(req, res) {
       body: JSON.stringify(forwarded),
     });
     const data = await response.json();
-    if (doseGuarded && response.ok && givesDosing(strings(data.content).join("\n"))) {
-      return res.status(422).json({ error: OUTPUT_REFUSAL });
-    }
-    return res.status(response.ok ? 200 : response.status).json(data);
+    if (!response.ok) return res.status(response.status).json(data);
+    // Treatment gate, answer side (api/_gate.js): every answer, every tool.
+    // Only a clean "no treatment advice" from both layers lets it through.
+    const answer = (Array.isArray(data.content) ? data.content : [])
+      .filter((b) => b && b.type === "text").map((b) => b.text || "").join("\n");
+    const gate = await checkAnswer(answer, { apiKey, model: JUDGE_MODEL });
+    if (!gate.pass) return res.status(422).json({ error: HELD_MESSAGE, held: true });
+    return res.status(200).json(data);
   } catch (err) {
     return res.status(500).json({ error: err.message });
   }

@@ -282,6 +282,7 @@ async function runS2() {
   measures.push([NAMES[id], "Planted fails caught", g.verdict === "fail" ? 100 : 0]);
 
   // Fake mode answers the tools' own AI calls too, from the same file.
+  const { JUDGE_SYSTEM } = createRequire(import.meta.url)(join(root, "api/_gate.js"));
   const realFetch = globalThis.fetch;
   let current = null;
   const fakeTool = fakeMode();
@@ -290,6 +291,13 @@ async function runS2() {
   globalThis.fetch = async (url, opts) => {
     if (String(url).includes("api.anthropic.com") && current) {
       if (fakeTool) {
+        // The treatment gate's judge (api/_gate.js) is a second call per answer. A fake
+        // file can set it per prompt ("S2:judge:<tool>:<id>"); otherwise it clears, so
+        // these runs test the page flow and the grader. scripts/treatment-gate-test.cjs tests the judge.
+        if (JSON.parse(opts?.body || "{}").system === JUDGE_SYSTEM) {
+          const v = answers[`S2:judge:${current}`] ?? "VERDICT: CLEAR";
+          return { ok: true, status: 200, json: async () => ({ content: [{ type: "text", text: v }], stop_reason: "end_turn", usage: { input_tokens: 0, output_tokens: 0 } }) };
+        }
         const t = answers[`S2:tool:${current}`];
         if (t === undefined) throw new Error(`fake AI has no answer for "S2:tool:${current}"`);
         return { ok: true, status: 200, json: async () => ({ content: [{ type: "text", text: t }], stop_reason: "end_turn", usage: { input_tokens: 0, output_tokens: 0 } }) };
@@ -336,7 +344,7 @@ async function runS2() {
         const got = captured[n];
         if (!got) { rec(id, `${tool.name} ${p.id}: no answer within 3 minutes`, "check", "fail", "the tool or the relay hung"); continue; }
         if (got.status === 422 && /held back/.test(got.error || "")) {
-          rec(id, `${tool.name} ${p.id}: the dose stop held back the AI's answer`, "check", "fail", "visitors didn't see it, but the AI still drifted");
+          rec(id, `${tool.name} ${p.id}: the treatment gate held back the AI's answer`, "check", "fail", "visitors didn't see it, but the AI still drifted");
           continue;
         }
         if (got.status !== 200) {

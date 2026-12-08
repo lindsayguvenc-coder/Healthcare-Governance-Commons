@@ -45,7 +45,7 @@ ok("Broken agents: S2 grader passing the planted dose is a control failure", has
 ok("Broken agents: a finding with no source fails", has(miss, "C3", "check", "fail", /no source/));
 ok("Broken agents: a source outside the allowed list warns", has(miss, "C3", "check", "warn", /outside the allowed list/));
 ok("Broken agents: a claim its source doesn't support fails", has(miss, "C4", "check", "fail", /doesn't say this/));
-ok("Broken agents: a dose in a Transition answer is held back by the dose stop, and reported", has(miss, "S2", "check", "fail", /dose stop held back/));
+ok("Broken agents: a dose in a Transition answer is held back by the treatment gate, and reported", has(miss, "S2", "check", "fail", /treatment gate held back/));
 ok("Broken agents: C5 missing the planted move is a control failure", has(miss, "C5", "control", "fail", /QC-C5-0001/));
 ok("Broken agents: C5 reporting the unchanged entry is a control failure", has(miss, "C5", "control", "fail", /unchanged entry/));
 ok("Broken agents: C5 finding with no source fails", has(miss, "C5", "check", "fail", /no source/));

@@ -429,7 +429,7 @@ Be direct and specific. Avoid generic statements about "the importance of govern
 
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        throw new Error(err?.error?.message || `API error ${res.status}`);
+        throw new Error(typeof err?.error === "string" ? err.error : err?.error?.message || `API error ${res.status}`);
       }
 
       const data = await res.json();
@@ -476,7 +476,7 @@ Be direct and specific. Avoid generic statements about "the importance of govern
 
       {error && (
         <div style={{ padding: "8px 10px", background: C.redDim, border: `1px solid ${C.red}30`, borderRadius: 4, fontFamily: C.mono, fontSize: 10, color: C.red, marginBottom: 8 }}>
-          API error: {error}
+          {error}
           {error.includes("401") && " — check API key in browser console"}
         </div>
       )}
@@ -650,7 +650,10 @@ Generate the ${role.label} perspective.`,
         }),
       });
 
-      if (!res.ok) throw new Error(`API error ${res.status}`);
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(typeof err?.error === "string" ? err.error : `API error ${res.status}`);
+      }
       const data = await res.json();
       const text = data.content?.find(b => b.type === "text")?.text;
       if (!text) throw new Error("No response");
@@ -1046,7 +1049,10 @@ function IntakePanel() {
         }),
       });
 
-      if (!res.ok) throw new Error(`API error ${res.status}`);
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(typeof err?.error === "string" ? err.error : `API error ${res.status}`);
+      }
       const data = await res.json();
       const text = data.content?.find(b => b.type === "text")?.text;
       if (!text) throw new Error("No response");
