@@ -14,11 +14,14 @@
 // Also:
 // POST { action: "unpublish", nodeId, id }: takes an approved contribution down.
 // GET ?view=published: every published contribution, newest first.
+// GET ?view=held: the treatment gate's record of held answers (api/_held.js):
+// counts per day, tool and layer, and the held AI text from the last 30 days.
 // Weekly backup (x-backup-token): GET ?export=1 returns published contributions,
 // the decision log, stats, and how many items are waiting (a count, never content); POST { action: "clear-decisions", count } then
 // removes exactly the oldest `count` log entries that were just archived.
 const { getRedis, isPrivate, isBackup, count, domainOf, STATS_KEY, PENDING_KEY, approvedKey, NODE_IDS } = require("./_queue.js");
 const { reviewItem, REASONS } = require("./_review.js");
+const { readHeld } = require("./_held.js");
 
 const LOG_KEY = "suggest:decisions";
 const LOG_MAX = 5000;
@@ -60,6 +63,11 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, cleared: Math.min(n, len), remaining: Math.max(0, len - n) });
     }
     return res.status(400).json({ error: "Backup token can only export or clear-decisions" });
+  }
+
+  // Password only, never the backup token: held AI text stays out of backups.
+  if (req.method === "GET" && req.query?.view === "held") {
+    return res.status(200).json(await readHeld(client));
   }
 
   if (req.method === "GET" && req.query?.view === "published") {

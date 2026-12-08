@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "node scripts/treatment-text-scan.cjs && node scripts/gate-controls.cjs --deploy && vite build",
     "preview": "vite preview",
-    "check": "node scripts/check.mjs && node scripts/dose-stop-test.cjs && node scripts/treatment-gate-test.cjs && node scripts/treatment-text-scan.cjs && node scripts/build-kit-offline.mjs --verify"
+    "check": "node scripts/check.mjs && node scripts/dose-stop-test.cjs && node scripts/treatment-gate-test.cjs && node scripts/held-record-test.cjs && node scripts/treatment-text-scan.cjs && node scripts/build-kit-offline.mjs --verify"
   },
   "dependencies": {
     "react": "^18.2.0",

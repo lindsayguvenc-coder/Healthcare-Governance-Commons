@@ -32,6 +32,16 @@
       "notice": "Usage limits"
     },
     {
+      "pattern": "gate:held:counts",
+      "what": "Counts of AI answers and questions the treatment check held back, per day, tool and layer; no text",
+      "notice": "Held-back answers"
+    },
+    {
+      "pattern": "gate:held:answers",
+      "what": "The AI's own held-back answers (never the visitor's question), deleted after 30 days; owner-only",
+      "notice": "Held-back answers"
+    },
+    {
       "pattern": "user_documents",
       "what": "Private document library (password only)",
       "notice": "Document library"
