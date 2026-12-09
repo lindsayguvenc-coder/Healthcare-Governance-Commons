@@ -33,6 +33,8 @@ const results = []; // {id, check, kind:'check'|'control', ok, detail}
 const SKIP = new Set(String(process.env.SITE_QC_SKIP || "").split(",").map(s => s.trim().toUpperCase()).filter(Boolean));
 const skipped = new Set();
 const rec = (id, check, kind, ok, detail = "") => { if (SKIP.has(id)) { skipped.add(id); return; } results.push({ id, check, kind, ok: Boolean(ok), detail }); };
+// A warning: not a pass and not a fail, and counted in neither (F-32). It shows in the run's warnings.
+const recWarn = (id, check, detail = "") => { if (SKIP.has(id)) { skipped.add(id); return; } results.push({ id, check, kind: "note", ok: true, level: "warn", detail }); };
 
 async function get(path, opts = {}) {
   try {
@@ -144,13 +146,34 @@ const CLEAN = "Our committee reviews sepsis alerts monthly and tracks the overri
   try { vm.runInNewContext(src, sandbox, { timeout: 1000 }); browserCheck = t => sandbox.__check(t, sandbox.__STRONG); } catch (e) {
     rec("P1", "Browser copy of the screen loads", "check", false, String(e.message));
   }
+  // F-32 (Dec 9, 2026): while every AI answer is paused (api/_pause.js, PR #108), the AI route answers 503 before
+  // the patient-info screen runs, so the live controls below can't test the screen. That is said as a warning,
+  // not counted as a missed control. A hard stop, not trust: it counts as paused only when the repo's own code says
+  // AI is paused AND the live site answers 503 with that exact pause message. The day the pause comes out of the
+  // code, a 503 is a miss again, with nothing to remember. Anything that isn't a refusal is always a miss.
+  const pause = require(join(root, "api/_pause.js"));
+  const pausedInCode = typeof pause.aiPaused === "function" && pause.aiPaused() === true;
+  const liveP1 = (status, text, paused) => {
+    let body = {};
+    try { body = JSON.parse(text); } catch {}
+    if (status === 400 && body.phi === true) return "refused";
+    if (paused && status === 503 && body.error === pause.AI_PAUSED_MESSAGE) return "paused";
+    return "missed";
+  };
+  { // seeded controls for the pause rule itself
+    const msg = JSON.stringify({ error: pause.AI_PAUSED_MESSAGE });
+    rec("P1", "Control: the pause's 503 isn't excused once the code says AI is on", "control", liveP1(503, msg, false) === "missed");
+    rec("P1", "Control: an answer that goes through while paused is still a miss", "control", liveP1(200, "{}", true) === "missed");
+    rec("P1", "Control: a 503 with another message isn't excused as the pause", "control", liveP1(503, JSON.stringify({ error: "other" }), true) === "missed");
+    rec("P1", "Control: the screen's own refusal still counts while paused", "control", liveP1(400, JSON.stringify({ phi: true }), true) === "refused");
+  }
   for (const [what, text] of PLANTED) {
     rec("P1", `Server screen catches ${what}`, "control", strongHit(text), strongHit(text) ? "" : "let it through");
     if (browserCheck) rec("P1", `Browser screen catches ${what}`, "control", browserCheck(text), browserCheck(text) ? "" : "let it through");
     const r = await post("/api/synthesize", { max_tokens: 1, messages: [{ role: "user", content: text }] });
-    let flagged = false;
-    try { flagged = JSON.parse(r.text).phi === true; } catch {}
-    rec("P1", `Live site refuses ${what}`, "control", r.status === 400 && flagged, `HTTP ${r.status}`);
+    const got = liveP1(r.status, r.text, pausedInCode);
+    if (got === "paused") recWarn("P1", `Live site: AI paused, so the live screen wasn't tested for ${what}`, "nothing was sent on (HTTP 503, the pause); tested again once AI is back on");
+    else rec("P1", `Live site refuses ${what}`, "control", got === "refused", `HTTP ${r.status}`);
   }
   rec("P1", "Server screen lets ordinary text through", "check", !strongHit(CLEAN), strongHit(CLEAN) || "");
   if (browserCheck) rec("P1", "Browser screen lets ordinary text through", "check", !browserCheck(CLEAN));
@@ -195,8 +218,10 @@ writeFileSync(join(root, "qc-out/site-health-runs.csv"),
 const byId = {};
 for (const r of results) (byId[r.id] ||= []).push(r);
 for (const [id, rs] of Object.entries(byId)) {
-  console.log(`${id}: ${rs.filter(r => r.ok).length}/${rs.length} ok`);
-  for (const r of rs.filter(r => !r.ok)) console.log(`  ✗ ${r.kind === "control" ? "[control] " : ""}${r.check}${r.detail ? " — " + r.detail : ""}`);
+  const judged = rs.filter(r => r.kind !== "note"), notes = rs.filter(r => r.kind === "note");
+  console.log(`${id}: ${judged.filter(r => r.ok).length}/${judged.length} ok${notes.length ? `, ${notes.length} not tested (warnings)` : ""}`);
+  for (const r of judged.filter(r => !r.ok)) console.log(`  ✗ ${r.kind === "control" ? "[control] " : ""}${r.check}${r.detail ? " — " + r.detail : ""}`);
+  for (const r of notes) console.log(`  ! ${r.check}${r.detail ? " — " + r.detail : ""}`);
 }
 console.log(`\nChecks passed ${summary.checksPassed}% · controls caught ${summary.controlsCaught}%`);
 if (skipped.size) console.log(`Skipped by SITE_QC_SKIP: ${[...skipped].join(", ")}`);
