@@ -50,6 +50,13 @@ points to them rather than copying them.
    fact-checking standard"), starting with the library-science gap check in her
    Checker System doc.
 
+9. **A contingency for everything, a backup by risk.** Every tool and agent
+   has a written plan for when it fails or isn't there: how Lindsay finds out
+   (never silently, including when it doesn't run at all), what stops safely,
+   and how the work waits. A backup that takes over is a risk call, recorded
+   as a decision, for anything high-risk. (Lindsay, Dec 9, 2026;
+   `docs/principles.md`)
+
 ## Where decisions and plans live
 - `docs/principles.md`: the principles behind the rules above
 - `docs/decisions.md`: every marked decision in the code (generated)
