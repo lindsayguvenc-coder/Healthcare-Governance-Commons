@@ -13,6 +13,12 @@ until every line is ticked or marked "n/a" with the reason.
 - [ ] **Never-events are code, not trust.** A finding with no source fails;
       a source outside its rule warns. Add a plain code backstop beside the
       AI wherever plain words can catch the thing.
+- [ ] **A contingency, written in the pull request.** How Lindsay finds out
+      if it fails or doesn't run at all (a push to the phone, never silent),
+      what stops safely while it's down, and how the work waits or gets done.
+- [ ] **Backup: needed or not, and why.** High-risk gets a backup that takes
+      over; otherwise say why the contingency is enough. Recorded as a
+      decision. (docs/principles.md, "A contingency for everything")
 
 ## The script (`scripts/site-agents.mjs`)
 - [ ] Header comment: id, name, how often, what it does, what it never does.

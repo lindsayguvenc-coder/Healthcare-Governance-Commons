@@ -72,3 +72,42 @@ hard stop is something the code refuses to do.
 - **Next:** the review-queue triage agent gets built to read only its planted
   test file. Pointing it at real submissions waits until someone owns
   security.
+
+## A contingency for everything, a backup by risk
+
+Set Dec 9, 2026 (Lindsay, during Level 3). Applies to every tool and agent
+here, and to Lindsay's other builds (the Agent QC Monitor's twin is its D133).
+It's the lab's setup: every analyzer has a downtime procedure, and the critical
+tests also get a second analyzer.
+
+**Every tool and agent has a contingency from the start,** not added later: a
+written plan for when it fails or isn't there. It says:
+
+- **How Lindsay finds out, and that part is never silent.** If it fails, or
+  doesn't run at all, an alarm reaches her phone (a push, not email).
+  "Doesn't run at all" is named on purpose: something that never starts
+  throws no error.
+- **What stops safely** while it's down, so nothing goes out unchecked.
+- **How the work waits or gets done:** it waits, goes to a person, or is done
+  another way, and how.
+
+**A backup or redundancy is a risk call,** marked with a `DECISION(id):`
+comment where it's built, or noted in the agent's pull request. Where a
+failure or a gap would be high-risk, a backup takes over. Otherwise the
+contingency alone is enough. It isn't "always": most things can stop safely
+and wait.
+
+**Where the Commons stands (Dec 9):**
+
+- **The treatment gate** holds every AI answer if its checker fails or
+  errors: a safe stop.
+- **The agents** report "Didn't run" or "Stopped" instead of skipping
+  quietly, and failed checks push to the phone (PRs #121, #124).
+- **Gap: a run that never starts.** If the daily site check doesn't start,
+  nothing notices (findings log F-44). Under this rule, that fix is required.
+- **The agents share one key with no backup.** That's a risk call to record.
+  Claude's reading: not high-risk, because nothing is published or changed
+  while they're down, so the safe stop plus an alarm is enough. Lindsay to
+  confirm.
+- **Every other tool and agent gets checked against this** as it's touched;
+  the ones that fall short become findings.
