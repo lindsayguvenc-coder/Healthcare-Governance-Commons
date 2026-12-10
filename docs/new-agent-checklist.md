@@ -19,6 +19,12 @@ until every line is ticked or marked "n/a" with the reason.
 - [ ] **Backup: needed or not, and why.** High-risk gets a backup that takes
       over; otherwise say why the contingency is enough. Recorded as a
       decision. (docs/principles.md, "A contingency for everything")
+- [ ] **Acts on its own, or only proposes?** If it acts on its own: its risk
+      rating, recorded as a decision. If high-risk: the approved rule and its
+      limits, and every guard built as code before it goes live (limit
+      changes are loosenings, planted out-of-limits controls go to a person,
+      lookback, review date; can't-be-undone stays per action).
+      (docs/principles.md, "High-risk goes through a person")
 
 ## The script (`scripts/site-agents.mjs`)
 - [ ] Header comment: id, name, how often, what it does, what it never does.

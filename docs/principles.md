@@ -111,3 +111,41 @@ and wait.
   confirm.
 - **Every other tool and agent gets checked against this** as it's touched;
   the ones that fall short become findings.
+
+## High-risk goes through a person, each time or ahead of time
+
+Set Dec 9, 2026 (Lindsay, during Level 3). Applies to every tool and agent here, and to Lindsay's other builds (the Agent QC Monitor's twin is its D134). It's the lab's autoverification: a
+person doesn't review every result, but a person approves the rules, with
+limits, before any result goes out on them.
+
+**Anything rated high-risk needs a person's yes before it acts,** either per
+action, or ahead of time as an approved rule with limits. Inside the limits it
+goes at full speed; anything outside goes to a person. **Anything that can't
+be undone always gets a yes per action;** no rule covers it. How risky a tool
+or agent is gets rated by a person and recorded as a decision, the same as its
+backup call.
+
+**The guards,** so the approved-rule path doesn't become the way around a
+person (limits creeping, a rule stretched past what it was checked for,
+nobody looking at what went out on its own):
+
+- **Changing a rule's limits is a loosening,** approved on a later day than
+  it was made.
+- **Each rule is validated with planted controls:** a planted case outside the
+  limits has to go to a person, or the rule doesn't go live. Re-checked on a
+  schedule, not once.
+- **Lookback:** a sample of what went out under the rule is reviewed at the
+  Monday review.
+- **A rule can't approve itself, and it has a review date.** Past the date,
+  it's back to a yes per action until a person approves it again.
+- **Can't-be-undone stays per action.**
+
+**Definition now, measures later.** As of Dec 9 nothing here acts on its own
+at high risk. Each guard gets built as code (a hard stop, not a note) with the
+first tool or agent that acts on its own instead of proposing, before it goes
+live. The new-agent checklist asks it.
+
+**Where the Commons stands (Dec 9):** rule 6 already keeps every agent to
+proposing ("agents check, people decide"), so nothing here acts on its own.
+A live registry that takes submissions would change that, and gets this
+rule's guards built before it goes live.

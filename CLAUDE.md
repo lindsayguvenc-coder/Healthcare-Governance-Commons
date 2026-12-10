@@ -57,6 +57,13 @@ points to them rather than copying them.
    as a decision, for anything high-risk. (Lindsay, Dec 9, 2026;
    `docs/principles.md`)
 
+10. **High-risk goes through a person, each time or ahead of time.** A
+    person's yes per action, or ahead of time as an approved rule with limits
+    (autoverification); outside the limits goes to a person; can't-be-undone
+    is always per action. Guards: limit changes are loosenings, planted
+    controls, lookback, a review date. Built as code with the first agent
+    that acts on its own. (Lindsay, Dec 9, 2026; `docs/principles.md`)
+
 ## Where decisions and plans live
 - `docs/principles.md`: the principles behind the rules above
 - `docs/decisions.md`: every marked decision in the code (generated)
