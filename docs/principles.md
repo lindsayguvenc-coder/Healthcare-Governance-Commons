@@ -107,7 +107,10 @@ and wait.
   nothing notices (findings log F-44). Under this rule, that fix is required.
 - **The agents share one key with no backup.** That's a risk call to record.
   Claude's reading: not high-risk, because nothing is published or changed
-  while they're down, so the safe stop plus an alarm is enough. Lindsay to
-  confirm.
+  while they're down, so the safe stop plus an alarm is enough. Lindsay
+  agreed (Dec 9).
+- **A real registry would be higher risk** (Lindsay, Dec 9). If the Commons
+  ever runs a live registry that takes submissions (not the paused preview),
+  its backup call gets made fresh, and likely lands on "needs one".
 - **Every other tool and agent gets checked against this** as it's touched;
   the ones that fall short become findings.
