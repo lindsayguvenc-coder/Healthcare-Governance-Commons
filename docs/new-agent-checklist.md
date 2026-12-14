@@ -6,6 +6,11 @@ When Claude adds a new AI agent to the Commons checks (the agents script,
 lane).
 
 ## How
+A pull request that adds an agent, or a schedule to any workflow, fails its
+checks until its description carries this list with every line marked (the
+new-agent guard, `scripts/new-agent-guard.mjs`). So the list applies however
+the ask was worded.
+
 1. Claude copies the list below into the pull request description.
 2. Claude marks each line done (`[x]`), or writes "n/a" and the reason.
 3. Lindsay checks that every line is marked before she merges.
@@ -33,9 +38,10 @@ that's a change to a stop, and it goes through its own pull request.
   (`docs/site-qc-switches.md`).
 - **C8 can't reach the real review queue.** It reads only its planted test
   file, in code.
-- **An issue with a safety finding is never closed by the agents.** Today that
-  check knows S2, by name; widening it to any agent that can find a safety
-  problem is open (findings log F-74).
+- **An issue with a safety finding is never closed by the agents.** The check
+  reads the list of agents that can find a safety problem
+  (`scripts/safety-agents.mjs`; today S2). An agent goes on it through the
+  Safety part below.
 
 ## Its rules
 - [ ] **One job, one data file.** Name the data file it watches and its source
@@ -58,6 +64,15 @@ that's a change to a stop, and it goes through its own pull request.
       changes are loosenings, planted out-of-limits controls go to a person,
       lookback, review date; can't-be-undone stays per action).
       (docs/principles.md, "High-risk goes through a person")
+
+## Safety
+- [ ] **Which site safety rules its job touches**, by number from the
+      read-first page (rule 1, no treatment advice; rule 5, nothing collected
+      from people; any other), or "n/a" with why.
+- [ ] **Can it find a safety problem?** If yes: a planted safety control (a
+      made-up case it must flag as a safety finding), and it's added to the
+      safety list (`scripts/safety-agents.mjs`), so an issue with its finding
+      is never closed by the agents. If no: "n/a" and why.
 
 ## The agents script (`scripts/site-agents.mjs`)
 - [ ] Header comment: id, name, how often, what it does, what it never does.

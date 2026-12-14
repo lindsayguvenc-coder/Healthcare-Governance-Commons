@@ -101,6 +101,21 @@ export function compose(kind, results, run) {
   return { state: missed.length ? "broken" : "failing", what, body: L.join("\n"), push_title, push_line: what, title_count: fails.length, warns: warns.length };
 }
 
+/** F-48 (Dec 14, 2026): the all-clear, said no bigger than it is. "Every check passed" only when every check ran;
+ *  otherwise how many weren't tested (a check that says so, like the live patient-info screen while AI is paused)
+ *  and which were skipped. Used for the closing comment and the green push. */
+export function allClear(kind, results, skipped = []) {
+  const name = NAME[kind] ?? kind;
+  const untested = results.filter((r) => levelOf(r) === "warn" && /wasn.t tested|not tested|weren.t tested/i.test(r.check));
+  const ran = results.filter((r) => levelOf(r) === "ok").length;
+  const head = untested.length || skipped.length ? `Every check that ran passed (${ran}), and every planted control was caught.` : "Every check passed, and every planted control was caught.";
+  const not = [
+    ...(untested.length ? [`${untested.length} check${untested.length === 1 ? "" : "s"} couldn't be tested this time (${[...new Set(untested.map((r) => r.id))].join(", ")}: ${untested[0].detail || untested[0].check})`] : []),
+    ...(skipped.length ? [`skipped on purpose: ${skipped.join(", ")}`] : []),
+  ];
+  return { push_title: `${name}: all clear again`, push_line: `${head}${not.length ? ` Not tested: ${not.join("; ")}.` : ""} The issue is closed.` };
+}
+
 /** F-23: the run page's first line. Mode and answer, so a green run can't be misread. */
 export function headline(kind, mode, c) {
   const name = NAME[kind] ?? kind;
@@ -121,7 +136,15 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const e = process.env;
   const sum = (s) => e.GITHUB_STEP_SUMMARY ? appendFileSync(e.GITHUB_STEP_SUMMARY, s + "\n\n") : console.log(s);
   const [a, ...rest] = process.argv.slice(2);
-  if (a === "headline") {
+  if (a === "clear") {
+    const [kind, f] = rest;
+    const j = JSON.parse(readFileSync(f, "utf8"));
+    const dir = e.QC_DIR ?? "qc-out/issue";
+    mkdirSync(dir, { recursive: true });
+    const c = allClear(kind, j.results ?? [], j.skipped ?? []);
+    writeFileSync(`${dir}/clear_title`, c.push_title); writeFileSync(`${dir}/clear_line`, c.push_line);
+    console.log(c.push_line);
+  } else if (a === "headline") {
     const [kind, mode, ...files] = rest;
     const rs = mode === "off" ? null : read(files);
     sum(headline(kind, mode, rs ? compose(kind, rs, e.RUN ?? "") : null));

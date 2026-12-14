@@ -38,5 +38,15 @@ check("F-23 on, clear: 'Site OK' and the mode", headline("daily", "on", compose(
 check("F-23 quiet: says quiet first", /^## QUIET \(results here only, no issue, no push\): Not OK/.test(headline("weekly", "quiet", c)));
 check("F-23 off: nothing checked", headline("daily", "off", null) === "## OFF: Commons daily check is switched off. Nothing was checked.");
 check("F-23 no results: didn't finish", /^## Didn't finish/.test(headline("daily", "on", null)));
+// F-48: the all-clear says what wasn't tested, and only claims every check when every check ran.
+{
+  const { allClear } = await import("./qc-issue.mjs");
+  const full = allClear("daily", [r("F1", "Page / loads", "ok")]);
+  check("F-48 all clear, everything ran: 'Every check passed'", /^Every check passed, and every planted control was caught\. The issue is closed\.$/.test(full.push_line) && full.push_title === "Commons daily check: all clear again");
+  const paused = allClear("daily", [r("F1", "Page / loads", "ok"), ...Array.from({ length: 6 }, (_, n) => ({ ...r("P1", `Live site: AI paused, so the live screen wasn't tested for case ${n}`, "warn"), detail: "the AI is paused" }))]);
+  check("F-48 six live checks not tested: says 'that ran' and names them", /^Every check that ran passed \(1\)/.test(paused.push_line) && /Not tested: 6 checks couldn't be tested this time \(P1: the AI is paused\)/.test(paused.push_line) && !/^Every check passed/.test(paused.push_line));
+  const skip = allClear("weekly", [r("F1", "Page / loads", "ok")], ["N3"]);
+  check("F-48 a skipped check is named", /skipped on purpose: N3/.test(skip.push_line));
+}
 console.log(failed ? `\nqc-issue test: ${failed} planted case(s) NOT caught` : "\nqc-issue test: every planted case caught");
 process.exit(failed ? 1 : 0);

@@ -444,13 +444,20 @@ function moveNotes(items, pages) {
 // the top of a page are flagged by site: the same new words on several pages of
 // one site are one site-wide change. No wording is needed, so it catches
 // notices no pattern knows yet. No baseline is said out loud, never skipped.
-// Tight on purpose to start; loosen with SITE_QC_C5_TOP_CHARS (how much of the
-// top counts) and SITE_QC_C5_TOP_IGNORE (a pattern for changes to ignore, like
-// dates), per docs/site-qc-switches.md.
+// Tight on purpose to start. Its two sensitivity settings, how much of the top
+// counts (topChars) and a pattern for changes to ignore, like dates (topIgnore),
+// live in scripts/site-agents-settings.json and change only by pull request
+// (F-75, Lindsay, Dec 14, 2026: a loosening needs a record and a yes). The old
+// GitHub variables are refused: if one is set, the run fails and says so.
+// DECISION(c5-settings-file): C5's layer 1 settings come from a file in the repo, not GitHub variables (F-75).
 const TOPS_FORMAT = 1;  // bump when the way tops are read changes, so an old baseline isn't compared
-const TOP_CHARS = Math.max(100, Number(process.env.SITE_QC_C5_TOP_CHARS || 600));
+const C5_SET = json("scripts/site-agents-settings.json").c5;
+const TOP_CHARS = Math.max(100, Number(C5_SET.topChars ?? 600));
 const TOP_KEEP = TOP_CHARS * 2; // saved longer than compared, so words pushed past the cutoff aren't "removed"
-const TOP_IGNORE = process.env.SITE_QC_C5_TOP_IGNORE ? new RegExp(process.env.SITE_QC_C5_TOP_IGNORE, "i") : null;
+const TOP_IGNORE = C5_SET.topIgnore ? new RegExp(C5_SET.topIgnore, "i") : null;
+const C5_OLD_VARS = ["SITE_QC_C5_TOP_CHARS", "SITE_QC_C5_TOP_IGNORE"].filter(k => (process.env[k] ?? "") !== "");
+/** The values in use, for the run page (F-75): "unset" when it's the default. */
+const C5_IN_USE = `top ${TOP_CHARS} characters${TOP_CHARS === 600 ? " (the default)" : ""}, ignore pattern ${TOP_IGNORE ? `\`${C5_SET.topIgnore}\`` : "unset"}`;
 const topText = t => String(t || "").replace(/\s+/g, " ").trim();
 const words = s => topText(s).split(" ").filter(Boolean);
 // Runs of words in `a` (its first `limit` characters) that aren't in `b`, by a
@@ -688,6 +695,11 @@ function loadBaseline() {
 // put what changed in the results. Returns the flagged ids and a note for each.
 function layerOne(id, items, pages) {
   const baseline = loadBaseline(), c = compareTops(items, pages, baseline);
+  // F-75: the settings come from the file only. An old GitHub variable still set fails the run (it's ignored, and
+  // whoever set it may think it's in force); a topChars lower than last run's is said out loud as a loosening.
+  if (C5_OLD_VARS.length) rec(id, `${C5_OLD_VARS.join(" and ")} ${C5_OLD_VARS.length > 1 ? "are" : "is"} set as a GitHub variable, and ignored`, "check", "fail",
+    "C5's settings are in scripts/site-agents-settings.json now, changed by pull request. Delete the variable (Settings → Secrets and variables → Actions → Variables)");
+  if (baseline && Number(baseline.topChars) > TOP_CHARS) rec(id, `Layer 1 loosened: it now reads the top ${TOP_CHARS} characters of each page, down from ${baseline.topChars} last run`, "check", "warn", "a loosening: check it was meant (its pull request)");
   writeFileSync(join(root, "qc-out/library-tops.json"), JSON.stringify(savedTops(items, pages, baseline), null, 1));
   const out = { ids: [], note: {}, since: c.since, c, lines: [] };
   if (c.none) {
@@ -829,6 +841,7 @@ async function runC5() {
   rec(id, `${n} library finding(s) to review${n ? " (report attached; in on mode, a pull request)" : ""}`, "check", "ok");
   measures.push([NAMES[id], "Findings with a real source", sj.findings.length ? Math.round(1000 * sourced / sj.findings.length) / 10 : 100], [NAMES[id], "Sources read per question", usage[id]?.searches || 0]);
   const layers = [
+    `- **Layer 1 settings in use** (scripts/site-agents-settings.json, changed only by pull request): ${C5_IN_USE}.`,
     `- **Layer 1, baseline compare:** ${tops.c.none ? `**nothing to compare against (${tops.c.none})**, so new or changed text at the top of a page couldn't be caught this run. This run's tops are saved for next time.` : `against ${tops.c.since} (run ${tops.c.run}): ${tops.c.same} page(s) unchanged at the top, ${tops.c.changed.length} changed on ${tops.c.sites.length} site(s), ${tops.c.newPages.length} with no baseline yet, ${tops.c.cant.length} couldn't be compared.`}`,
     `- **Layer 2, closed-book AI reader:** ${rd.error ? `**didn't answer** (${rd.error}).` : `read ${rd.sent - Object.keys(plant.pages).length} page tops, flagged ${Object.keys(readerFlags).length}. Planted banner (seed ${plant.seed}): "${plant.banner}": ${readerCaught ? "found" : "**missed (don't trust layer 2)**"}.`}`,
     `- **Layer 3, word pattern:** ${Object.keys(notes.own).length} page note(s), ${notes.siteWide.length} site-wide notice(s).`,

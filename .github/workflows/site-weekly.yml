@@ -2,7 +2,7 @@ name: Site checks (weekly)
 # The mode goes in each run's title, so the Actions list shows quiet and off
 # runs for what they are: a green check on a quiet or off run means it ran,
 # not that everything passed.
-run-name: "Site checks (weekly) · ${{ (vars.SITE_QC_WEEKLY || vars.SITE_QC_MODE || 'off') == 'on' && 'on' || (vars.SITE_QC_WEEKLY || vars.SITE_QC_MODE || 'off') == 'quiet' && 'QUIET: results on this page only, no issue, no email' || 'OFF: nothing checked' }}${{ inputs.plant == 'yes' && ' · PLANTED push test, nothing checked' || '' }}"
+run-name: "Site checks (weekly) · ${{ (vars.SITE_QC_WEEKLY || vars.SITE_QC_MODE || 'off') == 'on' && 'on' || (vars.SITE_QC_WEEKLY || vars.SITE_QC_MODE || 'off') == 'quiet' && 'QUIET: results on this page only, no issue, no push' || 'OFF: nothing checked' }}${{ inputs.plant == 'yes' && ' · PLANTED push test, nothing checked' || '' }}"
 
 # Batch 3 of the Site QC crosswalk. Plain-code part (scripts/site-weekly.mjs): outside links, the Validation Protocol
 # Generator's fixed test case (live site vs this repo vs the saved
@@ -50,7 +50,7 @@ jobs:
           if [ "${{ inputs.plant }}" = "yes" ]; then echo "::notice::Planted push test: the checks don't run and no issue is opened. One PLANTED TEST push goes to the phone through the real push step."; exit 0; fi
           case "$MODE" in
             off) echo "## OFF: Commons weekly check is switched off. Nothing was checked." >> "$GITHUB_STEP_SUMMARY"; echo "::notice::Site checks (weekly) is switched off (MODE=off). Nothing was checked. Turn it on with the SITE_QC_MODE repository variable: quiet or on." ;;
-            quiet) echo "::notice::Quiet mode: checks run and the log is kept, but no issue is opened and no email is sent." ;;
+            quiet) echo "::notice::Quiet mode: checks run and the log is kept, but no issue is opened and nothing is pushed to the phone." ;;
             on) echo "On: checks run; failures open or update one GitHub issue, which emails Lindsay." ;;
             *) echo "::error::Unknown MODE '$MODE'. Use off, quiet or on."; exit 1 ;;
           esac
@@ -126,7 +126,7 @@ jobs:
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           issue_url() { echo "$SERVER/$REPO/issues/$1"; }
-          say() { { echo "push=yes"; echo "title=$1"; echo "priority=$2"; echo "link=$3"; echo "body<<PUSH_END"; echo "$4"; echo "PUSH_END"; } >> "$GITHUB_OUTPUT"; }
+          say() { { echo "push=yes"; echo "title=$1"; echo "priority=$2"; echo "link=$3"; echo "tag=${5:-rotating_light}"; echo "body<<PUSH_END"; echo "$4"; echo "PUSH_END"; } >> "$GITHUB_OUTPUT"; }
           title_prefix="Site weekly:"
           open=$(gh issue list -R "$REPO" --state open --search "\"$title_prefix\" in:title" --json number --jq '.[0].number // empty')
           # one combined view of the plain-code and browser checks
@@ -145,8 +145,11 @@ jobs:
             ctl=$(jq '.failedControls' qc-out/site-weekly.json)
             if [ "$site" -eq 0 ] && [ "$ctl" -eq 0 ]; then
               if [ -n "$open" ]; then
-                gh issue close "$open" -R "$REPO" --comment "This week's checks pass. Closing. $RUN"
-                say "Commons weekly check: all clear again" default "$(issue_url "$open")" "This week's checks pass. The issue is closed."
+                # F-48 (Dec 14, 2026): the all-clear says no more than it is (what wasn't tested), and looks like good news.
+                node scripts/qc-issue.mjs clear weekly qc-out/site-weekly.json
+                line=$(cat qc-out/issue/clear_line)
+                gh issue close "$open" -R "$REPO" --comment "$line $RUN"
+                say "$(cat qc-out/issue/clear_title)" default "$(issue_url "$open")" "$line" white_check_mark
               fi
               echo "All clear."; exit 0
             fi
@@ -160,8 +163,9 @@ jobs:
           fi
           if [ -n "$open" ]; then
             gh issue edit "$open" -R "$REPO" --title "$title"
-            gh issue comment "$open" -R "$REPO" --body "$body"
-            url="$(issue_url "$open")"
+            # F-41: the push opens on today's update (gh prints the new comment's own link), not the issue's first post
+            url="$(gh issue comment "$open" -R "$REPO" --body "$body")"
+            [ -n "$url" ] || url="$(issue_url "$open")"
           else
             url="$(gh issue create -R "$REPO" --title "$title" --body "$body")"
           fi
@@ -178,6 +182,7 @@ jobs:
           PUSH_BODY: "${{ inputs.plant == 'yes' && 'A planted test of the Commons alarm. Nothing is wrong with the site. If this reached your phone, the alarm path works.' || steps.issue.outputs.body }}"
           PUSH_LINK: "${{ inputs.plant == 'yes' && format('{0}/{1}/actions/runs/{2}', github.server_url, github.repository, github.run_id) || steps.issue.outputs.link }}"
           PUSH_PRIORITY: "${{ inputs.plant == 'yes' && 'high' || steps.issue.outputs.priority }}"
+          PUSH_TAG: "${{ inputs.plant == 'yes' && 'rotating_light' || steps.issue.outputs.tag }}"
         run: node scripts/push.mjs
 
       - name: Mark the run failed if anything failed

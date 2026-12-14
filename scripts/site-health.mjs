@@ -208,6 +208,7 @@ const summary = {
   checksPassed: pct(checks), controlsCaught: pct(controls),
   failedSite: failed.filter(r => r.kind === "check").length,
   failedControls: failed.filter(r => r.kind === "control").length,
+  skipped: [...skipped], // F-48: the all-clear names what wasn't checked
   results,
 };
 mkdirSync(join(root, "qc-out"), { recursive: true });
