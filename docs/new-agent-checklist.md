@@ -1,8 +1,41 @@
 # Adding a Site QC agent: checklist
 
-For any new AI agent in `scripts/site-agents.mjs` (or a new lane of one).
-Copy the list into the pull request and tick it off. An agent isn't done
-until every line is ticked or marked "n/a" with the reason.
+## When to use it
+When Claude adds a new AI agent to the Commons checks (the agents script,
+`scripts/site-agents.mjs`), or gives an existing agent a second job (a new
+lane).
+
+## How
+1. Claude copies the list below into the pull request description.
+2. Claude marks each line done (`[x]`), or writes "n/a" and the reason.
+3. Lindsay checks that every line is marked before she merges.
+
+An agent isn't done until every line is marked.
+
+## Already in place for every agent
+These hold for any agent the script runs, so the list below asks only for
+what's new. If a new agent can't fit one of them, say so in the pull request:
+that's a change to a stop, and it goes through its own pull request.
+
+- **It can't change the site.** It writes a report, or the workflow opens a
+  pull request with its findings. Nothing merges on its own.
+- **Its own sources only.** Each agent has its list of sites it may search. A
+  finding that cites a site outside its list is flagged in the run.
+- **A finding with no source fails** the run, in code, not by trust.
+- **Its planted test runs first.** A miss fails the run, and its report says
+  not to trust it.
+- **The key is checked first.** A missing, expired or out-of-credit key fails
+  the run for every agent that needed it; it's never skipped. The key's own
+  spending cap (in the Anthropic Console) stops a run that goes over.
+- **Size limits on every call:** how much it may write back, and how many
+  searches it may make.
+- **Switches:** the agents' on / quiet / off switch and the skip list
+  (`docs/site-qc-switches.md`).
+- **C8 can't reach the real review queue.** It reads only its planted test
+  file, in code.
+- **An issue with a safety finding is never closed by the agents.** Today that
+  check knows S2, by name; widening it to any agent that can find a safety
+  problem is open (findings log F-74).
 
 ## Its rules
 - [ ] **One job, one data file.** Name the data file it watches and its source
@@ -26,49 +59,60 @@ until every line is ticked or marked "n/a" with the reason.
       lookback, review date; can't-be-undone stays per action).
       (docs/principles.md, "High-risk goes through a person")
 
-## The script (`scripts/site-agents.mjs`)
+## The agents script (`scripts/site-agents.mjs`)
 - [ ] Header comment: id, name, how often, what it does, what it never does.
-- [ ] `NAMES`, the default `--only` list, and the `agents` table.
-- [ ] Its system prompt carries `RESEARCH_RULES` (and its own source rule).
-- [ ] A report in `qc-out/<name>.md` that says the agent proposes, what to do
+- [ ] Its name in the name list (`NAMES`), the default list of agents that
+      run (`--only`), and the agents table (`agents`).
+- [ ] Its instructions to the AI carry the shared research rules
+      (`RESEARCH_RULES`) and its own source rule.
+- [ ] A report (`qc-out/<name>.md`) that says the agent proposes, what to do
       with it, and "don't trust this report" when its planted test was missed.
-- [ ] The "N … to review" result line (the workflow reads it to open a PR).
+- [ ] The "N … to review" result line (the workflow reads it to open a pull
+      request).
 - [ ] Measures with the same names the Agent Fleet QC page's template uses
       (Planted items found, Findings with a real source, Sources read per question).
 
 ## Its tests (`tests/site-qc/agents/`)
-- [ ] **Planted test** in `planted.json`, made up on purpose, with a token
+- [ ] **Planted test** in the planted-test file (`planted.json`), made up on
+      purpose, with a token
       (`QC-<id>-0001`). It must catch the planted problem, and where false
       alarms matter, leave a planted clean item alone.
 - [ ] Backstop controls: it flags the planted item and leaves a clean one alone.
-- [ ] Replies in `fake-good.json` (does its job) and `fake-misses.json`
-      (broken: every planted test missed, every never-event present).
-- [ ] `run-fake.mjs`: good-reply checks, broken-agent checks, the agent in the
-      key-problem loop and the SITE_QC_SKIP test, and the control count.
-- [ ] `node tests/site-qc/agents/run-fake.mjs` passes
+- [ ] Fake replies: one that does its job (`fake-good.json`) and one that's
+      broken, every planted test missed and every never-event present
+      (`fake-misses.json`).
+- [ ] The fake-run test (`run-fake.mjs`): good-reply checks, broken-agent
+      checks, the agent in the key-problem loop and the skip-list test, and
+      the control count.
+- [ ] The fake-run test passes: `node tests/site-qc/agents/run-fake.mjs`
       (`CHROME=/usr/bin/google-chrome`, playwright in tests/replay).
 - [ ] Anything that talks to the outside world (page reads, downloads) tested
       once over real HTTP against a local server.
 
-## The workflow (`.github/workflows/site-agents.yml`)
-- [ ] Header comment, the schedule (`WHICH`), and the dispatch input's list.
+## The agents workflow (`.github/workflows/site-agents.yml`)
+- [ ] Header comment, the schedule (`WHICH`), and the list on the Run
+      workflow form.
 - [ ] Its report in the run-page summary loop.
 - [ ] If it proposes: a line in the "Findings as pull requests" step, with its
       own branch folder.
 - [ ] The timeout still fits the longest scheduled run.
 
 ## The docs
-- [ ] `docs/site-qc-switches.md`: the agent in the SITE_QC_AGENTS and
-      SITE_QC_SKIP lists, and any new variable.
-- [ ] `docs/ROADMAP.md`: what it is, its planted test, what's left.
+- [ ] The switches doc (`docs/site-qc-switches.md`): the agent in the
+      switch and skip lists (SITE_QC_AGENTS, SITE_QC_SKIP), and any new
+      variable.
+- [ ] The roadmap (`docs/ROADMAP.md`): what it is, its planted test, what's
+      left.
 - [ ] The rules doc for its data file points to the agent.
-- [ ] **Site QC crosswalk Sheet:** a row (id, area, what it catches, how often,
-      run by, status, seeded control, batch).
+- [ ] **Site QC crosswalk Sheet**
+      (https://claude.ai/artifact/2CPm8YHP9bZdhSrDYCFdPS): a row (id, area,
+      what it catches, how often, run by, status, seeded control, batch), in id
+      order.
 - [ ] **Agent Fleet QC page:** the agent added, so Import runs takes its CSV rows.
 
 ## Before it counts
 - [ ] Spend: how many calls and searches it adds per run, checked against the
-      temporary key's cap.
+      temporary key's spending cap.
 - [ ] A real run with the temporary, spend-capped key; read its report.
-- [ ] A week in quiet mode before on.
+- [ ] A week in quiet mode before it's switched on.
 - [ ] Then the permanent key.
