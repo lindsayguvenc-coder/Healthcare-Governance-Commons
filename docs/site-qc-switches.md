@@ -10,8 +10,8 @@ New repository variable** (or tap an existing one to change it).
 |---|---|---|
 | **Hard stop** | Actions tab → pick the workflow → **⋯ → Disable workflow** | GitHub doesn't start it at all. Undo with **Enable workflow**. |
 | **Off** | `SITE_QC_MODE` = `off` (or not set at all) | The scheduled run starts, sees the switch, and stops. Nothing is checked. |
-| **Quiet** | `SITE_QC_MODE` = `quiet` | Every check runs and the log is kept. Results show on the run's own page in the Actions tab. No issue, no email, and the run doesn't go red. For burn-in. |
-| **On** | `SITE_QC_MODE` = `on` | Failures open or update one GitHub issue per workflow (the record) and push the top line to your phone (ntfy, below). It closes itself when a run passes, and says so on the phone. |
+| **Quiet** | `SITE_QC_MODE` = `quiet` | Every check runs and the log is kept. Results show on the run's own page in the Actions tab. No issue, no push to your phone, and the run doesn't go red. For burn-in. |
+| **On** | `SITE_QC_MODE` = `on` | Failures open or update one GitHub issue per workflow (the record) and push the top line to your phone (ntfy, below). It closes itself when a run passes, and says so on the phone with a green check (not the red siren), naming anything that couldn't be tested that run. A push about an update opens on that day's comment. |
 
 Each run's title in the Actions list says its mode (`· on`, `· QUIET: …`,
 `· OFF: nothing checked`), because GitHub shows a green check for any run that
@@ -27,8 +27,8 @@ finished. On a quiet or off run, green means it ran, not that everything passed.
 | `SITE_QC_AGENT_MODEL` | a model id | The model the agents use. Unset: claude-sonnet-5-5, the same as the site's tools. |
 | `SITE_QC_SKIP` | check ids, comma-separated, e.g. `N3,F3` | Leaves those checks out of every run; the run says they were skipped. Ids are in the [Site QC crosswalk Sheet](https://claude.ai/artifact/2CPm8YHP9bZdhSrDYCFdPS). Agents too: `C3`, `C4`, `S2`, `C5`, `C6`, `C7`, `C8`. C8 (review queue triage) has no schedule and isn't under `SITE_QC_AGENTS`: it runs only when named (`--only C8`), and reads only its planted test file whatever it's given (its hard stop). No variable points it at real submissions. |
 | `SITE_QC_C5_BLOCK` | a number | How many library entries C5 checks for newer versions each week (drafts and recurring reports always, then a rotating slice). Unset: 20. Every page still gets all three move checks every week (layer 1 baseline compare, layer 2 AI reader, layer 3 word pattern), and any page they flag goes to the front of the block. |
-| `SITE_QC_C5_TOP_CHARS` | a number | C5 layer 1 (baseline compare): how many characters at the top of each page count. A new or changed word there is flagged. Unset: 600. **To loosen** if it flags too often, lower it (the very top, where banners go). Lowering it is safe any time; raising it can flag extra changes for one run, until the next baseline is saved. |
-| `SITE_QC_C5_TOP_IGNORE` | a pattern (regex) | C5 layer 1: each run of new or gone words is checked against it, and a match is ignored. E.g. `^(\w+ )?\d{1,2},?( \d{4})?$` ignores a changed date ("Nov 25," for "Nov 18,") and nothing else. Unset: nothing ignored. The other way to loosen it. |
+| ~~`SITE_QC_C5_TOP_CHARS`~~ | moved (F-75, Dec 14, 2026) | Now `c5.topChars` in `scripts/site-agents-settings.json`, changed only by pull request. How many characters at the top of each library page C5 layer 1 compares; 600 to start. **Lowering it is a loosening** (C5 watches less of the page), and the run says so when it drops. If the old variable is still set, the run fails and says to delete it. |
+| ~~`SITE_QC_C5_TOP_IGNORE`~~ | moved (F-75, Dec 14, 2026) | Now `c5.topIgnore` in the same file, by pull request. A pattern (regex) for changes to ignore, e.g. `^(\w+ )?\d{1,2},?( \d{4})?$` for a changed date and nothing else. Adding one is a loosening. The planted banner runs through it, so a pattern broad enough to swallow real changes fails layer 1's control. The run page names both values in use. |
 | `SITE_QC_C5_READER_CHARS` | a number | C5 layer 2 (the closed-book AI reader): how much of each page's top it reads. Unset: 2500 (about $0.15 a week for ~58 pages). |
 | `SITE_QC_PR` | warn, enforce | PR guards: `warn` shows failures without failing the check; unset or `enforce` fails it. The older drift checks always enforce. |
 
@@ -55,10 +55,13 @@ message on Haiku (a tiny fraction of a cent) to prove the account has credit
 and the key is under its cap. Nothing else runs and nothing opens. The run goes
 red if the key isn't ready, even in quiet mode, and says why on its page.
 
-Test runs with no key and no spend: Actions → Site QC agents → Run workflow,
-set **fake** to `good` (every agent does its job) or `misses` (every agent is
-broken, so every planted test must show up as missed). Fake runs never open an
-issue or a pull request. For C3's pull requests, turn on Settings → Actions →
+Test runs with no key and no spend: Actions → Site QC agents → Run workflow.
+**What kind of run** starts on **fake, good replies** (every agent does its job);
+**fake, broken replies** has every agent broken, so every planted test must show
+up as missed. Both are free and never open an issue or a pull request. A run
+that spends is the third choice, **REAL (spends on the agents' key)**, picked on
+purpose (F-42, Dec 14, 2026). The key check and the pages-only read ignore this
+choice. The key, its cap and the per-run stops hold either way. For C3's pull requests, turn on Settings → Actions →
 General → **Allow GitHub Actions to create and approve pull requests**.
 
 Not covered by these switches, on purpose: the weekly backup (it was running

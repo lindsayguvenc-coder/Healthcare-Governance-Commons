@@ -205,18 +205,30 @@ if (process.argv.includes("--write-decisions")) {
 // ── F24: the agents never close a safety issue, or any issue from a branch ───
 // Issue #95 was closed by a passing run on an unmerged branch (Dec 7, 2026). The
 // close step in site-agents.yml must check the branch and skip S2 issues.
+// F-74 (Dec 14, 2026): the safety check reads the list of agents that can find a safety problem
+// (scripts/safety-agents.mjs), not S2 by name, so a new safety agent is covered once it's on the list.
+const SAFETY_CHECK = 'grep -qE "$(node scripts/safety-agents.mjs)"';
 function closeRuleProblems(yml) {
   const step = (yml.split("- name: Open, update or close the issue")[1] || "").split("\n      - name:")[0];
   const p = [];
   if (!/gh issue close/.test(step)) return p;
   if (!/\[ "\$REF" != "\$MAIN" \]/.test(step)) p.push("can close the issue from a branch run");
-  if (!/grep -q 'S2 · '/.test(step)) p.push("can close an issue that has a safety finding (S2)");
+  if (!step.includes(SAFETY_CHECK)) p.push("can close an issue that has a safety finding (it must check every agent on the safety list, scripts/safety-agents.mjs, not one by name)");
   const i = step.indexOf("gh issue close");
-  if (step.indexOf('"$REF" != "$MAIN"') > i || step.indexOf("grep -q 'S2 · '") > i) p.push("checks the branch or S2 only after closing");
+  if (step.indexOf('"$REF" != "$MAIN"') > i || step.indexOf(SAFETY_CHECK) > i) p.push("checks the branch or the safety list only after closing");
   return p;
 }
 control("F24", "a planted close step with no branch or safety check",
   closeRuleProblems(`      - name: Open, update or close the issue\n        run: |\n          gh issue close "$open"\n`).length === 2);
+control("F24", "a planted close step that checks S2 by name only (the old way) is caught",
+  closeRuleProblems(`      - name: Open, update or close the issue\n        run: |\n          if [ "$REF" != "$MAIN" ]; then x; elif grep -q 'S2 · '; then y; else gh issue close "$open"; fi\n`).length === 1);
+{
+  const { SAFETY_FINDING_AGENTS, safetyPattern } = await import("./safety-agents.mjs");
+  const re = (ids) => new RegExp(safetyPattern(ids));
+  control("F24", "a made-up second safety agent (S9) on the list is caught in an issue line; another agent's line isn't",
+    re(["S2", "S9"]).test("- fail · S9 · a planted safety finding") && re(["S2", "S9"]).test("S9 · x") && !re(["S2", "S9"]).test("- fail · C3 · x") && !re(["S2", "S9"]).test("XS9 · x"));
+  if (!SAFETY_FINDING_AGENTS.includes("S2")) fail("F24", "scripts/safety-agents.mjs no longer lists S2, the AI-tools lane check (taking one off is a loosening; it needs its own pull request and Lindsay's yes)");
+}
 for (const why of closeRuleProblems(read(".github/workflows/site-agents.yml"))) fail("F24", `site-agents.yml ${why}`);
 
 // ── Report ───────────────────────────────────────────────────────────────────

@@ -301,6 +301,7 @@ const summary = {
   failedControls: failed.filter(r => r.kind === "control").length,
   warnings: warned.length,
   controlsCaught: controls.length ? Math.round(1000 * controls.filter(r => r.ok).length / controls.length) / 10 : 100,
+  skipped: [...skipped], // F-48: the all-clear names what wasn't checked
   results,
 };
 mkdirSync(join(root, "qc-out"), { recursive: true });

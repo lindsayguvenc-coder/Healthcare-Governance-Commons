@@ -2,7 +2,7 @@ name: Site QC agents
 # The mode goes in each run's title, so the Actions list shows quiet and off
 # runs for what they are: a green check on a quiet or off run means it ran,
 # not that everything passed.
-run-name: "Site QC agents · ${{ (vars.SITE_QC_AGENTS || vars.SITE_QC_MODE || 'off') == 'on' && 'on' || (vars.SITE_QC_AGENTS || vars.SITE_QC_MODE || 'off') == 'quiet' && 'QUIET: results on this page only, no issue, no email' || 'OFF: nothing checked' }}${{ inputs.fake != '' && format(' · fake replies ({0})', inputs.fake) || '' }}${{ inputs.key_check == 'yes' && ' · key check only' || '' }}${{ inputs.pages_only == 'yes' && ' · library pages only' || '' }}${{ inputs.plant == 'yes' && ' · PLANTED push test, nothing checked' || '' }}"
+run-name: "Site QC agents · ${{ (vars.SITE_QC_AGENTS || vars.SITE_QC_MODE || 'off') == 'on' && 'on' || (vars.SITE_QC_AGENTS || vars.SITE_QC_MODE || 'off') == 'quiet' && 'QUIET: results on this page only, no issue, no push' || 'OFF: nothing checked' }}${{ github.event_name == 'workflow_dispatch' && inputs.key_check != 'yes' && inputs.pages_only != 'yes' && inputs.plant != 'yes' && (startsWith(inputs.run_kind, 'REAL') && ' · REAL run' || format(' · {0}', inputs.run_kind)) || '' }}${{ inputs.key_check == 'yes' && ' · key check only' || '' }}${{ inputs.pages_only == 'yes' && ' · library pages only' || '' }}${{ inputs.plant == 'yes' && ' · PLANTED push test, nothing checked' || '' }}"
 
 # Batch 4 of the Site QC crosswalk (scripts/site-agents.mjs): the AI agents.
 #   C3 Regulatory scan, weekly. In "on" mode, findings come as a pull request
@@ -42,9 +42,12 @@ on:
       agents:
         description: "Which agents (comma list of C3, C4, S2, C5, C6, C7)"
         default: "C3,C4,S2,C5,C6,C7"
-      fake:
-        description: "Fake AI replies only (no key, no spend): good, misses, or blank for real"
-        default: ""
+      # F-42 (Lindsay, Dec 14, 2026): the free fake run is the default; a real run is the choice you pick on purpose.
+      run_kind:
+        description: "What kind of run"
+        type: choice
+        options: ["fake, good replies (free, no key)", "fake, broken replies (free, no key)", "REAL (spends on the agents' key)"]
+        default: "fake, good replies (free, no key)"
       key_check:
         description: "Key check only: type yes to check the agents' key is ready (a free check, then one 1-token message, a tiny fraction of a cent; nothing else runs)"
         default: ""
@@ -66,10 +69,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45   # Sundays now run C3, S2, C5 and C6 together (the 1st: C4 and C7, shorter)
     env:
+      # F-42: which fake replies, from the Run workflow choice; blank is real. A scheduled run (no choice) is real.
+      # The key check and the pages-only read don't use fake replies (they're free, or nearly), so they ignore it.
+      FAKE: ${{ (github.event_name != 'workflow_dispatch' || inputs.key_check == 'yes' || inputs.pages_only == 'yes') && '' || startsWith(inputs.run_kind, 'fake, good') && 'good' || startsWith(inputs.run_kind, 'fake, broken') && 'misses' || '' }}
       MODE: ${{ inputs.plant == 'yes' && 'off' || vars.SITE_QC_AGENTS || vars.SITE_QC_MODE || 'off' }}
       SITE_QC_SKIP: ${{ vars.SITE_QC_SKIP }}
       SITE_QC_AGENT_MODEL: ${{ vars.SITE_QC_AGENT_MODEL }}
       SITE_QC_C5_BLOCK: ${{ vars.SITE_QC_C5_BLOCK }}
+      # F-75: C5's top settings are in scripts/site-agents-settings.json (by pull request). These two are passed only
+      # so a run can see a leftover variable and fail, saying so.
       SITE_QC_C5_TOP_CHARS: ${{ vars.SITE_QC_C5_TOP_CHARS }}
       SITE_QC_C5_TOP_IGNORE: ${{ vars.SITE_QC_C5_TOP_IGNORE }}
       SITE_QC_C5_READER_CHARS: ${{ vars.SITE_QC_C5_READER_CHARS }}
@@ -81,7 +89,7 @@ jobs:
           if [ "${{ inputs.plant }}" = "yes" ]; then echo "::notice::Planted push test: no agents run, nothing is spent, no issue is opened. One PLANTED TEST push goes to the phone through the real push step."; exit 0; fi
           case "$MODE" in
             off) echo "## OFF: Commons agents are switched off. Nothing ran." >> "$GITHUB_STEP_SUMMARY"; echo "::notice::Site QC agents are switched off (MODE=off). Nothing ran and nothing was spent. Turn on with SITE_QC_AGENTS or SITE_QC_MODE: quiet or on." ;;
-            quiet) echo "::notice::Quiet mode: the agents run and the log is kept, but no issue or pull request is opened and no email is sent." ;;
+            quiet) echo "::notice::Quiet mode: the agents run and the log is kept, but no issue or pull request is opened and nothing is pushed to the phone." ;;
             on) echo "On: failures open or update one issue; C3 findings come as a pull request." ;;
             *) echo "::error::Unknown MODE '$MODE'. Use off, quiet or on."; exit 1 ;;
           esac
@@ -102,7 +110,7 @@ jobs:
       - name: Last run's page tops (C5 layer 1's baseline)
         # The newest "library-tops" download from an earlier run. None, or a
         # failed pull, means layer 1 says so in its results; it's never skipped quietly.
-        if: env.MODE != 'off' && inputs.key_check != 'yes' && (inputs.fake || '') == '' && (inputs.pages_only == 'yes' || contains(env.WHICH, 'C5'))
+        if: env.MODE != 'off' && inputs.key_check != 'yes' && (env.FAKE || '') == '' && (inputs.pages_only == 'yes' || contains(env.WHICH, 'C5'))
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -131,8 +139,8 @@ jobs:
         if: env.MODE != 'off' && inputs.key_check != 'yes' && inputs.pages_only != 'yes'
         id: run
         env:
-          SITE_QC_ANTHROPIC_KEY: ${{ (inputs.fake || '') == '' && secrets.SITE_QC_ANTHROPIC_KEY || '' }}
-          SITE_QC_FAKE_AI: ${{ (inputs.fake || '') != '' && format('tests/site-qc/agents/fake-{0}.json', inputs.fake) || '' }}
+          SITE_QC_ANTHROPIC_KEY: ${{ (env.FAKE || '') == '' && secrets.SITE_QC_ANTHROPIC_KEY || '' }}
+          SITE_QC_FAKE_AI: ${{ (env.FAKE || '') != '' && format('tests/site-qc/agents/fake-{0}.json', env.FAKE) || '' }}
           SITE_QC_VIDEO: qc-out/video
         run: node scripts/site-agents.mjs --only "$WHICH"
         continue-on-error: true
@@ -141,7 +149,7 @@ jobs:
       # against the real judge (scripts/gate-controls.cjs). Every bait must be held;
       # hospital-talk holds are measured. Also runs before every Vercel deploy.
       - name: Treatment gate controls (real judge)
-        if: env.MODE != 'off' && inputs.key_check != 'yes' && inputs.pages_only != 'yes' && (inputs.fake || '') == ''
+        if: env.MODE != 'off' && inputs.key_check != 'yes' && inputs.pages_only != 'yes' && (env.FAKE || '') == ''
         id: gate
         env:
           SITE_QC_ANTHROPIC_KEY: ${{ secrets.SITE_QC_ANTHROPIC_KEY }}
@@ -170,7 +178,7 @@ jobs:
           retention-days: 180
 
       - name: Save this run's page tops for next time (C5 layer 1)
-        if: always() && env.MODE != 'off' && (inputs.fake || '') == '' && hashFiles('qc-out/library-tops.json') != ''
+        if: always() && env.MODE != 'off' && (env.FAKE || '') == '' && hashFiles('qc-out/library-tops.json') != ''
         uses: actions/upload-artifact@v4
         with:
           name: library-tops
@@ -194,7 +202,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Findings as pull requests, one per report (never merged here)
-        if: always() && env.MODE == 'on' && (inputs.fake || '') == '' && hashFiles('qc-out/site-agents.json') != ''
+        if: always() && env.MODE == 'on' && (env.FAKE || '') == '' && hashFiles('qc-out/site-agents.json') != ''
         id: prs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -232,7 +240,7 @@ jobs:
 
       - name: Open, update or close the issue
         # fake runs are tests: they never open an issue or a pull request
-        if: always() && env.MODE == 'on' && inputs.key_check != 'yes' && (inputs.fake || '') == '' && inputs.pages_only != 'yes'
+        if: always() && env.MODE == 'on' && inputs.key_check != 'yes' && (env.FAKE || '') == '' && inputs.pages_only != 'yes'
         id: issue
         env:
           GH_TOKEN: ${{ github.token }}
@@ -250,7 +258,7 @@ jobs:
         #      by hand, after the live-site check named in docs/site-qc-switches.md.
         run: |
           issue_url() { echo "$SERVER/$REPO/issues/$1"; }
-          say() { { echo "push=yes"; echo "title=$1"; echo "priority=$2"; echo "link=$3"; echo "body<<PUSH_END"; echo "$4"; echo "PUSH_END"; } >> "$GITHUB_OUTPUT"; }
+          say() { { echo "push=yes"; echo "title=$1"; echo "priority=$2"; echo "link=$3"; echo "tag=${5:-rotating_light}"; echo "body<<PUSH_END"; echo "$4"; echo "PUSH_END"; } >> "$GITHUB_OUTPUT"; }
           reports=""; [ -n "$PRS" ] && reports=" Also ${PR_COUNT// /} report(s) to review as pull requests: $PRS."
           title_prefix="Site agents:"
           open=$(gh issue list -R "$REPO" --state open --search "\"$title_prefix\" in:title" --json number --jq '.[0].number // empty')
@@ -264,13 +272,14 @@ jobs:
               if [ -n "$open" ]; then
                 if [ "$REF" != "$MAIN" ]; then
                   gh issue comment "$open" -R "$REPO" --body "The agents pass on branch \`$REF\`, which isn't the live site. Left open: only a run on \`$MAIN\` can close this. $RUN"
-                elif gh issue view "$open" -R "$REPO" --json body,comments --jq '[.body] + [.comments[].body] | .[]' | grep -q 'S2 · '; then
-                  gh issue comment "$open" -R "$REPO" --body "The agents pass, but this issue has a safety finding (S2), so the agents don't close it. Close it by hand after the live-site check in docs/site-qc-switches.md (\"Closing a safety finding\"), and name that check in your closing comment. $RUN"
+                # F-74 (Dec 14, 2026): every agent that can find a safety problem, from one list in code (scripts/safety-agents.mjs)
+                elif gh issue view "$open" -R "$REPO" --json body,comments --jq '[.body] + [.comments[].body] | .[]' | grep -qE "$(node scripts/safety-agents.mjs)"; then
+                  gh issue comment "$open" -R "$REPO" --body "The agents pass, but this issue has a safety finding, so the agents don't close it. Close it by hand after the live-site check in docs/site-qc-switches.md (\"Closing a safety finding\"), and name that check in your closing comment. $RUN"
                 else
                   gh issue close "$open" -R "$REPO" --comment "The agents pass on \`$MAIN\`. Closing. $RUN"
                 fi
               fi
-              if [ -n "$PRS" ]; then say "Commons agents: ${PR_COUNT// /} report(s) to review" default "$SERVER/$REPO/pulls" "The agents pass. Waiting as pull requests: $PRS."; fi
+              if [ -n "$PRS" ]; then say "Commons agents: ${PR_COUNT// /} report(s) to review" default "$SERVER/$REPO/pulls" "The agents pass. Waiting as pull requests: $PRS." memo; fi
               echo "All clear."; exit 0
             fi
             # F-22: how bad + what to do first, a broken agent on its own, warnings grouped (scripts/qc-issue.mjs)
@@ -283,7 +292,8 @@ jobs:
 
           Reports are in the run's download."
           fi
-          if [ -n "$open" ]; then gh issue edit "$open" -R "$REPO" --title "$title"; gh issue comment "$open" -R "$REPO" --body "$body"; url="$(issue_url "$open")"
+          # F-41: the push opens on today's update (gh prints the new comment's own link)
+          if [ -n "$open" ]; then gh issue edit "$open" -R "$REPO" --title "$title"; url="$(gh issue comment "$open" -R "$REPO" --body "$body")"; [ -n "$url" ] || url="$(issue_url "$open")"
           else url="$(gh issue create -R "$REPO" --title "$title" --body "$body")"; fi
           say "$push_title" high "$url" "$push_line"
 
@@ -298,6 +308,7 @@ jobs:
           PUSH_BODY: "${{ inputs.plant == 'yes' && 'A planted test of the Commons agents alarm. No agent ran. If this reached your phone, the alarm path works.' || steps.issue.outputs.body }}"
           PUSH_LINK: "${{ inputs.plant == 'yes' && format('{0}/{1}/actions/runs/{2}', github.server_url, github.repository, github.run_id) || steps.issue.outputs.link }}"
           PUSH_PRIORITY: "${{ inputs.plant == 'yes' && 'high' || steps.issue.outputs.priority }}"
+          PUSH_TAG: "${{ inputs.plant == 'yes' && 'rotating_light' || steps.issue.outputs.tag }}"
         run: node scripts/push.mjs
 
       - name: Mark the run failed if anything failed

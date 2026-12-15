@@ -1,0 +1,7 @@
+{
+  "_about": "C5 layer 1's two sensitivity settings (F-75, Lindsay, Dec 14, 2026). Changing either is a pull request, never a GitHub variable, so a loosening has a record and your yes. Lowering topChars, or adding an ignore pattern, makes C5 quieter: that's a loosening. The planted banner runs through the same ignore pattern, so one that swallows real changes fails layer 1's control.",
+  "c5": {
+    "topChars": 600,
+    "topIgnore": null
+  }
+}

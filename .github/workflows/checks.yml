@@ -7,6 +7,7 @@ name: Commons checks
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited]   # edited: the new-agent guard reads the description (F-63)
   push:
     branches: [main]
   schedule:
@@ -28,6 +29,16 @@ jobs:
         # Repository variable SITE_QC_PR=warn shows failures without failing the
         # check (docs/site-qc-switches.md). Unset or "enforce": failures fail it.
         continue-on-error: ${{ vars.SITE_QC_PR == 'warn' }}
+      # F-63 (Dec 14, 2026): a pull request that adds an agent or a schedule needs the new-agent checklist in its
+      # description, every line marked. Caught by what changed, not by how the ask was worded. Off a pull request
+      # it runs its planted controls only.
+      - name: New agent or schedule needs the checklist
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$BASE_SHA" ]; then git fetch --no-tags --depth=1 origin "$BASE_SHA"; fi
+          node scripts/new-agent-guard.mjs
       - name: Build
         run: npm install --no-audit --no-fund && npm run build
       - name: Site QC agents, fake AI replies (planted tests, key checks, skip list)

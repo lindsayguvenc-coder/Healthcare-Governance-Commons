@@ -71,7 +71,7 @@ she approves, decides, and stops. Nothing an agent finds goes live without her.
            pulled from that run's saved files. New or changed words are
            flagged by site; the same change on several pages of one site is
            one change. No baseline is said out loud. Tight to start; loosen
-           with `SITE_QC_C5_TOP_CHARS` or `SITE_QC_C5_TOP_IGNORE`.
+           with `c5.topChars` or `c5.topIgnore` in `scripts/site-agents-settings.json`, by pull request (F-75).
         2. *Closed-book AI reader.* One call (about $0.15) over the top of
            all ~58 pages, search off: which say they moved, were replaced or
            have a new version? A planted page with a banner in made-up

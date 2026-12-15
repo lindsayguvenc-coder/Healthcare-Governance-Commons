@@ -91,6 +91,12 @@ ok("Real mode with no key set: says the key is missing", has(real, "C3", "check"
 const skip = run({ SITE_QC_FAKE_AI: `${here}/fake-good.json`, SITE_QC_SKIP: "C4,S2,C5,C6,C7,C8" });
 ok("SITE_QC_SKIP=C4,S2,C5,C6,C7,C8: only C3 runs, and the run lists what it skipped", skip.skipped.join() === "C4,S2,C5,C6,C7,C8" && !skip.results.some(r => r.id !== "C3"));
 
+// F-75 (Dec 14, 2026): C5's top settings come from scripts/site-agents-settings.json, by pull request. A leftover
+// GitHub variable fails the run, saying it's ignored; the report names the values in use.
+const leftover = run({ SITE_QC_FAKE_AI: `${here}/fake-good.json`, SITE_QC_C5_TOP_CHARS: "300" }, "C5");
+ok("F-75: a leftover SITE_QC_C5_TOP_CHARS variable fails C5 and says it's ignored", has(leftover, "C5", "check", "fail", /SITE_QC_C5_TOP_CHARS is set as a GitHub variable, and ignored/));
+ok("F-75: C5's report names the layer 1 settings in use", readFileSync(join(root, "qc-out/library-versions.md"), "utf8").includes("Layer 1 settings in use** (scripts/site-agents-settings.json, changed only by pull request): top 600 characters (the default), ignore pattern unset."));
+
 // C8's hard stop (decided Nov 23): it reads only its planted test file, whatever it's handed, and nothing turns it on
 // for real submissions. A variable or an argument that tries to give it another input is refused, and it writes no report.
 for (const [how, env, args] of [["a variable", { SITE_QC_C8_INPUT: "qc-out/real-queue.json" }, []], ["a queue variable", { SITE_QC_QUEUE: "redis://x" }, []], ["an argument", {}, ["--input", "qc-out/real-queue.json"]]]) {
