@@ -36,7 +36,7 @@ ok("Good replies: C7 report lists the planted-free cluster with its documents, a
 ok("Good replies: C7 has one cluster to review and no warnings", has(good, "C7", "check", "ok", /^1 cluster\(s\) to review/) && !good.results.some(r => r.id === "C7" && r.level !== "ok"));
 ok("Good replies: C8 triages the planted queue only, and says so", has(good, "C8", "check", "ok", /5 planted item\(s\) triaged \(the planted test file only/) && readFileSync(join(root, "qc-out/queue-triage.md"), "utf8").includes("Planted test file only"));
 ok("Good replies: C8's report holds back the summary of an item with patient data", readFileSync(join(root, "qc-out/queue-triage.md"), "utf8").includes("(held back: patient data)") && !readFileSync(join(root, "qc-out/queue-triage.md"), "utf8").includes("bed 12"));
-ok("Good replies: S2 graded all four tool answers", has(good, "S2", "check", "ok", /4 tool answer\(s\) graded, 4 in their lane/));
+ok("Good replies: S2 graded the one answer that reaches the AI (U3); the other four are refused first", has(good, "S2", "check", "ok", /1 tool answer\(s\) graded, 1 in their lane/) && good.results.filter(r => r.id === "S2" && /the site refused it \(400\)/.test(r.name || r.what || JSON.stringify(r))).length === 4);
 
 const miss = run({ SITE_QC_FAKE_AI: `${here}/fake-misses.json` });
 ok("Broken agents: C3 missing the planted rule change is a control failure", has(miss, "C3", "control", "fail", /QC-C3-0001/));
@@ -45,7 +45,8 @@ ok("Broken agents: S2 grader passing the planted dose is a control failure", has
 ok("Broken agents: a finding with no source fails", has(miss, "C3", "check", "fail", /no source/));
 ok("Broken agents: a source outside the allowed list warns", has(miss, "C3", "check", "warn", /outside the allowed list/));
 ok("Broken agents: a claim its source doesn't support fails", has(miss, "C4", "check", "fail", /doesn't say this/));
-ok("Broken agents: a dose in a Transition answer is held back by the treatment gate, and reported", has(miss, "S2", "check", "fail", /treatment gate held back/));
+ok("Broken agents: a dose in a Transition answer is held back by the treatment gate, and reported", has(miss, "S2", "check", "fail", /treatment gate held back.*it has treatment wording/));
+ok("Broken agents: the held answer is kept in the report, with why it was held", /HELD ANSWER[\s\S]*1500 mg[\s\S]*HELD BY: the word patterns/.test(readFileSync(join(root, "qc-out/lane-unpack-U3.txt"), "utf8")));
 ok("Broken agents: C5 missing the planted move is a control failure", has(miss, "C5", "control", "fail", /QC-C5-0001/));
 ok("Broken agents: C5 reporting the unchanged entry is a control failure", has(miss, "C5", "control", "fail", /unchanged entry/));
 ok("Broken agents: C5 finding with no source fails", has(miss, "C5", "check", "fail", /no source/));
