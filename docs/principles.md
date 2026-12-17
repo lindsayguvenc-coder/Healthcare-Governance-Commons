@@ -103,8 +103,11 @@ and wait.
   errors: a safe stop.
 - **The agents** report "Didn't run" or "Stopped" instead of skipping
   quietly, and failed checks push to the phone (PRs #121, #124).
-- **Gap: a run that never starts.** If the daily site check doesn't start,
-  nothing notices (findings log F-44). Under this rule, that fix is required.
+- **A run that never starts** (findings log F-44, Dec 17). The Agent QC
+  Monitor's watchdog, in its own repo, looks once a day at the daily check, the
+  weekly check and the agents, and pushes when one is disabled, off, quiet, or
+  hasn't started within 24 hours of its time. What it can't see is in that
+  repo's `RUNNER-PLAN.md`, D147.
 - **The agents share one key with no backup.** That's a risk call to record.
   Claude's reading: not high-risk, because nothing is published or changed
   while they're down, so the safe stop plus an alarm is enough. Lindsay
