@@ -67,6 +67,24 @@ General → **Allow GitHub Actions to create and approve pull requests**.
 Not covered by these switches, on purpose: the weekly backup (it was running
 before Site QC and stays on), and the drift checks on every pull request.
 
+## If a check is off, disabled or never starts (F-44, Dec 17, 2026)
+
+A check that doesn't run can't say so, so something outside this repo looks:
+the **Watchdog** workflow in the agent-qc-monitor repo, once a day. It pushes
+to your phone when the daily check, the weekly check or the agents are
+disabled, off or quiet, or didn't start within 24 hours of their time. It says
+so again each day until it's clear.
+
+- **Turning one off on purpose?** The Watchdog will ring about it every day.
+  That's meant: off and forgotten is what it's for.
+- **To clear a missed run:** run that check by hand. For the agents, only a
+  REAL run counts.
+- **It reads the mode from the run's title** (`· on`, `· QUIET: …`, `· OFF: …`)
+  and the time from the `cron` line. Change how a title says its mode and the
+  Watchdog says it can't tell.
+- **Planted test:** agent-qc-monitor repo → Actions → Watchdog → Run workflow →
+  plant = `commons missed run`.
+
 ## Suggested turn-on
 
 1. Set `SITE_QC_MODE` = `quiet`. Re-enable the two workflows if they're

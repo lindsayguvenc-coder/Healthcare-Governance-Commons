@@ -17,6 +17,11 @@ the ask was worded.
 
 An agent isn't done until every line is marked.
 
+The PR guards (A1, F-43) also fail, whatever the list says, if an agent in
+`NAMES` is missing from the schedule, the Run workflow form, the script's
+default list, the planted tests or either set of fake replies, or if C8 is on a
+list that runs.
+
 ## Already in place for every agent
 These hold for any agent the script runs, so the list below asks only for
 what's new. If a new agent can't fit one of them, say so in the pull request:

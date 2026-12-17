@@ -9,6 +9,7 @@
 //       notice doesn't mention yet are warnings
 //   P4  every outside domain a page loads from is listed there too
 //   X1  no API keys, tokens or private keys in tracked files
+//   A1  every agent is on the schedule, the form, the planted tests and both fake replies; C8 is on no list that runs
 //
 // Each detector is first run on planted cases with a known answer (seeded
 // controls). If a control isn't caught, the detector is broken and the run fails
@@ -230,6 +231,46 @@ control("F24", "a planted close step that checks S2 by name only (the old way) i
   if (!SAFETY_FINDING_AGENTS.includes("S2")) fail("F24", "scripts/safety-agents.mjs no longer lists S2, the AI-tools lane check (taking one off is a loosening; it needs its own pull request and Lindsay's yes)");
 }
 for (const why of closeRuleProblems(read(".github/workflows/site-agents.yml"))) fail("F24", `site-agents.yml ${why}`);
+
+// ── A1: every agent is on every list it needs to run ─────────────────────────
+// F-43 (Dec 17, 2026): the agents are named in one place (NAMES in scripts/site-agents.mjs) and typed by hand in six
+// others. Forget one and the agent silently never runs, or runs with no planted test. The new-agent checklist asks;
+// this makes sure. C8 (review queue triage) is the other way round: it must never be on a list that runs by itself.
+const NEVER_LISTED = ["C8"];
+function agentListProblems({ script, yml, planted, good, misses }) {
+  const ids = [...(script.match(/const NAMES = \{([^}]*)\}/)?.[1] ?? "").matchAll(/\b([A-Z]\d+):/g)].map(m => m[1]);
+  if (!ids.length) return ["can't find the agents' names (NAMES in scripts/site-agents.mjs), so nothing was compared"];
+  const split = x => x.split(",").map(v => v.trim()).filter(Boolean);
+  const whichLine = yml.match(/^\s*WHICH:.*$/m)?.[0] ?? "";
+  const lists = {
+    "the schedule (WHICH in site-agents.yml)": [...whichLine.matchAll(/'([A-Z]\d+(?:,[A-Z]\d+)*)'/g)].flatMap(m => split(m[1])),
+    "the Run workflow form's list (site-agents.yml)": split(yml.match(/^ {6}agents:\n(?: {8}.*\n)*? {8}default: "([^"]*)"/m)?.[1] ?? ""),
+    "the script's own default list (--only in site-agents.mjs)": split(script.match(/arg\("--only"\) \|\| "([^"]*)"/)?.[1] ?? ""),
+  };
+  const p = [];
+  for (const [where, list] of Object.entries(lists)) {
+    for (const id of ids) if (!NEVER_LISTED.includes(id) && !list.includes(id)) p.push(`${id} isn't on ${where}, so it would never run from there`);
+    for (const id of list) if (NEVER_LISTED.includes(id)) p.push(`${id} is on ${where}; it must stay off (its hard stop)`); else if (!ids.includes(id)) p.push(`${id} is on ${where}, but there's no such agent`);
+  }
+  for (const id of ids) {
+    if (!planted[id]) p.push(`${id} has no planted test (tests/site-qc/agents/planted.json)`);
+    for (const [f, fake] of [["fake-good.json", good], ["fake-misses.json", misses]]) if (!Object.keys(fake).some(k => k.startsWith(`${id}:`))) p.push(`${id} has no reply in tests/site-qc/agents/${f}`);
+  }
+  return p;
+}
+{
+  const J = f => JSON.parse(read(`tests/site-qc/agents/${f}`));
+  const real = { script: read("scripts/site-agents.mjs"), yml: read(".github/workflows/site-agents.yml"), planted: J("planted.json"), good: J("fake-good.json"), misses: J("fake-misses.json") };
+  const plus = (more = {}) => ({ ...real, script: real.script.replace("const NAMES = {", 'const NAMES = { Z9: "a made-up agent",'), ...more });
+  const base = agentListProblems(real).length;
+  control("A1", "a made-up agent (Z9) left off all six lists", agentListProblems(plus()).filter(x => x.startsWith("Z9 ")).length === 6);
+  control("A1", "the same agent left off one list only (the broken replies)", agentListProblems({
+    script: plus().script.replace('arg("--only") || "', 'arg("--only") || "Z9,'), yml: real.yml.replace(/'C4,C7'/, "'C4,C7,Z9'").replace('default: "C3,', 'default: "Z9,C3,'),
+    planted: { ...real.planted, Z9: {} }, good: { ...real.good, "Z9:scan": "" }, misses: real.misses }).filter(x => x.startsWith("Z9 ")).join() === "Z9 has no reply in tests/site-qc/agents/fake-misses.json");
+  control("A1", "C8 put on the schedule", agentListProblems({ ...real, yml: real.yml.replace(/'C4,C7'/, "'C4,C7,C8'") }).length === base + 1);
+  control("A1", "a schedule line it can no longer read", agentListProblems({ ...real, yml: real.yml.replace(/WHICH:/g, "PICKED:") }).length > base);
+  for (const why of agentListProblems(real)) fail("A1", why);
+}
 
 // ── Report ───────────────────────────────────────────────────────────────────
 const caught = controls.filter(c => c.caught).length;
