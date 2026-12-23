@@ -175,6 +175,28 @@ Updated Nov 23: C3, C4, the forming scan (C7) and review queue triage (C8, on it
       source on patient notice; it must propose that cluster citing the held
       one. Not done: web fetch (reading pages in full), held back on cost.
       Still open: dismissed clusters can come back, since nothing records a no.
+      **How we handled this one next door** (Lindsay, Dec 23, 2026; designed
+      for the Agent QC Monitor's alert categories, not built there yet).
+      Copy it here once it runs:
+      1. **Top layers cut a whole, and stay put.** Pieces of one complete thing
+         (before / during / after), so nothing falls between them.
+      2. **The bottom layer is a standard list that can grow.** Each entry has
+         a permanent tag and a label. Reword the label anytime; a new meaning
+         is a new entry with a new tag. Retire, never delete. Date each change.
+      3. **"None of these fit" is always a choice,** with one line on what it
+         was. It is not the same as "don't know yet."
+      4. **Review the none-of-these pile.** Two or more separate cases propose
+         a new entry, saying why no existing one covers it. Repeats of one
+         case count once.
+      5. **Record the answer: accepted, held or dismissed,** with the date and
+         why. That is the part missing here.
+      6. **It proposes in a pull request; Lindsay decides.** Start with a plain
+         list, no AI, while the numbers are small.
+      Here, 4 and 6 already run (a cluster is two or more primary documents,
+      proposed as a pull request, with AI because it searches the field). What
+      to copy is 5. Suggested, not decided: a dismissed cluster comes back only
+      with new evidence, showing what's new and the earlier no. A held one
+      follows the test case below (model retirement).
       Decided Nov 17: a separate agent from C6 (library additions). Future
       possibility: start from the list C6 saved of what it read that week.
       Done Nov 27 (docs/new-agent-checklist.md): a row in the Site QC
