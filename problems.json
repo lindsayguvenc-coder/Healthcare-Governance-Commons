@@ -241,6 +241,10 @@
   "site-weekly-52163225199": {
    "kind": "site-weekly",
    "made": "2026-12-27T20:00:08Z"
+  },
+  "site-agents-52163762989": {
+   "kind": "site-agents",
+   "made": "2026-12-27T20:09:44Z"
   }
  },
  "compared": {
@@ -748,6 +752,14 @@
    "records": [
     "P-013"
    ],
+   "match": true
+  },
+  "site-agents-52163762989": {
+   "made": "2026-12-27T20:09:44Z",
+   "kind": "site-agents",
+   "run": 52163762989,
+   "old": "clear",
+   "records": [],
    "match": true
   }
  },

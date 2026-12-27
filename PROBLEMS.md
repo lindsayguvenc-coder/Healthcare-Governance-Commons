@@ -2,7 +2,7 @@
 
 **2 open, 11 closed.** Dates are Pacific.
 
-**Beside the old way:** matching so far. Still waiting for a agents run.
+**Beside the old way:** every kind of run has been through both, and they match. Ready to switch.
 
 Until the switch, the GitHub issues are still the record to work from, and nothing here sends an alert.
 
@@ -39,6 +39,7 @@ Until the switch, the GitHub issues are still the record to work from, and nothi
 
 | Run | The old way said | Records touched | |
 |---|---|---|---|
+| Dec 27, 2026, agents [run](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/actions/runs/52163762989) | clear | none | match |
 | Dec 27, 2026, weekly [run](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/actions/runs/52163225199) | 1 failing (This week) | P-013 | match |
 | Dec 27, 2026, daily [run](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/actions/runs/52156101918) | clear | none | match |
 | Dec 20, 2026, weekly [run](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/actions/runs/50670016437) | 2 failing (Today) | P-013, P-011 | match |
