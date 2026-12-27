@@ -43,9 +43,9 @@ that's a change to a stop, and it goes through its own pull request.
   (`docs/site-qc-switches.md`).
 - **C8 can't reach the real review queue.** It reads only its planted test
   file, in code.
-- **An issue with a safety finding is never closed by the agents.** The check
-  reads the list of agents that can find a safety problem
-  (`scripts/safety-agents.mjs`; today S2). An agent goes on it through the
+- **An issue with a safety finding is never closed by a run.** The code that
+  closes issues reads the list of agents that can find a safety problem
+  (`scripts/safety-agents.mjs`; today S2 and GATE). An agent goes on it through the
   Safety part below.
 
 ## Its rules
