@@ -33,7 +33,7 @@ Module._extensions[".js"] = function (mod, filename) {
 // Set REAL_PAUSE=1 to keep the real pause logic (site-health checks test it).
 const pauseFile = path.join(repo, "api/_pause.js");
 if (!process.env.REAL_PAUSE) require.cache[pauseFile] = { id: pauseFile, filename: pauseFile, loaded: true,
-  exports: { TOOLS: ["vpg", "roi", "transition"], pausedTools: () => [], isPaused: () => false } };
+  exports: { TOOLS: ["vpg", "roi", "transition"], NO_AI: ["vpg"], pausedTools: () => [], shownPaused: () => [], aiPaused: () => false, isPaused: () => false } };
 
 process.env.REDIS_URL = "redis://mock";
 process.env.INTAKE_PASSWORD = "test";

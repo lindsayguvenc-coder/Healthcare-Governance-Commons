@@ -104,10 +104,17 @@ for (const p of pages) {
   const r = await post("/api/synthesize", { purpose: "report", tool: "qc-control-unknown-tool", max_tokens: 1, messages: [{ role: "user", content: "QC control" }] });
   rec("F6", "Control (live): unknown tool's report is refused", "control", r.status === 503, `HTTP ${r.status}`);
 
-  // Live: what the site says is paused right now (recorded, not judged).
+  // Live: what the site says is paused right now, next to what the code on main means to pause. Until Dec 27, 2026 it
+  // was only recorded, and a tool nobody meant to pause sat paused for 19 days.
   const s = await get("/api/status");
-  let paused = "unreadable";
-  try { paused = JSON.parse(s.text).pausedTools.join(", ") || "none"; } catch {}
+  let paused = "unreadable", list = null;
+  try { list = JSON.parse(s.text).pausedTools; paused = list.join(", ") || "none"; } catch {}
+  const meant = pauseFile => { const keep = process.env.REPORTS_PAUSED; delete process.env.REPORTS_PAUSED; delete require.cache[pauseFile]; const out = require(pauseFile).shownPaused(); if (keep !== undefined) process.env.REPORTS_PAUSED = keep; return out; };
+  if (list) {
+    const want = meant(file), extra = list.filter(t => !want.includes(t)), missing = want.filter(t => !list.includes(t));
+    rec("F6", "Everything meant to be paused is paused on the live site", "check", missing.length === 0, missing.join(", "));
+    if (extra.length) recWarn("F6", `Paused on the live site, but not in the code: ${extra.join(", ")}`, "the emergency switch (REPORTS_PAUSED in Vercel) may be on, or the last change isn't live yet");
+  }
   rec("F6", `Status endpoint answers (paused now: ${paused})`, "check", s.status === 200 && paused !== "unreadable", `HTTP ${s.status}`);
 }
 
