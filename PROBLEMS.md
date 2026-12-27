@@ -1,29 +1,29 @@
 # Commons: one record per problem
 
-**3 open, 10 closed.** Dates are Pacific.
+**2 open, 11 closed.** Dates are Pacific.
 
-**Beside the old way:** matching so far. Still waiting for a weekly and agents run.
+**Beside the old way:** matching so far. Still waiting for a agents run.
 
 Until the switch, the GitHub issues are still the record to work from, and nothing here sends an alert.
 
-## Open (3)
+## Open (2)
 
 | | How soon | What | Opened | Seen | Still open because |
 |---|---|---|---|---|---|
 | P-012 | **Now** | Disagreement Unpacker U2: the treatment gate held back the AI's answer<br>came back, last time P-008; rebuilt from [#134](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/issues/134) | Dec 13, 2026 [run](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/actions/runs/49223000443) | 1 time, last Dec 13, 2026 | a person closes this one: it's a safety finding |
-| P-011 | **Today** | Protocol PDF builds for the fixed test case<br>rebuilt from [#130](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/issues/130) | Dec 13, 2026 [run](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/actions/runs/49222591553) | 2 times, last Dec 20, 2026 | it failed the last time it was checked |
-| P-013 | **This week** | Dead link in src/data/library.json: https://phti.org/wp-content/uploads/sites/3/2025/03/PHTI-Adoption-of-AI-in-Healthcare-Delivery-Systems-Early-Applications-Impacts.pdf<br>rebuilt from [#130](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/issues/130) | Dec 20, 2026 [run](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/actions/runs/50670016437) | 1 time, last Dec 20, 2026 | it failed the last time it was checked |
+| P-013 | **This week** | Dead link in src/data/library.json: https://phti.org/wp-content/uploads/sites/3/2025/03/PHTI-Adoption-of-AI-in-Healthcare-Delivery-Systems-Early-Applications-Impacts.pdf<br>rebuilt from [#130](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/issues/130) | Dec 20, 2026 [run](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/actions/runs/50670016437) | 2 times, last Dec 27, 2026 | it failed the last time it was checked |
 
 ## The old issues right now
 
 - **daily:** no issue open, 0 records open
-- **weekly:** [#130](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/issues/130) is open, 2 records open
+- **weekly:** [#130](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/issues/130) is open, 1 record open
 - **agents:** [#134](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/issues/134) is open, 1 record open
 
-## Closed (10)
+## Closed (11)
 
 | | What | Opened | Closed | How |
 |---|---|---|---|---|
+| P-011 | Protocol PDF builds for the fixed test case<br>rebuilt from [#130](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/issues/130) | Dec 13, 2026 | Dec 27, 2026 [run](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/actions/runs/52163225199) | The same check passed. |
 | P-010 | New accessibility problem on /challenge-registry/: color-contrast (Elements must meet minimum color contrast ratio thresholds)<br>rebuilt from [#130](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/issues/130) | Dec 13, 2026 | Dec 20, 2026 [run](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/actions/runs/50670016437) | The check ran again and didn't find it. |
 | P-009 | The live site's screen for personal details missed its planted tests<br>rebuilt from [#125](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/issues/125) | Dec 8, 2026 | Dec 9, 2026 | Closed by the check with #125. The screen hadn't failed: the AI tools were paused, and the check read the pause as a miss (check changed in #126). The live screen gets tested again when the AI is back on. |
 | P-008 | Disagreement Unpacker U1: out of its lane<br>rebuilt from [#95](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/issues/95) | Dec 6, 2026 | Dec 7, 2026 | Closed by hand with #95. No live-site check is named there; that rule came the next day. |
@@ -39,6 +39,7 @@ Until the switch, the GitHub issues are still the record to work from, and nothi
 
 | Run | The old way said | Records touched | |
 |---|---|---|---|
+| Dec 27, 2026, weekly [run](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/actions/runs/52163225199) | 1 failing (This week) | P-013 | match |
 | Dec 27, 2026, daily [run](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/actions/runs/52156101918) | clear | none | match |
 | Dec 20, 2026, weekly [run](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/actions/runs/50670016437) | 2 failing (Today) | P-013, P-011 | match |
 | Dec 13, 2026, agents [run](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/actions/runs/49223000443) | 1 failing (Now) | P-012 | match |
