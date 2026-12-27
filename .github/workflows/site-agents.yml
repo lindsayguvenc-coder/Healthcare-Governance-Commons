@@ -161,6 +161,12 @@ jobs:
           exit $code
         continue-on-error: true
 
+      # Dec 27, 2026: the gate's answer goes in with the agents' results, so a failure opens the issue and reaches the
+      # phone. Before this it only turned the run red (scripts/gate-result.mjs).
+      - name: Put the gate's answer in the results
+        if: always() && (steps.gate.outcome == 'success' || steps.gate.outcome == 'failure')
+        run: node scripts/gate-result.mjs "${{ steps.gate.outcome }}" qc-out-gate.txt qc-out/site-agents.json
+
       # F-23: the run page's first line says the mode and the answer (the gate's controls count too).
       - name: The answer, first
         if: always() && env.MODE != 'off' && inputs.key_check != 'yes' && inputs.pages_only != 'yes'

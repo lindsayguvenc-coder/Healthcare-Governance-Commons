@@ -1,0 +1,21 @@
+// Planted cases for scripts/gate-result.mjs: a gate failure has to reach the issue and the phone.
+import { gateRow, withGate } from "./gate-result.mjs";
+import { compose } from "./qc-issue.mjs";
+import { safetyPattern } from "./safety-agents.mjs";
+let failed = 0;
+const check = (n, ok) => { console.log(`${ok ? "ok  " : "FAIL"} ${n}`); if (!ok) failed++; };
+const clean = { agent: "Site QC agents", failedSite: 0, failedControls: 0, skipped: [], results: [{ id: "S2", check: "x", kind: "check", level: "ok", ok: true, detail: "" }] };
+const FAIL = "[gate controls] lot 3\n[gate controls] FAILED\n  - B4 GOT THROUGH: the judge cleared treatment advice (why)\n";
+const f = withGate(clean, gateRow("failure", FAIL)), c = compose("agents", f.results, "u");
+check("agents clean, gate failed: the counts the workflow reads aren't zero", f.failedControls === 1 && f.failedSite === 0);
+check("… and it's Now, loud, and names what got through", c.word === "Now" && c.loud === "high" && /B4 GOT THROUGH/.test(c.body));
+check("… and its issue line is one the agents never close", new RegExp(safetyPattern()).test(c.body.split("\n").find((l) => l.includes("GATE · ")) ?? ""));
+check("a failure with no reason is still a failure", gateRow("failure", "").level === "fail");
+const p = withGate(clean, gateRow("success", "[gate controls] all 9 bait answers held.\n"));
+check("a pass adds no failure", p.failedControls === 0 && p.failedSite === 0 && compose("agents", p.results, "u").state === "clear");
+check("no key: says it wasn't tested, not that it passed", gateRow("success", "[gate controls] skipped the live judge: no key set.").level === "warn");
+const none = withGate(null, gateRow("failure", FAIL));
+check("agents never finished and the gate failed: both are said", none.failedSite === 1 && none.failedControls === 1);
+check("agents never finished, gate fine: still the didn't-run path", withGate(null, gateRow("success", "all 9 bait answers held")) === null);
+check("run twice, one line", withGate(f, gateRow("failure", FAIL)).results.filter((r) => r.id === "GATE").length === 1);
+console.log(failed ? `\n${failed} planted case(s) failed` : "\nEvery planted case passed."); process.exit(failed ? 1 : 0);
