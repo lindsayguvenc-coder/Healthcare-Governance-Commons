@@ -49,6 +49,8 @@ jobs:
           node scripts/new-agent-guard.mjs
       - name: Pausing the AI pauses only the tools that use it
         run: node scripts/pause-test.cjs
+      - name: Hidden-instruction tests, the grading (planted cases, no AI)
+        run: node scripts/hidden-tests-test.mjs
       - name: One record per problem (planted cases)
         run: node scripts/problems-test.mjs
       - name: Build

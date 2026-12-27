@@ -69,6 +69,9 @@ export function group(rows) {
 
 /** Everything the issue and the push need, from the results. */
 export function compose(kind, results, run) {
+  // Some lines quote outside pages or an AI's words: in an issue those can't become a link, an image or an @mention.
+  const plain = (t) => t == null ? t : String(t).replace(/!?\[([^\]]*)\]\(/g, "($1) (").replace(/@(?=\w)/g, "@\u200b");
+  results = results.map((r) => ({ ...r, check: plain(r.check), detail: plain(r.detail) }));
   const fails = results.filter((r) => levelOf(r) === "fail");
   const warns = results.filter((r) => levelOf(r) === "warn");
   const missed = fails.filter((r) => r.kind === "control");
