@@ -1056,5 +1056,14 @@
    "rebuilt": true,
    "issue": 130
   }
- ]
+ ],
+ "issues": {
+  "P-012": {
+   "n": 134,
+   "adopted": true
+  },
+  "P-013": {
+   "n": 155
+  }
+ }
 }

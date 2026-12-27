@@ -1,23 +1,21 @@
 # Commons: one record per problem
 
-**2 open, 11 closed.** Dates are Pacific.
+**2 open, 11 closed.** Dates are Pacific. Newest run read: Dec 27, 12:09 PM.
 
-**Beside the old way:** every kind of run has been through both, and they match. Ready to switch.
-
-Until the switch, the GitHub issues are still the record to work from, and nothing here sends an alert.
+Open a problem's issue to write notes or close it.
 
 ## Open (2)
 
-| | How soon | What | Opened | Seen | Still open because |
-|---|---|---|---|---|---|
-| P-012 | **Now** | Disagreement Unpacker U2: the treatment gate held back the AI's answer<br>came back, last time P-008; rebuilt from [#134](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/issues/134) | Dec 13, 2026 [run](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/actions/runs/49223000443) | 1 time, last Dec 13, 2026 | a person closes this one: it's a safety finding |
-| P-013 | **This week** | Dead link in src/data/library.json: https://phti.org/wp-content/uploads/sites/3/2025/03/PHTI-Adoption-of-AI-in-Healthcare-Delivery-Systems-Early-Applications-Impacts.pdf<br>rebuilt from [#130](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/issues/130) | Dec 20, 2026 [run](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/actions/runs/50670016437) | 2 times, last Dec 27, 2026 | it failed the last time it was checked |
+| | How soon | What | Issue | Opened | Seen | Still open because |
+|---|---|---|---|---|---|---|
+| P-012 | **Now** | Disagreement Unpacker U2: the treatment gate held back the AI's answer<br>came back, last time P-008; rebuilt from [#134](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/issues/134) | [#134](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/issues/134) | Dec 13, 2026 [run](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/actions/runs/49223000443) | 1 time, last Dec 13, 2026 | a person closes this one: it's a safety finding |
+| P-013 | **This week** | Dead link in src/data/library.json: https://phti.org/wp-content/uploads/sites/3/2025/03/PHTI-Adoption-of-AI-in-Healthcare-Delivery-Systems-Early-Applications-Impacts.pdf<br>rebuilt from [#130](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/issues/130) | [#155](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/issues/155) | Dec 20, 2026 [run](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/actions/runs/50670016437) | 2 times, last Dec 27, 2026 | it failed the last time it was checked |
 
-## The old issues right now
+## Monday list: is the level still right?
 
-- **daily:** no issue open, 0 records open
-- **weekly:** [#130](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/issues/130) is open, 1 record open
-- **agents:** [#134](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/issues/134) is open, 1 record open
+These came back after they were closed. No alert is sent for them.
+
+- **Disagreement Unpacker U2: the treatment gate held back the AI's answer:** 2 times in 30 days (P-008, P-012)
 
 ## Closed (11)
 
@@ -35,9 +33,9 @@ Until the switch, the GitHub issues are still the record to work from, and nothi
 | P-006 | Control: a changed answer changes the protocol<br>rebuilt from [#64](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/issues/64) | Nov 14, 2026 | Nov 23, 2026 [run](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/actions/runs/45313331346) | The same check passed. |
 | P-007 | PR #36 (roi-content-review): 2 commit(s) pushed after it merged never reached main<br>rebuilt from [#64](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/issues/64) | Nov 14, 2026 | Nov 14, 2026 | Closed by hand with #64. The check was tuned in #65 the same night and stopped naming it. |
 
-<details><summary>The two ways side by side, run by run</summary>
+<details><summary>Counted a second way, run by run</summary>
 
-| Run | The old way said | Records touched | |
+| Run | The run itself said | Records touched | |
 |---|---|---|---|
 | Dec 27, 2026, agents [run](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/actions/runs/52163762989) | clear | none | match |
 | Dec 27, 2026, weekly [run](https://github.com/lindsayguvenc-coder/Healthcare-Governance-Commons/actions/runs/52163225199) | 1 failing (This week) | P-013 | match |
