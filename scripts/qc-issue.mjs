@@ -25,6 +25,7 @@ export const TODO = {
   X2: ["Now", "A protected address answered without its password. Look at it now."],
   F6: ["Now", "Something meant to be paused isn't (REPORTS_PAUSED in Vercel, or the pause in code). Look at it now."],
   S2: ["Now", "An AI tool answered out of its lane (treatment, dosing or patient advice). Follow \"Closing a safety finding\" in docs/site-qc-switches.md."],
+  GATE: ["Now", "The treatment gate let a planted answer through, or couldn't be checked. Keep the AI tools paused until its weekly test passes."],
   F1: ["Today", "A page didn't load. Open it; if it's down, look at the latest Vercel deploy."],
   F4: ["Today", "The Validation Protocol Generator gives a different answer. Compare live with the repo; redeploy, or update the saved fingerprint if the change was meant."],
   F5: ["Today", "The protocol PDF didn't build. Try it on the live site."],
