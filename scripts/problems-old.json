@@ -1,0 +1,15 @@
+{
+  "about": "What the old bunched issues held, so each problem's rebuilt record can point back to its issue. Read once, when the records are first built. Dates are the issues' own (UTC).",
+  "issues": [
+    { "issue": 64, "runs": [43667052884] },
+    { "issue": 95, "runs": [47710332171] },
+    { "issue": 125, "runs": [48199767781] },
+    { "issue": 130, "runs": [49222591553, 50670016437] },
+    { "issue": 134, "runs": [49223000443] }
+  ],
+  "closings": [
+    { "key": "site-weekly|O4|PR #36", "closed": "2026-11-15T02:55:43Z", "how": "Closed by hand with #64. The check was tuned in #65 the same night and stopped naming it." },
+    { "key": "site-agents|S2|Disagreement Unpacker", "closed": "2026-12-07T22:25:02Z", "how": "Closed by hand with #95. No live-site check is named there; that rule came the next day." },
+    { "key": "site-health|P1|Live site refuses", "closed": "2026-12-09T18:37:17Z", "how": "Closed by the check with #125. The screen hadn't failed: the AI tools were paused, and the check read the pause as a miss (check changed in #126). The live screen gets tested again when the AI is back on." }
+  ]
+}

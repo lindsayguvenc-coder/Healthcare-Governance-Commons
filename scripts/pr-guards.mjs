@@ -188,6 +188,9 @@ for (const f of toolFiles) {
   for (const n of unmarkedRandom(src)) fail("D1", `${f}:${n}: Math.random without a DECISION marker (docs/principles.md)`);
   decisions.push(...decisionMarkers(src, f));
 }
+// The checks' own decisions too (Dec 27, 2026: one from Dec 14 was marked and never listed). Not this file or the
+// tests: their markers are planted.
+for (const f of walk("scripts", [".mjs", ".cjs"]).filter(f => !/pr-guards\.mjs$|-test\.[cm]js$/.test(f))) decisions.push(...decisionMarkers(read(f), f));
 const dupes = decisions.map(d => d.id).filter((id, i, a) => a.indexOf(id) !== i);
 for (const id of new Set(dupes)) fail("D1", `DECISION(${id}) is used more than once; give each decision its own id`);
 const ledger = "# Decisions in the tools\n\n" +

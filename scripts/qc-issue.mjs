@@ -47,9 +47,9 @@ const RANK = Object.fromEntries(WORDS.map((w, i) => [w, i]));
 /** How loud each word is on the phone (ntfy's names). Low shows up without a sound. */
 export const LOUD = { Now: "high", Today: "default", "This week": "low" };
 /** An agent that couldn't run found nothing, so its line is about the agent and not about what it looks for. */
-const cantRun = (r) => r.kind !== "control" && /^(Didn't run:|Stopped:)| crashed$/.test(String(r.check));
+export const cantRun = (r) => r.kind !== "control" && /^(Didn't run:|Stopped:)| crashed$/.test(String(r.check));
 /** A broken or stopped checker is Now when what it checks is Now, and Today otherwise: nothing it covers can be trusted. */
-const wordOf = (r) => { const own = (TODO[r.id] ?? ["Today"])[0]; return r.kind === "control" || cantRun(r) ? (own === "Now" ? "Now" : "Today") : own; };
+export const wordOf = (r) => { const own = (TODO[r.id] ?? ["Today"])[0]; return r.kind === "control" || cantRun(r) ? (own === "Now" ? "Now" : "Today") : own; };
 /** When a whole run never finished. The daily check and the agents each cover something that's Now. */
 export const NO_RUN = { daily: "Now", weekly: "Today", agents: "Now" };
 const todoOf = (r) => cantRun(r) ? "The agent couldn't run, so what it covers wasn't checked. The line says why." : (TODO[r.id] ?? [null, "Open the run log below for details."])[1];

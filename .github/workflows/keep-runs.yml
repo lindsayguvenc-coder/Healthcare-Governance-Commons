@@ -6,6 +6,10 @@ name: Keep run records
 # Runs after each daily, weekly and agents run, and by hand from the Actions
 # tab. Each time it catches up on anything it hasn't kept yet.
 #
+# Then it writes one record per problem from them (scripts/problems.mjs): PROBLEMS.md
+# on the same branch is the page to read. If that goes wrong, a push says so; the
+# saved runs aren't touched, and the next run writes the records again.
+#
 # If it fails: a push to the phone. If it never runs: the Monday run of Commons
 # checks looks for runs that have waited more than a week, and pushes too.
 # What waits: GitHub still holds each download for 90 days or more, so nothing
@@ -20,6 +24,7 @@ on:
 permissions:
   contents: write   # the qc-records branch
   actions: read     # the runs' downloads
+  issues: read      # the old issues, to compare with the problem records (never changed here)
 
 concurrency:
   group: keep-run-records
@@ -70,6 +75,32 @@ jobs:
           git commit -qm "Run records $(date -u +%F)"
           git push origin qc-records
 
+      # One record per problem (scripts/problems.mjs), read from the saved runs. Quiet: beside the old issues until
+      # both have been through a full week and match. After the runs are saved, so it can never hold those up.
+      - name: One record per problem
+        id: problems
+        if: steps.keep.outcome == 'success'
+        run: node scripts/problems.mjs "$RUNNER_TEMP/records"
+        continue-on-error: true   # a mismatch is still saved and shown; the last step fails the run
+
+      - name: Save the problem records
+        if: steps.keep.outcome == 'success'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/records"
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing new to save."; exit 0; fi
+          git commit -qm "Problem records $(date -u +%F)"
+          git push origin qc-records
+          echo "Read them: $GITHUB_SERVER_URL/$REPO/blob/qc-records/PROBLEMS.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail the run if the problem records went wrong
+        id: badproblems
+        if: steps.problems.outcome == 'failure'
+        run: |
+          echo "::error::The problem records don't match the old issues, or couldn't be written. This run's page says which. The old issues and their alerts still work."
+          exit 1
+
       - name: Fail the run if something couldn't be kept
         if: steps.keep.outcome == 'failure'
         run: |
@@ -80,8 +111,8 @@ jobs:
         if: failure()
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          PUSH_TITLE: "Commons: some run records weren't kept"
-          PUSH_BODY: "It tries again after the next check. Nothing is lost yet: GitHub holds each run for at least 90 days. Open the run to see which ones."
+          PUSH_TITLE: "${{ steps.badproblems.outcome == 'failure' && 'Commons: the new problem records went wrong' || 'Commons: some run records weren''t kept' }}"
+          PUSH_BODY: "${{ steps.badproblems.outcome == 'failure' && 'They don''t match the old issues, or couldn''t be written. The old issues and alerts still work. Open the run to see which.' || 'It tries again after the next check. Nothing is lost yet: GitHub holds each run for at least 90 days. Open the run to see which ones.' }}"
           PUSH_LINK: ${{ format('{0}/{1}/actions/runs/{2}', github.server_url, github.repository, github.run_id) }}
           PUSH_PRIORITY: default
         run: node scripts/push.mjs

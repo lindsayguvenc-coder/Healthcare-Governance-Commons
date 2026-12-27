@@ -47,6 +47,8 @@ jobs:
         run: |
           if [ -n "$BASE_SHA" ]; then git fetch --no-tags --depth=1 origin "$BASE_SHA"; fi
           node scripts/new-agent-guard.mjs
+      - name: One record per problem (planted cases)
+        run: node scripts/problems-test.mjs
       - name: Build
         run: npm install --no-audit --no-fund && npm run build
       - name: Site QC agents, fake AI replies (planted tests, key checks, skip list)
