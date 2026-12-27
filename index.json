@@ -828,6 +828,18 @@
    "results": 74,
    "failed": 0,
    "sha256": "8dceae450f9456fc741c2b391ab37f845870facc08d80efc346ec89ebd86399e"
+  },
+  "site-weekly-52163225199": {
+   "run": 52163225199,
+   "kind": "site-weekly",
+   "made": "2026-12-27T20:00:08Z",
+   "branch": "main",
+   "commit": "3ca41a4df97c2beca0af4f12ee872885a2b84bb0",
+   "state": "kept",
+   "file": "runs/2026/site-weekly-52163225199.json",
+   "results": 115,
+   "failed": 1,
+   "sha256": "110527ec0555ae23e89b928a1905117b631882d01a38d7fce155d845f2df87a6"
   }
  }
 }
