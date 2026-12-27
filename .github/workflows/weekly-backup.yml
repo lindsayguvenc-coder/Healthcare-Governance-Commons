@@ -160,8 +160,8 @@ jobs:
         if: failure()
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          PUSH_TITLE: ${{ steps.gate.outputs.held != '' && 'Commons: something private has no backup' || 'Commons: the weekly backup failed' }}
-          PUSH_BODY: ${{ steps.gate.outputs.held != '' && format('{0}: kept off the public branch and still in the site database, but with no copy anywhere else.', steps.gate.outputs.held) || 'Nothing is ever cleared, but the copy for this week may be missing. Open the run to see which step stopped.' }}
+          PUSH_TITLE: "${{ steps.gate.outputs.held != '' && 'Commons: something private has no backup' || 'Commons: the weekly backup failed' }}"
+          PUSH_BODY: "${{ steps.gate.outputs.held != '' && format('{0}: kept off the public branch and still in the site database, but with no copy anywhere else.', steps.gate.outputs.held) || 'Nothing is ever cleared, but the copy for this week may be missing. Open the run to see which step stopped.' }}"
           PUSH_LINK: ${{ format('{0}/{1}/actions/runs/{2}', github.server_url, github.repository, github.run_id) }}
           PUSH_PRIORITY: high
         run: node push-src/scripts/push.mjs

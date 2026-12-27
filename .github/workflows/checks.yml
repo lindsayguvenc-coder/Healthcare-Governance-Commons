@@ -28,6 +28,10 @@ jobs:
           node-version: 20
       - name: Drift checks
         run: node scripts/check.mjs && node scripts/dose-stop-test.cjs && node scripts/treatment-gate-test.cjs && node scripts/held-record-test.cjs && node scripts/treatment-text-scan.cjs && node scripts/push-selftest.mjs && node scripts/qc-issue-test.mjs && node scripts/keep-runs-test.mjs && node scripts/backup-gate-test.mjs
+      # Dec 27, 2026: a workflow file GitHub can't read just never runs, and nothing else here notices. A planted bad
+      # line is tried first, to show this check can catch one.
+      - name: Every workflow file can be read
+        run: python3 scripts/workflow-files.py
       - name: PR guards (disclaimers, privacy inventory, outside scripts, secrets, decisions)
         run: node scripts/pr-guards.mjs
         # Repository variable SITE_QC_PR=warn shows failures without failing the
