@@ -1,0 +1,25 @@
+{
+ "day": "2026-12-27",
+ "public": [],
+ "keyCount": 0,
+ "usage": {
+  "user_documents": {
+   "type": "none"
+  },
+  "public_documents": {
+   "type": "none"
+  },
+  "suggest:pending": {
+   "type": "none"
+  },
+  "suggest:decisions": {
+   "type": "none"
+  },
+  "suggest:stats": {
+   "type": "none"
+  }
+ },
+ "notSaved": {
+  "documents": 0
+ }
+}
