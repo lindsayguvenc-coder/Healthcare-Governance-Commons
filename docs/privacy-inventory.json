@@ -18,7 +18,7 @@
     },
     {
       "pattern": "suggest:decisions",
-      "what": "Review decision log, no content; cleared weekly after backup",
+      "what": "Review decision log, no content; newest 5,000 kept",
       "notice": "Review decisions"
     },
     {
