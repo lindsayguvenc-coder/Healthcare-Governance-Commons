@@ -38,4 +38,16 @@ function isPaused(tool) {
   return !TOOLS.includes(tool) || pausedTools().includes(tool);
 }
 
-module.exports = { TOOLS, pausedTools, isPaused, aiPaused, AI_PAUSED_MESSAGE };
+// DECISION(pause-no-ai): Pausing the AI pauses only the tools that use it. The Validation Protocol Generator is
+//   rule-based, so its reports stay on; the Dec 8, 2026 AI pause had turned its PDF off by mistake. Any tool not named
+//   here counts as using AI, so a new one is paused with the rest. scripts/pause-test.cjs fails if a tool named here
+//   starts calling an AI.
+const NO_AI = ["vpg"];
+
+// What the pages show as paused: a tool's own pause, plus every tool that needs the AI while the AI is paused.
+function shownPaused() {
+  const own = pausedTools();
+  return TOOLS.filter((t) => own.includes(t) || (aiPaused() && !NO_AI.includes(t)));
+}
+
+module.exports = { TOOLS, NO_AI, pausedTools, shownPaused, isPaused, aiPaused, AI_PAUSED_MESSAGE };

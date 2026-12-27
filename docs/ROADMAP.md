@@ -601,7 +601,8 @@ system name/vendor/version questions, governance-area grading switched off
       imaging triage, deterioration, readmission.
 - [x] **VPG unpaused (Nov 13, 2026).** Rule-based, no AI. Open statistician
       items (simulation figures, Westgard defaults, interval method) are
-      labeled in the report as Commons positions. Every report tool is now on;
+      labeled in the report as Commons positions. The Dec 8 AI pause turned its
+      PDF off by mistake; back on Dec 27 (`NO_AI` in `api/_pause.js`). Every report tool was on then;
       `REPORTS_PAUSED` in Vercel is still the emergency switch.
 - [ ] **Literature pass on metrics** for anything newer worth adding.
 - [ ] **Face lift, last.** One consistent look across all report PDFs, once

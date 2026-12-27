@@ -2,7 +2,8 @@
 // (package.json "build") and on every pull request, so a page that recommends a
 // treatment for a patient fails the build and never deploys.
 //
-// It reads the site's own text (public/, src/, index.html; not vendored libraries) and
+// It reads the site's own text (public/, src/, index.html, and the files in api/ that write the
+// protocol PDF; not vendored libraries) and
 // fails on:
 //   - treatment advice, by the gate's word patterns (api/_treatment.js), sentence by sentence
 //   - a patient case paired with a care decision (triage dispositions like "Call 911 now"
@@ -54,7 +55,8 @@ for (const [name, text, want] of controls) {
 }
 
 const allow = JSON.parse(readFileSync(join(root, "docs/treatment-scan-allow.json"), "utf8")).allowed || [];
-const files = walk("public").concat(walk("src"), ["index.html"]);
+// Dec 27, 2026: the protocol's own wording is written in api/, so it's read here too.
+const files = walk("public").concat(walk("src"), ["index.html", "api/generate-protocol.js", "api/_vpg-engines-core.js", "api/_answer-map.js"]);
 let n = 0;
 for (const f of files) {
   for (const h of hits(readFileSync(join(root, f), "utf8"))) {

@@ -47,6 +47,8 @@ jobs:
         run: |
           if [ -n "$BASE_SHA" ]; then git fetch --no-tags --depth=1 origin "$BASE_SHA"; fi
           node scripts/new-agent-guard.mjs
+      - name: Pausing the AI pauses only the tools that use it
+        run: node scripts/pause-test.cjs
       - name: One record per problem (planted cases)
         run: node scripts/problems-test.mjs
       - name: Build

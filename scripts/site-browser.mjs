@@ -127,6 +127,12 @@ pass("F5", "Control: something that isn't a PDF fails the PDF test", "control", 
     const answers = JSON.parse(read("tests/site-qc/vpg-case.json")).answers;
     await page.evaluate(a => { Object.assign(state.answers, a); goToReady(); }, answers);
     await page.waitForTimeout(500);
+    // Dec 27, 2026: a paused page keeps its button, so a pause used to read as "the PDF didn't build". Now it's said as
+    // what it is: not tested when the code means it to be paused, a failure when it doesn't.
+    if (await page.locator("#report-paused-note").isVisible().catch(() => false)) {
+      if (pauseMeant("vpg")) rec("F5", "Protocol PDF wasn't tested: the generator is paused on purpose", "check", "warn");
+      else rec("F5", "Protocol generator is paused on the live site, and the code doesn't say it should be", "check", "fail", "look at REPORTS_PAUSED in Vercel, or the last change isn't live yet");
+    } else {
     const dl = page.waitForEvent("download", { timeout: 60000 });
     await page.locator("#generate-btn").click();
     const file = await (await dl).path();
@@ -134,9 +140,12 @@ pass("F5", "Control: something that isn't a PDF fails the PDF test", "control", 
     pass("F5", "Protocol PDF builds for the fixed test case", "check", looksLikePdf(buf), `${buf.length} bytes`);
     pass("F5", "No script errors while building the PDF", "check", errs.length === 0, errs.slice(0, 3).join(" | "));
     if (paused) rec("F5", "Generator looked paused, yet built a PDF", "check", "warn");
+    }
   } catch (e) { rec("F5", "Protocol PDF builds for the fixed test case", "check", "fail", String(e.message).slice(0, 200)); }
   await ctx.close();
 }
+
+function pauseMeant(tool) { const keep = process.env.REPORTS_PAUSED; delete process.env.REPORTS_PAUSED; const m = require(join(root, "api/_pause.js")).shownPaused().includes(tool); if (keep !== undefined) process.env.REPORTS_PAUSED = keep; return m; }
 
 // ── P3: the Local Validation Kit sends nothing ───────────────────────────────
 {

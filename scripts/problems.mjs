@@ -59,7 +59,7 @@ export function about(kind, r) {
   return on(t, t, { ...safety, ...(FAIL_ONLY.test(t) ? { absent: true } : {}) });
 }
 /** Checks that write a line only when something's wrong. Any check not named here has to be seen passing. */
-const FAIL_ONLY = /^(Page \S+ loads$|Browser (checks|copy of the screen)|Validation Protocol Generator answers|Local Validation Kit check ran|Finding with no source|Proposal with no link|Cluster with no document|.* answered$|.*as a GitHub variable, and ignored)/;
+const FAIL_ONLY = /^(Page \S+ loads$|Browser (checks|copy of the screen)|Validation Protocol Generator answers|Local Validation Kit check ran|Protocol generator is paused on the live site|Finding with no source|Proposal with no link|Cluster with no document|.* answered$|.*as a GitHub variable, and ignored)/;
 
 const NOT_TESTED = /wasn.t tested|weren.t tested|not tested|couldn.t be checked/i;
 /** Was this record's thing tested in this run, and did it pass? The reason when it can't be said. */
