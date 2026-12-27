@@ -1,14 +1,18 @@
 name: Weekly backup
 
-# Every Sunday night: copy published contributions, the decision log, the
-# review stats, and the document library (with storage use) out of Redis into dated files on the data-archive branch. Only
-# after that commit is pushed does it clear the decision-log entries it saved,
-# so nothing is ever cleared without a backup. Published contributions are
-# copied, never cleared.
+# Every Sunday night: copy what the site already shows everyone (published
+# contributions, the public library) and its counts out of Redis into dated
+# files on the data-archive branch.
+#
+# That branch is public, so nothing private goes there: not the private document
+# library, not the review decision log (scripts/backup-gate.mjs, a hard stop;
+# Dec 27, 2026). If there is any, it's left in the database, the run fails, and
+# the phone says how much has no backup. Nothing is ever cleared.
 #
 # Needs one repository secret: BACKUP_TOKEN, matching the BACKUP_TOKEN
-# environment variable in Vercel. That token can only export and clear the
-# archived log; it can't approve, publish, or read the private queue.
+# environment variable in Vercel. That token can't approve, publish, or read
+# the private queue. The site would still take a request to clear the decision
+# log with it; this workflow no longer sends one.
 #
 # It also checks how many contributions are waiting for review. If any are,
 # it opens (or updates) a GitHub issue (the record) and pushes one line to
@@ -43,9 +47,9 @@ jobs:
         with:
           fetch-depth: 0
 
-      # The next step leaves main for the archive branch, so keep the push script (F-21) where it can still be run.
-      - name: Keep the phone-push script
-        run: mkdir -p "$RUNNER_TEMP/push" && cp scripts/push-lib.mjs scripts/push.mjs "$RUNNER_TEMP/push/"
+      # The next step leaves main for the archive branch, so keep the scripts it needs where they can still be run.
+      - name: Keep the phone-push script and the public-only stop
+        run: mkdir -p "$RUNNER_TEMP/push" && cp scripts/push-lib.mjs scripts/push.mjs scripts/backup-gate.mjs "$RUNNER_TEMP/push/"
 
       - name: Switch to the archive branch
         run: |
@@ -59,64 +63,37 @@ jobs:
             printf "# Commons data archive\n\nWeekly backups written by .github/workflows/weekly-backup.yml. Not deployed.\n" > README.md
           fi
 
+      # The raw export can hold private things, so it stays outside the archive folder and its contents are never printed.
       - name: Export from the live site
         run: |
           set -euo pipefail
-          day=$(date -u +%F)
-          mkdir -p archive
+          mkdir -p "$RUNNER_TEMP/raw"
           # Doubles as the weekly database alarm: if the database is gone or
-          # unreachable, this fails and GitHub emails Lindsay. (In 2026 the free
+          # unreachable, this fails and the phone says so. (In 2026 the free
           # Redis database was deleted silently and nobody knew for six months.)
-          if ! curl -sfS -H "x-backup-token: $BACKUP_TOKEN" "$SITE/api/queue?export=1" -o "archive/$day.json"; then
+          if ! curl -sfS -H "x-backup-token: $BACKUP_TOKEN" "$SITE/api/queue?export=1" -o "$RUNNER_TEMP/raw/queue.json"; then
             echo "::error::The live site could not export. Most likely the database is unreachable or deleted. Check Vercel > Storage."
             exit 1
           fi
-          node -e '
-            const fs = require("fs");
-            const day = process.argv[1];
-            const d = JSON.parse(fs.readFileSync(`archive/${day}.json`, "utf8"));
-            if (!Array.isArray(d.published) || !Array.isArray(d.decisions)) { console.error("Export looks wrong; stopping before anything is cleared."); process.exit(1); }
-            fs.writeFileSync("published-latest.json", JSON.stringify(d.published, null, 1));
-            fs.writeFileSync("stats-latest.json", JSON.stringify(d.stats, null, 1));
-            fs.writeFileSync(".decisions-count", String(d.decisions.length));
-            fs.writeFileSync(".pending-count", String(Number(d.pendingCount) || 0));
-            console.log(`published: ${d.published.length} · decisions archived: ${d.decisions.length} · waiting for review: ${Number(d.pendingCount) || 0}`);
-          ' "$day"
-          # The document library (Intake tab) lives only in Redis, so copy it too.
-          if ! curl -sfS -H "x-backup-token: $BACKUP_TOKEN" "$SITE/api/documents?export=1" -o "archive/$day-library.json"; then
+          if ! curl -sfS -H "x-backup-token: $BACKUP_TOKEN" "$SITE/api/documents?export=1" -o "$RUNNER_TEMP/raw/documents.json"; then
             echo "::error::The live site could not export the document library."
             exit 1
           fi
-          node -e '
-            const fs = require("fs");
-            const day = process.argv[1];
-            const d = JSON.parse(fs.readFileSync(`archive/${day}-library.json`, "utf8"));
-            if (!Array.isArray(d.documents) || !Array.isArray(d.public)) { console.error("Library export looks wrong; stopping before anything is cleared."); process.exit(1); }
-            fs.writeFileSync("library-latest.json", JSON.stringify({ documents: d.documents, public: d.public }, null, 1));
-            fs.writeFileSync("storage-latest.json", JSON.stringify({ day, keyCount: d.keyCount, usage: d.usage }, null, 1));
-            console.log(`library: ${d.documents.length} docs (${d.public.length} public) · keys in database: ${d.keyCount}`);
-            for (const [k, v] of Object.entries(d.usage || {})) console.log(`  ${k}: ${JSON.stringify(v)}`);
-          ' "$day"
-          echo "DAY=$day" >> "$GITHUB_ENV"
+          echo "DAY=$(date -u +%F)" >> "$GITHUB_ENV"
+
+      - name: Save only what's already public
+        id: gate
+        run: node "$RUNNER_TEMP/push/backup-gate.mjs" save "$RUNNER_TEMP/raw" . "$DAY"
+
+      - name: Look at every file again before it goes public
+        run: node "$RUNNER_TEMP/push/backup-gate.mjs" verify .
 
       - name: Save the backup
         run: |
           set -euo pipefail
-          git add archive README.md published-latest.json stats-latest.json library-latest.json storage-latest.json 2>/dev/null || git add archive published-latest.json stats-latest.json library-latest.json storage-latest.json
+          git add archive README.md published-latest.json stats-latest.json library-latest.json storage-latest.json
           git commit -m "Weekly backup $DAY" || echo "Nothing new to commit"
           git push origin data-archive
-
-      - name: Clear the archived decision-log entries
-        run: |
-          set -euo pipefail
-          n=$(cat .decisions-count)
-          if [ "$n" -gt 0 ]; then
-            curl -sfS -X POST -H "x-backup-token: $BACKUP_TOKEN" -H "Content-Type: application/json" \
-              -d "{\"action\":\"clear-decisions\",\"count\":$n}" "$SITE/api/queue"
-            echo
-          else
-            echo "Decision log was empty; nothing to clear."
-          fi
 
       - name: Remind Lindsay if contributions are waiting
         id: queue
@@ -124,9 +101,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           SERVER: ${{ github.server_url }}
+          PENDING: ${{ steps.gate.outputs.pending }}
         run: |
           set -euo pipefail
-          n=$(cat .pending-count)
+          n="$PENDING"
           title_prefix="Review queue:"
           open=$(gh issue list -R "$REPO" --state open --search "\"$title_prefix\" in:title" --json number --jq '.[0].number // empty')
           if [ "$n" -gt 0 ]; then
@@ -162,6 +140,14 @@ jobs:
           PUSH_TAG: inbox_tray
         run: node "$RUNNER_TEMP/push/push.mjs"
 
+      - name: Say what has no backup
+        if: steps.gate.outputs.held != ''
+        env:
+          HELD: ${{ steps.gate.outputs.held }}
+        run: |
+          echo "::error::No backup: $HELD. Private, so not saved to the public branch. Still in the site's database. They need a private place to be saved."
+          exit 1
+
       - name: If the backup failed, get the push script
         if: failure()
         uses: actions/checkout@v5
@@ -174,8 +160,8 @@ jobs:
         if: failure()
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          PUSH_TITLE: "Commons: the weekly backup failed"
-          PUSH_BODY: "Nothing is cleared without a backup, but this week's copy may be missing. Open the run to see which step stopped."
+          PUSH_TITLE: ${{ steps.gate.outputs.held != '' && 'Commons: something private has no backup' || 'Commons: the weekly backup failed' }}
+          PUSH_BODY: ${{ steps.gate.outputs.held != '' && format('{0}: kept off the public branch and still in the site database, but with no copy anywhere else.', steps.gate.outputs.held) || 'Nothing is ever cleared, but the copy for this week may be missing. Open the run to see which step stopped.' }}
           PUSH_LINK: ${{ format('{0}/{1}/actions/runs/{2}', github.server_url, github.repository, github.run_id) }}
           PUSH_PRIORITY: high
         run: node push-src/scripts/push.mjs

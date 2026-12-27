@@ -11,8 +11,9 @@ she approves, decides, and stops. Nothing an agent finds goes live without her.
   months old; absolutes like "almost universally" get flagged.
 
 - **Weekly backup** (.github/workflows/weekly-backup.yml, Sunday nights):
-  published contributions, the decision log, and stats are saved to the
-  data-archive branch; only then are the archived log entries cleared.
+  published contributions, the public library and counts are saved to the
+  data-archive branch. That branch is public, so private things are refused
+  (`scripts/backup-gate.mjs`, Dec 27, 2026) and nothing is cleared.
 
 - **Site health** (`scripts/site-health.mjs`, daily, .github/workflows/site-health.yml):
   batch 1 of the Site QC crosswalk (Nov 14, 2026). Every page loads with the
@@ -112,9 +113,12 @@ she approves, decides, and stops. Nothing an agent finds goes live without her.
       GIF/BMP size and AcroForm escaping ones, affect the browser build).
       Two parts: teach X3 to check vendored files by name and version
       against the advisory database, and decide on the upgrade.
+- [ ] **Private things have no backup.** The private document library and the
+      review decision log can't go on the public data-archive branch, so the
+      backup refuses them and pushes to the phone if there are any (Dec 27,
+      2026). Both are empty today. Pick a private place before either is used.
 - [ ] **The weekly backup has never been test-restored.** It writes to the
-      data-archive branch every Sunday night and clears archived log entries
-      only after the push, but no one has restored from it. Plan a restore
+      data-archive branch every Sunday night, but no one has restored from it. Plan a restore
       drill into a scratch Redis (or a local copy) and check what comes back
       against what was saved; then decide how often to repeat it.
 - [ ] **R1: Commons and Monitor settings stay in step.** Weekly, run from the
