@@ -62,7 +62,7 @@ check("every word has a loudness, and every run that never finished has a word",
 {
   const { allClear } = await import("./qc-issue.mjs");
   const full = allClear("daily", [r("F1", "Page / loads", "ok")]);
-  check("F-48 all clear, everything ran: 'Every check passed'", /^Every check passed, and every planted control was caught\. The issue is closed\.$/.test(full.push_line) && full.push_title === "Commons daily check: all clear again");
+  check("F-48 all clear, everything ran: 'Every check passed'", /^Every check passed, and every planted control was caught\.$/.test(full.push_line) && full.push_title === "Commons daily check: all clear again");
   const paused = allClear("daily", [r("F1", "Page / loads", "ok"), ...Array.from({ length: 6 }, (_, n) => ({ ...r("P1", `Live site: AI paused, so the live screen wasn't tested for case ${n}`, "warn"), detail: "the AI is paused" }))]);
   check("F-48 six live checks not tested: says 'that ran' and names them", /^Every check that ran passed \(1\)/.test(paused.push_line) && /Not tested: 6 checks couldn't be tested this time \(P1: the AI is paused\)/.test(paused.push_line) && !/^Every check passed/.test(paused.push_line));
   const skip = allClear("weekly", [r("F1", "Page / loads", "ok")], ["N3"]);

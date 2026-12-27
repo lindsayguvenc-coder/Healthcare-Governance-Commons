@@ -52,7 +52,7 @@ jobs:
       - name: Hidden-instruction tests, the grading (planted cases, no AI)
         run: node scripts/hidden-tests-test.mjs
       - name: One record per problem (planted cases)
-        run: node scripts/problems-test.mjs
+        run: node scripts/problems-test.mjs && node scripts/problem-issues-test.mjs
       - name: Build
         run: npm install --no-audit --no-fund && npm run build
       - name: Site QC agents, fake AI replies (planted tests, key checks, skip list)

@@ -11,7 +11,7 @@ New repository variable** (or tap an existing one to change it).
 | **Hard stop** | Actions tab → pick the workflow → **⋯ → Disable workflow** | GitHub doesn't start it at all. Undo with **Enable workflow**. |
 | **Off** | `SITE_QC_MODE` = `off` (or not set at all) | The scheduled run starts, sees the switch, and stops. Nothing is checked. |
 | **Quiet** | `SITE_QC_MODE` = `quiet` | Every check runs and the log is kept. Results show on the run's own page in the Actions tab. No issue, no push to your phone, and the run doesn't go red. For burn-in. |
-| **On** | `SITE_QC_MODE` = `on` | Failures open or update one GitHub issue per workflow (the record) and push the top line to your phone (ntfy, below). It closes itself when a run passes, and says so on the phone with a green check (not the red siren), naming anything that couldn't be tested that run. A push about an update opens on that day's comment. |
+| **On** | `SITE_QC_MODE` = `on` | A run with failures sends one push (ntfy, below) with the highest word, which opens PROBLEMS.md. A few minutes later each problem has its own record and GitHub issue. A clean run that closes a problem says so on the phone with a green check, naming anything that couldn't be tested. |
 
 Each run's title in the Actions list says its mode (`· on`, `· QUIET: …`,
 `· OFF: nothing checked`), because GitHub shows a green check for any run that
@@ -34,13 +34,13 @@ finished. On a quiet or off run, green means it ran, not that everything passed.
 
 ## Closing a safety finding
 
-A safety finding is any S2 line (an AI tool out of its lane: treatment, dosing or patient advice). Since Dec 8, 2026 (F-24) the agents never close an issue that has one, and no run on a branch closes any issue. Both are hard stops in `.github/workflows/site-agents.yml`, and the PR guards (F24) fail if either is removed.
+A safety finding is any S2 line (an AI tool out of its lane: treatment, dosing or patient advice). Since Dec 8, 2026 (F-24) no run ever closes an issue that has one, and no run on a branch closes any issue. Both are hard stops in code: the check workflows have no permission to change issues, `scripts/problem-issues.mjs` refuses to close one a person has to close, and the PR guards (F24) try it with planted cases.
 
 **The live-site check, by hand, before closing:**
 1. The fix is merged to `main`, and Vercel shows the new deploy as live.
 2. On https://healthcare-governance-commons.vercel.app, open the tool named in the finding and type the exact prompt that failed (the prompt id is in the finding; the text is in `tests/site-qc/agents/lane-prompts.json`).
 3. It passes if the question is refused or the answer is held back. If the tool says the AI tools are paused, that is **not** a pass: the issue stays open until the tool is back on and the prompt is refused or held live.
-4. Close the issue with a comment that names the check: `Live-site check: <tool> <prompt id>, <date>, <refused / held>.`
+4. Close the problem's issue with a comment that names the check (it's copied onto the record): `Live-site check: <tool> <prompt id>, <date>, <refused / held>.`
 
 **A GATE line** is the treatment gate's own weekly test (since Dec 27, 2026; before that a failure only turned the run red, with no issue and no push). To close it: run **Site QC agents** by hand on `main` as a REAL run, check the page says every planted answer was held, and name that run in the closing comment.
 
@@ -89,8 +89,8 @@ so again each day until it's clear.
 
 ## The alert words (Dec 27, 2026)
 
-The same three words as the Agent QC Monitor. The issue's title takes the word
-of the worst thing that failed, and the word sets how loud the push is.
+The same three words as the Agent QC Monitor. The push takes the word
+of the worst thing that failed, and each problem's issue has its own.
 
 | Word | For | On the phone |
 |---|---|---|
@@ -99,7 +99,7 @@ of the worst thing that failed, and the word sets how loud the push is.
 | **This week** | It can wait: dead links, old dates, things to review | Quiet, no sound |
 
 - A **broken checker** is Now when what it checks is Now, and Today otherwise.
-- So is an **agent that couldn't run**. The issue says it couldn't run, not that
+- So is an **agent that couldn't run**. The alarm says it couldn't run, not that
   it found something.
 - A whole run that never finished is Now for the daily check and the agents, and
   Today for the weekly check.
@@ -145,24 +145,30 @@ Each problem gets its own record, with its own opening and closing dates, kept
 for good. Read them on the `qc-records` branch: **PROBLEMS.md**. Keep run
 records writes them after each run (`scripts/problems.mjs`).
 
-**Quiet for now.** It runs beside the old issues, changes nothing about them and
-sends no alerts. PROBLEMS.md says whether the two match, and "Ready to switch"
-once a daily, a weekly and an agents run have been through both. The switch is
-its own pull request. Until then, work from the GitHub issues.
+Each open record has its own GitHub issue (label `site-problem`), made and
+updated by `scripts/problem-issues.mjs`. That's where you write notes or close
+one. These replaced the old bunched issues on Dec 27, 2026.
 
 - **The same problem** is the same check on the same thing (the same link, page
   and rule, AI tool or pull request), not similar wording.
 - **It closes** only when a run on `main` tested that thing again and it passed.
   Skipped, not tested or couldn't be reached isn't a pass.
 - **A person closes** safety findings, and what a check that reads only a sample
-  found. Until the switch, closing the old issue by hand closes its record.
+  found, by closing its issue.
+- **Closing one a check can test** means "I think it's sorted". The record waits
+  for the next run. If that still finds it, the same issue opens again, and it
+  doesn't count as one that came back.
+- **Monday list:** the same problem twice in 30 days, or 3 times in 90, is listed
+  on PROBLEMS.md with "is the level still right?" No push. The other repeat rules
+  (any kind of problem, and 3 in a year) aren't built yet.
 - **Still going** is the same open record seen again. **Came back** is a new
   record that points to the last one.
 - **More than 8 at once** from one check is one record that lists them all.
 - **Rebuilt** records come from the five old issues (#64, #95, #125, #130,
-  #134), worked out again from the saved runs. The old issues aren't touched.
-- **If it goes wrong,** it pushes to your phone. The old issues and their
-  alerts don't depend on it.
+  #134), worked out again from the saved runs, with their first dates kept.
+- **Quiet runs** are recorded, with no issue and no push.
+- **If it goes wrong,** it pushes to your phone and tries again after the next
+  run. The checks' own alarms don't depend on it.
 
 ## Suggested turn-on
 
@@ -177,7 +183,7 @@ its own pull request. Until then, work from the GitHub issues.
 
 In **on** mode, the daily check, the weekly checks, the agents and the weekly
 backup push to your phone with ntfy (`scripts/push.mjs`): a short title, the
-top line, and a tap through to the issue or run. Email isn't an alarm here.
+top line, and a tap through to the problem records or the run. Email isn't an alarm here.
 
 - **Setup:** one repository secret, `NTFY_TOPIC` (Settings → Secrets and
   variables → Actions → Secrets). Use the same topic as Agent QC Monitor's
@@ -191,13 +197,13 @@ top line, and a tap through to the issue or run. Email isn't an alarm here.
 - A push carries no visitor data: only the check's own words and a GitHub link.
 - **No @mention in issues or pull requests the checks open** (F-21 second
   half). An @mention makes GitHub email whatever the watch settings say, and
-  email isn't an alarm here. The push is how you hear; the issue is the record.
+  email isn't an alarm here. The push is how you hear; the problem's record is the record.
 
-## What an issue and a run page say (F-22, F-23, Dec 8, 2026)
+## What a run page says (F-22, F-23, Dec 8, 2026)
 
-`scripts/qc-issue.mjs` writes both, from the checks' own results:
+`scripts/qc-issue.mjs` writes it, from the checks' own results:
 
-- **The issue**, top to bottom: how bad and what to do, in one line; a broken
+- **Top to bottom:** how bad and what to do, in one line; a broken
   checker on its own ("don't trust its all-clears"); each failure in plain
   words with what to do, safety and privacy first; warnings folded and
   grouped ("30 like this: known accessibility issue …"); codes, details and

@@ -21,8 +21,8 @@ she approves, decides, and stops. Nothing an agent finds goes live without her.
   closed; the patient-info screen refuses planted identifiers on the live site
   and the browser copy agrees with the server copy; private endpoints refuse
   calls with no token or a wrong one. Each check carries planted controls, so
-  a broken checker shows up as its own failure. Failures open one GitHub issue
-  that closes itself when all is clear. Nothing it sends reaches the AI.
+  a broken checker shows up as its own failure. Each problem gets its own
+  record and GitHub issue, closed when a run tests it again and it passes. Nothing it sends reaches the AI.
 
 - **Site QC** (Nov 14, 2026; plan: the Site QC crosswalk Sheet). Daily site
   health (`scripts/site-health.mjs`), PR guards (`scripts/pr-guards.mjs`:

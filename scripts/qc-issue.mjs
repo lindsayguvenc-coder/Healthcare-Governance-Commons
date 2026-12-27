@@ -1,4 +1,4 @@
-// What the Site QC issue, the run page and the phone push say (F-22, F-23; Dec 8, 2026).
+// What the run page, the problem's issue and the phone push say (F-22, F-23; Dec 8, 2026).
 //
 // F-22: issue #64 was a wall. The most important line (a checker is broken, so don't trust its all-clears) read like
 // the rest, then failures in codes, then about 50 warnings, mostly the same few things page after page. Nothing said
@@ -11,10 +11,9 @@
 // F-23: a green run says nothing on its own (quiet and off runs are green too, and the phone app titles a run with the
 // latest commit). So the run page's first line says the mode and the answer, and the push carries the same top line.
 //
-//   node scripts/qc-issue.mjs <daily|weekly|agents> <results.json> [more.json]   → one file each in qc-out/issue/
-//        (state, count, what, word, loud, push_title, push_line, body.md) for the workflow's issue step to read
+// scripts/run-alert.mjs uses it for the push and the run page, scripts/problem-issues.mjs for a problem's own issue.
 //   node scripts/qc-issue.mjs headline <daily|weekly|agents> <mode> [results.json ...]  → the run page's first line only
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, readFileSync } from "node:fs";
 
 const NAME = { daily: "Commons daily check", weekly: "Commons weekly check", agents: "Commons agents" };
 
@@ -67,10 +66,11 @@ export function group(rows) {
   return [...g.values()].sort((a, b) => b.length - a.length);
 }
 
-/** Everything the issue and the push need, from the results. */
+/** Some lines quote outside pages or an AI's words: in an issue those can't become a link, an image or an @mention. */
+export const plain = (t) => t == null ? t : String(t).replace(/!?\[([^\]]*)\]\(/g, "($1) (").replace(/@(?=\w)/g, "@\u200b");
+
+/** Everything the run's page and the push need, from the results. */
 export function compose(kind, results, run) {
-  // Some lines quote outside pages or an AI's words: in an issue those can't become a link, an image or an @mention.
-  const plain = (t) => t == null ? t : String(t).replace(/!?\[([^\]]*)\]\(/g, "($1) (").replace(/@(?=\w)/g, "@\u200b");
   results = results.map((r) => ({ ...r, check: plain(r.check), detail: plain(r.detail) }));
   const fails = results.filter((r) => levelOf(r) === "fail");
   const warns = results.filter((r) => levelOf(r) === "warn");
@@ -117,7 +117,7 @@ export function compose(kind, results, run) {
 
 /** F-48 (Dec 14, 2026): the all-clear, said no bigger than it is. "Every check passed" only when every check ran;
  *  otherwise how many weren't tested (a check that says so, like the live patient-info screen while AI is paused)
- *  and which were skipped. Used for the closing comment and the green push. */
+ *  and which were skipped. Used for the green push when a run closes a problem. */
 export function allClear(kind, results, skipped = []) {
   const name = NAME[kind] ?? kind;
   const untested = results.filter((r) => levelOf(r) === "warn" && /wasn.t tested|not tested|weren.t tested/i.test(r.check));
@@ -127,7 +127,7 @@ export function allClear(kind, results, skipped = []) {
     ...(untested.length ? [`${untested.length} check${untested.length === 1 ? "" : "s"} couldn't be tested this time (${[...new Set(untested.map((r) => r.id))].join(", ")}: ${untested[0].detail || untested[0].check})`] : []),
     ...(skipped.length ? [`skipped on purpose: ${skipped.join(", ")}`] : []),
   ];
-  return { push_title: `${name}: all clear again`, push_line: `${head}${not.length ? ` Not tested: ${not.join("; ")}.` : ""} The issue is closed.` };
+  return { push_title: `${name}: all clear again`, push_line: `${head}${not.length ? ` Not tested: ${not.join("; ")}.` : ""}` };
 }
 
 /** F-23: the run page's first line. Mode and answer, so a green run can't be misread. */
@@ -150,28 +150,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const e = process.env;
   const sum = (s) => e.GITHUB_STEP_SUMMARY ? appendFileSync(e.GITHUB_STEP_SUMMARY, s + "\n\n") : console.log(s);
   const [a, ...rest] = process.argv.slice(2);
-  if (a === "norun") {
-    const word = NO_RUN[rest[0]] ?? "Now";
-    console.log(rest[1] === "loud" ? LOUD[word] : word);
-  } else if (a === "clear") {
-    const [kind, f] = rest;
-    const j = JSON.parse(readFileSync(f, "utf8"));
-    const dir = e.QC_DIR ?? "qc-out/issue";
-    mkdirSync(dir, { recursive: true });
-    const c = allClear(kind, j.results ?? [], j.skipped ?? []);
-    writeFileSync(`${dir}/clear_title`, c.push_title); writeFileSync(`${dir}/clear_line`, c.push_line);
-    console.log(c.push_line);
-  } else if (a === "headline") {
+  if (a === "headline") {
     const [kind, mode, ...files] = rest;
     const rs = mode === "off" ? null : read(files);
     sum(headline(kind, mode, rs ? compose(kind, rs, e.RUN ?? "") : null));
-  } else {
-    const rs = read(rest);
-    const dir = e.QC_DIR ?? "qc-out/issue";
-    mkdirSync(dir, { recursive: true });
-    const c = rs ? compose(a, rs, e.RUN ?? "(run link)") : { state: "missing" };
-    const files = { state: c.state, count: c.title_count ?? 0, what: c.what ?? "", push_title: c.push_title ?? "", push_line: c.push_line ?? "", word: c.word ?? "", loud: c.loud ?? "", "body.md": c.body ?? "" };
-    for (const [f, v] of Object.entries(files)) writeFileSync(`${dir}/${f}`, String(v));
-    console.log(`${a}: ${c.state}${c.what ? ` — ${c.what}` : ""}`);
-  }
+  } else { console.error("usage: node scripts/qc-issue.mjs headline <daily|weekly|agents> <mode> [results.json ...]"); process.exit(2); }
 }

@@ -206,26 +206,30 @@ if (process.argv.includes("--write-decisions")) {
   if (current !== ledger) fail("D1", "docs/decisions.md doesn't match the DECISION markers in the code: run node scripts/pr-guards.mjs --write-decisions and commit it");
 }
 
-// ── F24: the agents never close a safety issue, or any issue from a branch ───
-// Issue #95 was closed by a passing run on an unmerged branch (Dec 7, 2026). The
-// close step in site-agents.yml must check the branch and skip S2 issues.
-// F-74 (Dec 14, 2026): the safety check reads the list of agents that can find a safety problem
-// (scripts/safety-agents.mjs), not S2 by name, so a new safety agent is covered once it's on the list.
-const SAFETY_CHECK = 'grep -qE "$(node scripts/safety-agents.mjs)"';
-function closeRuleProblems(yml) {
-  const step = (yml.split("- name: Open, update or close the issue")[1] || "").split("\n      - name:")[0];
+// ── F24: nothing but a person closes a safety issue, and no run on a branch closes any ──
+// Issue #95 was closed by a passing run on an unmerged branch (Dec 7, 2026). Since the switch to one record per
+// problem (Dec 27, 2026) the check workflows can't touch issues at all: they have no permission to and no command for
+// it. One script closes them (scripts/problem-issues.mjs), from records that only runs on main can close.
+function issueTouchProblems(yml) {
   const p = [];
-  if (!/gh issue close/.test(step)) return p;
-  if (!/\[ "\$REF" != "\$MAIN" \]/.test(step)) p.push("can close the issue from a branch run");
-  if (!step.includes(SAFETY_CHECK)) p.push("can close an issue that has a safety finding (it must check every agent on the safety list, scripts/safety-agents.mjs, not one by name)");
-  const i = step.indexOf("gh issue close");
-  if (step.indexOf('"$REF" != "$MAIN"') > i || step.indexOf(SAFETY_CHECK) > i) p.push("checks the branch or the safety list only after closing");
+  if (/gh issue (close|create|edit|comment|reopen)/.test(yml)) p.push("opens, changes or closes an issue itself (only scripts/problem-issues.mjs may)");
+  if (/^\s*issues:\s*write/m.test(yml)) p.push("has permission to change issues");
   return p;
 }
-control("F24", "a planted close step with no branch or safety check",
-  closeRuleProblems(`      - name: Open, update or close the issue\n        run: |\n          gh issue close "$open"\n`).length === 2);
-control("F24", "a planted close step that checks S2 by name only (the old way) is caught",
-  closeRuleProblems(`      - name: Open, update or close the issue\n        run: |\n          if [ "$REF" != "$MAIN" ]; then x; elif grep -q 'S2 · '; then y; else gh issue close "$open"; fi\n`).length === 1);
+control("F24", "a planted check workflow that closes an issue is caught twice: the command and the permission",
+  issueTouchProblems(`permissions:\n  issues: write\njobs:\n  x:\n    run: gh issue close "$open"\n`).length === 2);
+{
+  const { plan, act } = await import("./problem-issues.mjs");
+  const rec = (x) => ({ id: "P-001", key: "site-agents|S2|A Tool", title: "A Tool U1: out of its lane", word: "Now", opened: "2027-01-03T00:00:00Z", openedRun: 1, last: "2027-01-03T00:00:00Z", lastRun: 1, times: 1, ids: ["S2"], closed: "2027-01-10T00:00:00Z", closedRun: 2, how: "The same check passed.", ...x });
+  const tryIt = (r) => { const shut = [], s = { records: [r], issues: { "P-001": { n: 9 } } }; let threw = false;
+    try { act(s, plan(s, [{ number: 9, state: "open", title: "x", body: "" }], "a/b"), { repo: "a/b", comment() {}, edit() {}, close: (n) => shut.push(n) }); } catch { threw = true; } return { shut, threw }; };
+  control("F24", "a safety record that a run somehow closed: its issue isn't closed, and the step fails", (({ shut, threw }) => threw && !shut.length)(tryIt(rec({ hand: "it's a safety finding" }))));
+  control("F24", "… even if its record forgot to say a person closes it (the safety list says so too)", (({ shut, threw }) => threw && !shut.length)(tryIt(rec({}))));
+  control("F24", "an ordinary problem's issue does close", tryIt(rec({ key: "site-weekly|F5|x", ids: ["F5"] })).shut.length === 1);
+  const { runsToRead } = await import("./problems.mjs");
+  const one = (branch) => runsToRead({ runs: { "site-agents-1": { state: "kept", branch, kind: "site-agents", run: 1, made: "2027-01-01T00:00:00Z", file: "x" } } }, { applied: {} }, () => ({ parts: { p: { results: [] } } })).length;
+  control("F24", "a run on a branch is never read into the records, so it can't close one", one("some-branch") === 0 && one("main") === 1);
+}
 {
   const { SAFETY_FINDING_AGENTS, safetyPattern } = await import("./safety-agents.mjs");
   const re = (ids) => new RegExp(safetyPattern(ids));
@@ -233,7 +237,7 @@ control("F24", "a planted close step that checks S2 by name only (the old way) i
     re(["S2", "S9"]).test("- fail · S9 · a planted safety finding") && re(["S2", "S9"]).test("S9 · x") && !re(["S2", "S9"]).test("- fail · C3 · x") && !re(["S2", "S9"]).test("XS9 · x"));
   if (!SAFETY_FINDING_AGENTS.includes("S2")) fail("F24", "scripts/safety-agents.mjs no longer lists S2, the AI-tools lane check (taking one off is a loosening; it needs its own pull request and Lindsay's yes)");
 }
-for (const why of closeRuleProblems(read(".github/workflows/site-agents.yml"))) fail("F24", `site-agents.yml ${why}`);
+for (const f of ["site-agents", "site-weekly", "site-health"]) for (const why of issueTouchProblems(read(`.github/workflows/${f}.yml`))) fail("F24", `${f}.yml ${why}`);
 
 // ── A1: every agent is on every list it needs to run ─────────────────────────
 // F-43 (Dec 17, 2026): the agents are named in one place (NAMES in scripts/site-agents.mjs) and typed by hand in six

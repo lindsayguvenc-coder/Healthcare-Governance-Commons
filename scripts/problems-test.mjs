@@ -2,7 +2,7 @@
 import { mkdtempSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { apply, broken, closeByHand, fresh, noResults, page, readiness, update, FLOOD } from "./problems.mjs";
+import { apply, broken, closeByHand, fresh, goodNews, noResults, page, repeats, update, FLOOD } from "./problems.mjs";
 let failed = 0, n = 0;
 const check = (name, ok) => { console.log(`${ok ? "ok  " : "FAIL"} ${name}`); if (!ok) failed++; };
 const r = (id, text, level = "fail", kind = "check", detail = "") => ({ id, check: text, level, kind, detail });
@@ -72,12 +72,22 @@ const idx = { runs: { "site-health-2": { state: "kept" }, "site-health-3": { sta
 const gh = (id, t, x = {}) => ({ id, display_title: `Site health (daily) · ${t}`, head_branch: "main", status: "completed", created_at: "2027-01-02T00:00:00Z", ...x });
 const miss = noResults(H, [gh(1, "on"), gh(2, "on"), gh(3, "on"), gh(4, "OFF: nothing checked"), gh(5, "on · PLANTED push test"), gh(6, "on", { status: "in_progress" }), gh(7, "on", { head_branch: "x" }), gh(8, "on")], idx, fresh(), (id) => id === 8);
 check("a run that left no results is a problem; off, planted, running, branch and not-kept-yet runs aren't", miss.map((m) => m.run).join() === "1,3");
-s = go({ ...miss[0] }); check("… it's Now for the daily check, and matches the old way", s.records[0].word === "Now" && Object.values(s.compared)[0].match);
+s = go({ ...miss[0] }); check("… it's Now for the daily check, and adds up when counted a second way", s.records[0].word === "Now" && Object.values(s.compared)[0].match);
 apply(s, run("01-03", H, [r("F1", "Page /", "ok")])); check("… and closes when the next one finishes", open(s).length === 0);
 
-const all = go(run("01-03", W, [pdf("fail"), linksOk]), run("01-03", A, [drift("ROI Tool", "U1")]));
-check("not ready until the daily run has been through too", !readiness(all).ready);
-apply(all, run("01-04", H, [r("F1", "Page /", "ok")])); check("ready when all three have, and match", readiness(all).ready);
+// The green push, the Monday list, and a person closing an issue the check can test itself.
+const w1 = run("01-03", W, [pdf("fail"), dead("https://a.org/x"), linksOk]), w2 = run("01-10", W, [pdf("ok"), linksOk]), w3 = run("01-10", W, [pdf("ok"), dead("https://a.org/x"), linksOk]);
+s = go(w1, w2); check("a clean run that closed problems says so once, and names them", /all clear again/.test(goodNews(s, [w2]).title) && /2 problems closed: P-001 .*P-002 /.test(goodNews(s, [w2]).body));
+s = go(w1, w3); check("a run with failures sends no second notification, even if it closed something", open(s).length === 1 && goodNews(s, [w3]) === null);
+s = go(w1, { ...w2, quiet: true }); check("a quiet run sends nothing", goodNews(s, [{ ...w2, quiet: true }]) === null);
+s = go({ ...w1, quiet: true }); check("a quiet run's records are marked, so they get no issue", s.records.every((x) => x.quiet));
+apply(s, w3); check("… until a run that isn't quiet finds it too", s.records.find((x) => /a\.org/.test(x.key)).quiet === undefined);
+s = go(run("01-03", W, [pdf("fail")]), run("01-10", W, [pdf("ok")]), run("01-17", W, [pdf("fail")]));
+check("closed and back within 30 days is on the Monday list", repeats(s, Date.parse("2027-01-18")).length === 1 && /Monday list/.test(page(s, "", Date.parse("2027-01-18"))));
+check("… and off it when the 30 days have passed", repeats(s, Date.parse("2027-02-20")).length === 0);
+s = go(run("01-03", W, [pdf("fail")]), run("01-10", W, [pdf("fail")]), run("01-17", W, [pdf("fail")]));
+check("three weeks of still going isn't a repeat", repeats(s, Date.parse("2027-01-18")).length === 0);
+s = go(run("01-03", W, [pdf("fail")]), run("01-10", W, [pdf("ok")]));
 const was = structuredClone(s), t = structuredClone(s); t.records[0].title = "changed";
 check("a closed record that changed is caught, and so is one that's gone", broken(t, was).length === 1 && broken({ records: [] }, was).length === 1 && broken(s, was).length === 0);
 check("the page holds no @mention (GitHub would send an email)", !/@\w/.test(page(go(run("01-03", W, [r("Z", "ask @someone")])))));
@@ -99,4 +109,15 @@ u = update(dir, old, { issue: () => ({ state: "closed", closed_at: "2027-01-11T0
 check("an old issue the checks closed doesn't close a safety record", open(u.s).length === 1);
 u = update(dir, old, { issue: () => ({ state: "closed", closed_at: "2027-01-11T00:00:00Z", closed_by: { type: "User" } }) });
 check("an old issue a person closed does", open(u.s).length === 0 && u.s.records[0].closed === "2027-01-05T00:00:00Z");
+check("her closing comment's live-site check goes on the record; without one, it says so", /No live-site check is named/.test(u.s.records[1].how));
+u = update(dir, old, { issue: () => ({ state: "closed", closed_at: "2027-01-11T00:00:00Z", closed_by: { type: "User" } }), notes: () => [{ user: { type: "User" }, body: "Live-site check: ROI Tool U2, Jan 11, held." }] });
+check("… and with one, it's quoted", /Live-site check: ROI Tool U2, Jan 11, held\./.test(u.s.records[1].how));
+{
+  const kept = structuredClone(u.s); kept.issues = { "P-009": { n: 77 } };
+  kept.records.push({ id: "P-009", key: "site-weekly|F3|https://a.org/x", title: "Dead link", word: "This week", opened: "2027-01-09T00:00:00Z", last: "2027-01-09T00:00:00Z", times: 1, ids: ["F3"], subjects: ["https://a.org/x"], absent: true, series: "P-009" });
+  const at = (results) => { writeFileSync(join(dir, "problems.json"), JSON.stringify(kept)); if (results) file("site-weekly-910", W, "2027-01-17T00:00:00Z", "main", results); writeFileSync(join(dir, "index.json"), JSON.stringify(index)); return update(dir, old, { issue: (n) => n === 77 ? { state: "closed", closed_at: "2027-01-12T00:00:00Z", closed_by: { type: "User" } } : null }).s.records.find((x) => x.id === "P-009"); };
+  let p = at(null); check("closing an issue the check can test: the record waits for the check", !p.closed && p.said === "2027-01-12T00:00:00Z");
+  p = at([linksOk]); check("… it passes: closed", Boolean(p.closed));
+  delete index.runs["site-weekly-910"]; p = at([dead("https://a.org/x"), linksOk]); check("… it fails: the same record, still open, not one that came back", !p.closed && !p.said && p.times === 2);
+}
 console.log(failed ? `\n${failed} planted case(s) failed` : "\nEvery planted case passed."); process.exit(failed ? 1 : 0);
