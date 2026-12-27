@@ -264,7 +264,7 @@ jobs:
           open=$(gh issue list -R "$REPO" --state open --search "\"$title_prefix\" in:title" --json number --jq '.[0].number // empty')
           f=qc-out/site-agents.json
           if [ ! -f "$f" ]; then
-            title="$title_prefix agents didn't run (Today)"; body="The Site QC agents didn't finish, so nothing was checked. Run log: $RUN"
+            title="$title_prefix agents didn't run ($(node scripts/qc-issue.mjs norun agents))"; loud=$(node scripts/qc-issue.mjs norun agents loud); body="The Site QC agents didn't finish, so nothing was checked. Run log: $RUN"
             push_title="Commons agents didn't run"; push_line="Nothing was checked this week. Open the issue for the run log."
           else
             site=$(jq '.failedSite' "$f"); ctl=$(jq '.failedControls' "$f")
@@ -287,7 +287,7 @@ jobs:
             what=$(cat qc-out/issue/what)
             if [ "$ctl" -gt 0 ]; then push_title="Commons agents: an agent is broken"; else push_title="Commons agents: $site need you"; fi
             push_line="$what$reports"
-            title="$title_prefix $((site + ctl)) need you (This week)"
+            title="$title_prefix $((site + ctl)) need you ($(cat qc-out/issue/word))"; loud=$(cat qc-out/issue/loud)
             body="$(cat qc-out/issue/body.md)
 
           Reports are in the run's download."
@@ -295,7 +295,7 @@ jobs:
           # F-41: the push opens on today's update (gh prints the new comment's own link)
           if [ -n "$open" ]; then gh issue edit "$open" -R "$REPO" --title "$title"; url="$(gh issue comment "$open" -R "$REPO" --body "$body")"; [ -n "$url" ] || url="$(issue_url "$open")"
           else url="$(gh issue create -R "$REPO" --title "$title" --body "$body")"; fi
-          say "$push_title" high "$url" "$push_line"
+          say "$push_title" "$loud" "$url" "$push_line"
 
       # F-21 (Dec 8, 2026): the alarm goes to Lindsay's phone as an ntfy push. The issue and pull requests stay the
       # record; the push carries the top line and a link. A push that can't go after its retries (or a missing

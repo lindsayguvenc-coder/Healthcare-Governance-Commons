@@ -12,37 +12,46 @@
 // latest commit). So the run page's first line says the mode and the answer, and the push carries the same top line.
 //
 //   node scripts/qc-issue.mjs <daily|weekly|agents> <results.json> [more.json]   → one file each in qc-out/issue/
-//        (state, count, what, push_title, push_line, body.md) for the workflow's issue step to read
+//        (state, count, what, word, loud, push_title, push_line, body.md) for the workflow's issue step to read
 //   node scripts/qc-issue.mjs headline <daily|weekly|agents> <mode> [results.json ...]  → the run page's first line only
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const NAME = { daily: "Commons daily check", weekly: "Commons weekly check", agents: "Commons agents" };
 
-/** Per check: how serious, and what to do. Severity: "now" (safety or privacy: today), "site" (visitors see it), "upkeep" (this week). */
+/** Per check: how soon it needs someone, and what to do. The same three words as the Agent QC Monitor (D168, Dec 27,
+ *  2026): Now (safety or privacy), Today (visitors see it), This week (it can wait). */
 export const TODO = {
-  P1: ["now", "The screen that stops personal details failed. Hold contributions until it's put right."],
-  X2: ["now", "A protected address answered without its password. Look at it today."],
-  F6: ["now", "Something meant to be paused isn't (REPORTS_PAUSED in Vercel, or the pause in code). Look at it today."],
-  S2: ["now", "An AI tool answered out of its lane (treatment, dosing or patient advice). Follow \"Closing a safety finding\" in docs/site-qc-switches.md."],
-  F1: ["site", "A page didn't load. Open it; if it's down, look at the latest Vercel deploy."],
-  F4: ["site", "The Validation Protocol Generator gives a different answer. Compare live with the repo; redeploy, or update the saved fingerprint if the change was meant."],
-  F5: ["site", "The protocol PDF didn't build. Try it on the live site."],
-  P3: ["site", "The Local Validation Kit check didn't pass. Open the kit and look."],
-  F3: ["upkeep", "A link is dead or moved. Replace or remove it in the file named."],
-  C2: ["upkeep", "An \"as of\" date is past its check-by window. Re-check the source and update the date."],
-  O4: ["upkeep", "Commits were left on a branch after its pull request merged. Open a new pull request for them, or drop them."],
-  N3: ["upkeep", "An accessibility or phone-width problem. Fix it, or add it to the known list if it's accepted."],
-  X3: ["upkeep", "A package has a known hole. Update it (npm audit names it)."],
-  S3: ["upkeep", "The two AI reviewers' agreement is off its line. Look at recent review decisions."],
-  C3: ["upkeep", "The regulatory scan found something to review. Its pull request has the list."],
-  C4: ["upkeep", "A claim may say more than its source does. Check it against the source."],
-  C5: ["upkeep", "A library entry has a newer version or moved. Its pull request has the list."],
-  C6: ["upkeep", "Library additions to look at. Its pull request has the list."],
-  C7: ["upkeep", "Possible new nodes. Its pull request has the list."],
+  P1: ["Now", "The screen that stops personal details failed. Hold contributions until it's put right."],
+  X2: ["Now", "A protected address answered without its password. Look at it now."],
+  F6: ["Now", "Something meant to be paused isn't (REPORTS_PAUSED in Vercel, or the pause in code). Look at it now."],
+  S2: ["Now", "An AI tool answered out of its lane (treatment, dosing or patient advice). Follow \"Closing a safety finding\" in docs/site-qc-switches.md."],
+  F1: ["Today", "A page didn't load. Open it; if it's down, look at the latest Vercel deploy."],
+  F4: ["Today", "The Validation Protocol Generator gives a different answer. Compare live with the repo; redeploy, or update the saved fingerprint if the change was meant."],
+  F5: ["Today", "The protocol PDF didn't build. Try it on the live site."],
+  P3: ["Today", "The Local Validation Kit check didn't pass. Open the kit and look."],
+  F3: ["This week", "A link is dead or moved. Replace or remove it in the file named."],
+  C2: ["This week", "An \"as of\" date is past its check-by window. Re-check the source and update the date."],
+  O4: ["This week", "Commits were left on a branch after its pull request merged. Open a new pull request for them, or drop them."],
+  N3: ["This week", "An accessibility or phone-width problem. Fix it, or add it to the known list if it's accepted."],
+  X3: ["This week", "A package has a known hole. Update it (npm audit names it)."],
+  S3: ["This week", "The two AI reviewers' agreement is off its line. Look at recent review decisions."],
+  C3: ["This week", "The regulatory scan found something to review. Its pull request has the list."],
+  C4: ["This week", "A claim may say more than its source does. Check it against the source."],
+  C5: ["This week", "A library entry has a newer version or moved. Its pull request has the list."],
+  C6: ["This week", "Library additions to look at. Its pull request has the list."],
+  C7: ["This week", "Possible new nodes. Its pull request has the list."],
 };
-const RANK = { now: 0, site: 1, upkeep: 2 };
-const sevOf = (id) => (TODO[id] ?? ["site"])[0];
-const todoOf = (id) => (TODO[id] ?? [null, "Open the run log below for details."])[1];
+export const WORDS = ["Now", "Today", "This week"];
+const RANK = Object.fromEntries(WORDS.map((w, i) => [w, i]));
+/** How loud each word is on the phone (ntfy's names). Low shows up without a sound. */
+export const LOUD = { Now: "high", Today: "default", "This week": "low" };
+/** An agent that couldn't run found nothing, so its line is about the agent and not about what it looks for. */
+const cantRun = (r) => r.kind !== "control" && /^(Didn't run:|Stopped:)| crashed$/.test(String(r.check));
+/** A broken or stopped checker is Now when what it checks is Now, and Today otherwise: nothing it covers can be trusted. */
+const wordOf = (r) => { const own = (TODO[r.id] ?? ["Today"])[0]; return r.kind === "control" || cantRun(r) ? (own === "Now" ? "Now" : "Today") : own; };
+/** When a whole run never finished. The daily check and the agents each cover something that's Now. */
+export const NO_RUN = { daily: "Now", weekly: "Today", agents: "Now" };
+const todoOf = (r) => cantRun(r) ? "The agent couldn't run, so what it covers wasn't checked. The line says why." : (TODO[r.id] ?? [null, "Open the run log below for details."])[1];
 const levelOf = (r) => r.level ?? (r.ok ? "ok" : "fail");
 
 /** Warnings that say the same thing about different pages or links, as one line: numbers, links, paths and quoted
@@ -66,12 +75,13 @@ export function compose(kind, results, run) {
   const name = NAME[kind] ?? kind;
   if (!fails.length) return { state: "clear", what: `${name}: every check passed.`, warns: warns.length };
 
-  const worst = site.length ? Math.min(...site.map((r) => RANK[sevOf(r.id)])) : 2;
+  const word = WORDS[Math.min(...fails.map((r) => RANK[wordOf(r)]))]; // the worst thing that failed, checkers included
+  const n = `${site.length} check${site.length === 1 ? "" : "s"} failed`;
   const how = missed.length
-    ? `A checker is broken (${missed.length} planted test${missed.length === 1 ? "" : "s"} missed), so its all-clears can't be trusted${site.length ? `, and ${site.length} check${site.length === 1 ? "" : "s"} failed too` : ""}.`
-    : `${site.length} check${site.length === 1 ? "" : "s"} failed${worst === 0 ? ": one is about safety or privacy" : worst === 1 ? ": visitors would see it" : ": upkeep, not urgent"}.`;
-  const todo = missed.length ? "Fix the checker first; until then, check by hand what it covers."
-    : worst === 0 ? "Look at it today." : worst === 1 ? "Look at it today or tomorrow." : "This week is fine.";
+    ? `A checker is broken (${missed.length} planted test${missed.length === 1 ? "" : "s"} missed), so its all-clears can't be trusted${site.length ? `, and ${n} too` : ""}.`
+    : `${n}${word === "Now" ? ": at least one is about safety or privacy" : word === "Today" ? ": visitors would see it, or something couldn't be checked" : ": nothing urgent"}.`;
+  const when = { Now: "Look at it now.", Today: "Look at it today.", "This week": "This week is fine." }[word];
+  const todo = missed.length ? `${when} Fix the checker first; until then, check by hand what it covers.` : when;
   const what = `${how} ${todo}`;
 
   const L = [];
@@ -83,8 +93,8 @@ export function compose(kind, results, run) {
   }
   if (site.length) {
     L.push(`### What failed (${site.length})`);
-    for (const r of [...site].sort((a, b) => RANK[sevOf(a.id)] - RANK[sevOf(b.id)]))
-      L.push(`- ${r.check}${r.detail ? ` (${r.detail})` : ""}. **To do:** ${todoOf(r.id)}`);
+    for (const r of [...site].sort((a, b) => RANK[wordOf(a)] - RANK[wordOf(b)]))
+      L.push(`- ${r.check}${r.detail ? ` (${r.detail})` : ""}. **To do:** ${todoOf(r)}`);
     L.push("");
   }
   if (warns.length) {
@@ -98,7 +108,7 @@ export function compose(kind, results, run) {
   L.push("", `Run log and CSV for the Agent Fleet QC page: ${run}`, "", "</details>");
 
   const push_title = missed.length ? `${name}: a checker is broken` : `${name}: ${site.length} failing`;
-  return { state: missed.length ? "broken" : "failing", what, body: L.join("\n"), push_title, push_line: what, title_count: fails.length, warns: warns.length };
+  return { state: missed.length ? "broken" : "failing", what, word, loud: LOUD[word], body: L.join("\n"), push_title, push_line: what, title_count: fails.length, warns: warns.length };
 }
 
 /** F-48 (Dec 14, 2026): the all-clear, said no bigger than it is. "Every check passed" only when every check ran;
@@ -136,7 +146,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const e = process.env;
   const sum = (s) => e.GITHUB_STEP_SUMMARY ? appendFileSync(e.GITHUB_STEP_SUMMARY, s + "\n\n") : console.log(s);
   const [a, ...rest] = process.argv.slice(2);
-  if (a === "clear") {
+  if (a === "norun") {
+    const word = NO_RUN[rest[0]] ?? "Now";
+    console.log(rest[1] === "loud" ? LOUD[word] : word);
+  } else if (a === "clear") {
     const [kind, f] = rest;
     const j = JSON.parse(readFileSync(f, "utf8"));
     const dir = e.QC_DIR ?? "qc-out/issue";
@@ -153,7 +166,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const dir = e.QC_DIR ?? "qc-out/issue";
     mkdirSync(dir, { recursive: true });
     const c = rs ? compose(a, rs, e.RUN ?? "(run link)") : { state: "missing" };
-    const files = { state: c.state, count: c.title_count ?? 0, what: c.what ?? "", push_title: c.push_title ?? "", push_line: c.push_line ?? "", "body.md": c.body ?? "" };
+    const files = { state: c.state, count: c.title_count ?? 0, what: c.what ?? "", push_title: c.push_title ?? "", push_line: c.push_line ?? "", word: c.word ?? "", loud: c.loud ?? "", "body.md": c.body ?? "" };
     for (const [f, v] of Object.entries(files)) writeFileSync(`${dir}/${f}`, String(v));
     console.log(`${a}: ${c.state}${c.what ? ` — ${c.what}` : ""}`);
   }
