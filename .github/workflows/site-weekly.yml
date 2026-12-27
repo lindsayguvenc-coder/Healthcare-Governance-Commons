@@ -137,7 +137,7 @@ jobs:
             jq '.results += [{"level":"fail","kind":"check","id":"F1","check":"Browser checks did not finish","detail":"see the run log"}] | .failedSite += 1' qc-out/site-weekly.json > qc-out/c.json && mv qc-out/c.json qc-out/site-weekly.json
           fi
           if [ ! -f qc-out/site-weekly.json ]; then
-            title="$title_prefix checker didn't run (Today)"
+            title="$title_prefix checker didn't run ($(node scripts/qc-issue.mjs norun weekly))"; loud=$(node scripts/qc-issue.mjs norun weekly loud)
             body="The weekly site checks didn't finish, so nothing was checked this week. Run log: $RUN"
             push_title="Commons weekly check didn't run"; push_line="Nothing was checked this week. That's the checker, not necessarily the site."
           else
@@ -156,7 +156,7 @@ jobs:
             # F-22: how bad + what to do first, a broken checker on its own, warnings grouped (scripts/qc-issue.mjs)
             node scripts/qc-issue.mjs weekly qc-out/site-weekly.json
             push_title=$(cat qc-out/issue/push_title); push_line=$(cat qc-out/issue/push_line)
-            title="$title_prefix $((site + ctl)) failing (This week)"
+            title="$title_prefix $((site + ctl)) failing ($(cat qc-out/issue/word))"; loud=$(cat qc-out/issue/loud)
             body="$(cat qc-out/issue/body.md)
 
           Closes itself the first week everything passes."
@@ -169,7 +169,7 @@ jobs:
           else
             url="$(gh issue create -R "$REPO" --title "$title" --body "$body")"
           fi
-          say "$push_title" high "$url" "$push_line"
+          say "$push_title" "$loud" "$url" "$push_line"
 
       # F-21 (Dec 8, 2026): the alarm goes to Lindsay's phone as an ntfy push. The issue above stays the record;
       # the push carries the top line and the issue's link. No push, no alarm: a push that can't go after its

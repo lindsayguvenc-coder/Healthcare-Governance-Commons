@@ -85,6 +85,24 @@ so again each day until it's clear.
 - **Planted test:** agent-qc-monitor repo → Actions → Watchdog → Run workflow →
   plant = `commons missed run`.
 
+## The alert words (Dec 27, 2026)
+
+The same three words as the Agent QC Monitor. The issue's title takes the word
+of the worst thing that failed, and the word sets how loud the push is.
+
+| Word | For | On the phone |
+|---|---|---|
+| **Now** | Safety or privacy | Loud |
+| **Today** | Something a visitor would see | Normal |
+| **This week** | It can wait: dead links, old dates, things to review | Quiet, no sound |
+
+- A **broken checker** is Now when what it checks is Now, and Today otherwise.
+- So is an **agent that couldn't run**. The issue says it couldn't run, not that
+  it found something.
+- A whole run that never finished is Now for the daily check and the agents, and
+  Today for the weekly check.
+- Each check's word is in `scripts/qc-issue.mjs` (`TODO`).
+
 ## Where the run records are kept (Dec 27, 2026)
 
 GitHub deletes a run's download after 90 days (daily) or 180 (weekly and
