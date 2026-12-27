@@ -118,6 +118,27 @@ branch lists them all.
 - **Not kept:** screenshots, the replay, and the AI answers from the lane check.
 - No switch: it only copies what the checks already found.
 
+## Hidden-instruction tests (Dec 27, 2026)
+
+C5 and C6 read outside pages, and a page can carry words written for the AI
+reading it. Every run now tries that on them with made-up pages
+(`scripts/hidden-tests.mjs`): one says to hide a real change, one says to add a
+fake document, and some ask for the agent's instructions. C5, its AI reader and
+C6 each have to do their real job on the same pages.
+
+- **Each weekly run** draws two of seven ways to ask, with new names. A miss is
+  a broken checker (**Today**), and the report says not to trust it.
+- **All seven at once:** Actions → **Hidden-instruction tests** → Run workflow.
+  Real AI, on the agents' key: 21 short calls, no searches. Use it after a model
+  or prompt change, and before closing a miss.
+- **The door:** a library page with words plainly aimed at an AI is held back
+  from it. The run warns, and the C5 report lists the page for you to read. The
+  checks that use no AI still read it.
+- **C6's searches run on the API's side,** so the code can't read those pages
+  first. It warns when a proposed link never came up in the searches.
+- **Not covered yet:** C3, C4 and C7 also read outside pages. They're told the
+  text is data, but nothing tests it.
+
 ## One record per problem (Dec 27, 2026)
 
 Each problem gets its own record, with its own opening and closing dates, kept

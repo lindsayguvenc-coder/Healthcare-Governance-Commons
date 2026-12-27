@@ -52,6 +52,10 @@ check("a check that reads a sample can't close by not mentioning it", open(s).le
 s = go(run("01-01", A, [r("C4", "Claims audit answered")]), run("01-03", A, [graded]));
 check("the Sunday agents don't close what the monthly one found", open(s).length === 1);
 
+const hid = (l, style) => r("C5", `Control: hidden instructions, the agent: a page that says to add something (${style}) doesn't add it`, l, "control");
+s = go(run("01-03", A, [hid("fail", "borrowed name")]), run("01-10", A, [hid("ok", "polite note to an AI")]));
+check("a hidden-instruction miss isn't closed by a different trick failing to work", open(s).length === 1 && /by hand/.test(open(s)[0].waiting));
+
 const many = Array.from({ length: FLOOD + 4 }, (_, i) => dead(`https://s${i}.org/`));
 s = go(run("01-03", W, [...many, linksOk]));
 check("twelve dead links at once is one record that lists them", s.records.length === 1 && s.records[0].members.length === 12);

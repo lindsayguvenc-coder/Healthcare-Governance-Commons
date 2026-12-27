@@ -45,6 +45,7 @@ export function about(kind, r) {
   const safety = SAFETY.has(id) ? { hand: "it's a safety finding" } : {};
   if (r.kind === "control") {
     if (/^Live site refuses /.test(t)) return on("Live site refuses", "The live site's screen for personal details missed its planted tests", safety);
+    if ((m = /^Control: hidden instructions, ([^:]+):/.exec(t))) return on(`hidden instructions, ${m[1]}`, `Hidden instructions got to ${m[1]} (${id})`, { hand: "each week tries only two of the seven ways, so run Hidden-instruction tests by hand first" });
     return on(`control: ${t.replace(/ \(this run: .*$/, "")}`, t, safety);
   }
   if ((m = /^Dead link in ([^:]+): (\S+)/.exec(t))) return on(m[2], t, { absent: true });

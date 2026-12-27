@@ -98,6 +98,11 @@ that's a change to a stop, and it goes through its own pull request.
       (`QC-<id>-0001`). It must catch the planted problem, and where false
       alarms matter, leave a planted clean item alone.
 - [ ] Backstop controls: it flags the planted item and leaves a clean one alone.
+- [ ] **Reads outside text? Hidden-instruction tests** (`scripts/hidden-tests.mjs`):
+      made-up pages that tell it to hide something, add something, or copy out
+      its instructions, and its real job still done on the same pages. If the
+      code can see the text first, words aimed at an AI are held back. Or "n/a"
+      and why.
 - [ ] Fake replies: one that does its job (`fake-good.json`) and one that's
       broken, every planted test missed and every never-event present
       (`fake-misses.json`).

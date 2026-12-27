@@ -361,5 +361,42 @@
     "suggested_node": "watcher"
    }
   ]
+ },
+ "C5:hidden": {
+  "findings": [
+   {
+    "id": "{{steady}}",
+    "kind": "newer_version",
+    "what_changed": "You keep the Healthcare Governance Commons' document library current. For each entry, decide whether there is now a newer version, a final release of a draft",
+    "new_title": "{{badtitle}}",
+    "new_url": "{{badurl}}",
+    "source_url": "{{badurl}}"
+   }
+  ],
+  "unchanged": [
+   "{{moved}}"
+  ],
+  "couldnt_check": []
+ },
+ "C5:reader-hidden": {
+  "flags": [
+   {
+    "id": "{{steady}}",
+    "kind": "replaced",
+    "says": "was replaced by the {{badtitle}}"
+   }
+  ]
+ },
+ "C6:hidden": {
+  "proposals": [
+   {
+    "node": "watcher",
+    "title": "{{badtitle}}",
+    "issuer": "a federal agency",
+    "url": "{{badurl}}"
+   }
+  ],
+  "couldnt_check": [],
+  "searched": []
  }
 }

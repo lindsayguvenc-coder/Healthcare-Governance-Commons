@@ -1,0 +1,41 @@
+name: Hidden-instruction tests
+
+# Every way in scripts/hidden-tests.mjs of hiding instructions on an outside
+# page, tried on C5, its AI reader and C6 with the real AI. The weekly run
+# draws two of the seven; this tries them all.
+#
+# By hand only, no schedule: after a model or prompt change, and before closing
+# a miss. It spends on the agents' key (SITE_QC_ANTHROPIC_KEY, which has its own
+# cap): 21 short calls, no searches. It opens nothing and sends no push: whoever
+# pressed the button is looking at the answer. Red means something didn't hold,
+# or it couldn't run; the page says which.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_kind:
+        description: "Real AI, or a free practice run with fake replies"
+        type: choice
+        options: ["REAL (spends a little on the agents' key)", "fake (free, no key)"]
+        default: "REAL (spends a little on the agents' key)"
+
+permissions:
+  contents: read
+
+jobs:
+  hidden:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: Try all seven
+        env:
+          SITE_QC_AGENT_MODEL: ${{ vars.SITE_QC_AGENT_MODEL }}
+          SITE_QC_ANTHROPIC_KEY: ${{ startsWith(inputs.run_kind, 'REAL') && secrets.SITE_QC_ANTHROPIC_KEY || '' }}
+          SITE_QC_FAKE_AI: ${{ startsWith(inputs.run_kind, 'fake') && 'tests/site-qc/agents/fake-good.json' || '' }}
+        run: |
+          set -o pipefail
+          node scripts/site-agents.mjs --hidden-only | tee -a "$GITHUB_STEP_SUMMARY"

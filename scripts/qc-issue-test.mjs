@@ -31,6 +31,8 @@ check("12 couldn't-check warnings are one line", /\*\*12 like this:\*\* Couldn't
 check("codes and the run log come last, folded", c.body.lastIndexOf("<summary>Codes, details and the run log") > c.body.lastIndexOf("Warnings:") && /https:\/\/run/.test(c.body.split("Codes, details")[1]));
 check("the push says a checker is broken", c.push_title === "Commons weekly check: a checker is broken" && /can't be trusted/.test(c.push_line));
 check("group: different pages, same problem, one group", group([r("N3", "Known accessibility issue on /a: color-contrast (x)", "warn"), r("N3", "Known accessibility issue on /b/c: color-contrast (x)", "warn")]).length === 1);
+const sly = compose("agents", [r("C5", "Finding: @someone see ![x](https://bad.example/p.png) and [here](https://bad.example)", "fail")], "u").body;
+check("outside words in an issue can't make an @mention, an image or a link", !/@\w/.test(sly) && !/\]\(https/.test(sly));
 const plain = compose("daily", [r("F3", "Dead link in a.json: https://x", "fail")], "u");
 check("a dead link only: This week, quiet, and says it can wait", plain.word === "This week" && plain.loud === "low" && /nothing urgent/.test(plain.what) && /This week is fine/.test(plain.what));
 // Decision 7 (Dec 27, 2026): the title takes the worst thing's word, and the word sets the loudness.
