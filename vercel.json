@@ -27,7 +27,8 @@
   },
   "git": {
     "deploymentEnabled": {
-      "data-archive": false
+      "data-archive": false,
+      "qc-records": false
     }
   },
   "redirects": [

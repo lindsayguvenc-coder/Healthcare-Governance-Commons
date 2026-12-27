@@ -85,6 +85,19 @@ so again each day until it's clear.
 - **Planted test:** agent-qc-monitor repo → Actions → Watchdog → Run workflow →
   plant = `commons missed run`.
 
+## Where the run records are kept (Dec 27, 2026)
+
+GitHub deletes a run's download after 90 days (daily) or 180 (weekly and
+agents). **Keep run records** copies each run's results to the `qc-records`
+branch after every run, and nothing deletes them there. `index.json` on that
+branch lists them all.
+
+- **To catch up by hand:** Actions → Keep run records → Run workflow.
+- **If it fails,** it pushes to your phone. **If it never runs,** the Monday run
+  of Commons checks finds runs that have waited more than a week, and pushes.
+- **Not kept:** screenshots, the replay, and the AI answers from the lane check.
+- No switch: it only copies what the checks already found.
+
 ## Suggested turn-on
 
 1. Set `SITE_QC_MODE` = `quiet`. Re-enable the two workflows if they're
