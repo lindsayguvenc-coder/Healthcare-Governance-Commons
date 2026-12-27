@@ -116,6 +116,31 @@ branch lists them all.
 - **Not kept:** screenshots, the replay, and the AI answers from the lane check.
 - No switch: it only copies what the checks already found.
 
+## One record per problem (Dec 27, 2026)
+
+Each problem gets its own record, with its own opening and closing dates, kept
+for good. Read them on the `qc-records` branch: **PROBLEMS.md**. Keep run
+records writes them after each run (`scripts/problems.mjs`).
+
+**Quiet for now.** It runs beside the old issues, changes nothing about them and
+sends no alerts. PROBLEMS.md says whether the two match, and "Ready to switch"
+once a daily, a weekly and an agents run have been through both. The switch is
+its own pull request. Until then, work from the GitHub issues.
+
+- **The same problem** is the same check on the same thing (the same link, page
+  and rule, AI tool or pull request), not similar wording.
+- **It closes** only when a run on `main` tested that thing again and it passed.
+  Skipped, not tested or couldn't be reached isn't a pass.
+- **A person closes** safety findings, and what a check that reads only a sample
+  found. Until the switch, closing the old issue by hand closes its record.
+- **Still going** is the same open record seen again. **Came back** is a new
+  record that points to the last one.
+- **More than 8 at once** from one check is one record that lists them all.
+- **Rebuilt** records come from the five old issues (#64, #95, #125, #130,
+  #134), worked out again from the saved runs. The old issues aren't touched.
+- **If it goes wrong,** it pushes to your phone. The old issues and their
+  alerts don't depend on it.
+
 ## Suggested turn-on
 
 1. Set `SITE_QC_MODE` = `quiet`. Re-enable the two workflows if they're
