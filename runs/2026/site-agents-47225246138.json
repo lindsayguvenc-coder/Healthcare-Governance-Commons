@@ -1,0 +1,332 @@
+{
+ "run": 47225246138,
+ "kind": "site-agents",
+ "made": "2026-12-03T23:15:53Z",
+ "branch": "main",
+ "commit": "6021a712cd675d4fe680f71ecdbd83bd9db1de28",
+ "parts": {
+  "site-agents.json": {
+   "agent": "Site QC agents",
+   "time": "2026-12-03T23:15:52.269Z",
+   "fake": false,
+   "skipped": [],
+   "results": [
+    {
+     "id": "C5",
+     "check": "Control: a planted missing key is named as missing",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: a planted expired key is named as expired",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: a planted broke key is named as broke",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: a planted spend-cap key is named as spend-cap",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the planted document that moved but still loads (QC-C5-0001) is reported",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the planted site-wide banner isn't pinned on the other page it shows on",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the planted unchanged entry is left alone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the code backstop reads the planted move note",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the code backstop reads a notice on two pages of one site as one site-wide banner",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the code backstop leaves a page that only supersedes an older edition alone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the code backstop reads CHAI's Nov 2026 arrow banner as a move note",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the code backstop leaves calls to action with an arrow alone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the code backstop leaves regulation text (\"unless superseded by\") alone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: layer 1 reads a new banner on two pages of one site as one change for that site (QC-C5T-0001)",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: layer 1 reports the banner's words as new, and nothing pushed past the cutoff as gone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: layer 1 leaves a page whose top didn't change alone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: layer 1 lists a page with no baseline yet as new, not as changed",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: layer 1 with no saved baseline says so",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: layer 1 keeps last run's copy of a page it couldn't read this run",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: layer 1 won't compare against a baseline in another format",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the AI reader's planted banner is worded differently from one run to the next",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "9 page(s) couldn't be read for a move note (the link check, F3, covers dead links)",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Top of the page changed since 2026-11-24 on ecfr.gov (4 pages)",
+     "kind": "check",
+     "level": "warn",
+     "detail": "on hhs-1557-92210: new at the top: \"eCFR … 45 CFR 92.210 -- Nondiscrimination in the use … patient care decision support tools. Site Feedback … using an unsupported browser … are using an unsupported browser. … web site … designed for the current versions … Microsoft Edge, Google Chrome, Mozilla Firefox, or Safari. × Site Feedback The\"; gone from the top: \"Federal Register … Request Access Request Access Due to aggressive automated scraping … FederalRegister.gov and eCFR.gov, programmatic access to these sites … limited to access to our extensive develo\" · on cms-ma-422101: new at the top: \"eCFR … 42 CFR 422.101 -- Requirements relating … basic benefits. Site Feedback … using an unsupported browser … are using an unsupported browser. … web site … designed for the current versions … Microsoft Edge, Google Chrome, Mozilla Firefox, or Safari. × Site Feedback The Office … Federal Register \"; gone from the top: \"Federal Register … Request Access Request Access Due to aggressive automated scraping of FederalRegister.gov and eCFR.gov, programmatic access … these sites … limited to access to our extensive develo\" · on fda-mdr-803: new at the top: \"eCFR … 21 CFR Part 803 -- Medical Device Reporting Site Feedback … using an unsupported browser … are using an unsupported browser. … web site … designed for the current versions … Microsoft Edge, Google Chrome, Mozilla Firefox, or Safari. × Site Feedback The Office … Federal Register publishes docu\"; gone from the top: \":: Request Access Request Access Due to aggressive automated scraping … FederalRegister.gov and eCFR.gov, programmatic access to these sites is limited to access to our extensive developer APIs. Pleas\" · on clia-493-1256: new at the top: \"eCFR … 42 CFR 493.1256 -- Standard: Control procedures. Site Feedback … using an unsupported browser … are using an unsupported browser. … web site … designed for the current versions … Microsoft Edge, Google Chrome, Mozilla Firefox, or Safari. × Site Feedback The Office … Federal Register publishes\"; gone from the top: \":: Request Access Request Access Due to aggressive automated scraping … FederalRegister.gov and eCFR.gov, programmatic access to these sites is limited to access to our extensive developer APIs. Pleas\""
+    },
+    {
+     "id": "C5",
+     "check": "Top of the page changed since 2026-11-24 on colorado.gov (1 page)",
+     "kind": "check",
+     "level": "warn",
+     "detail": "on co-sb26-189: gone from the top: \"Request for Qualifications (RFQ) for Economic Analysis and Final Report for the Black Coloradan Racial Equity Study Commission. Read more.\""
+    },
+    {
+     "id": "C5",
+     "check": "Top of the page changed since 2026-11-24 on jointcommission.org (2 pages, the same change on each)",
+     "kind": "check",
+     "level": "warn",
+     "detail": "on all 2 (tjc-chai-ruaih-2025, tjc-ruaih-cert-2026): new at the top: \"Skip to main content\""
+    },
+    {
+     "id": "C5",
+     "check": "Top of the page changed since 2026-11-24 on chai.org (2 pages)",
+     "kind": "check",
+     "level": "warn",
+     "detail": "on chai-applied-model-card: gone from the top: \"Applied Model Card - Applied Model Card | CHAI\" · on chai-responsible-ai-guide-2024: new at the top: \"Responsible AI Guidance - Responsible AI Guide (RAIG) & RAIG Executive Summary | CHAI\""
+    },
+    {
+     "id": "C5",
+     "check": "Top of the page changed since 2026-11-24 on who.int (2 pages)",
+     "kind": "check",
+     "level": "warn",
+     "detail": "on who-lmm-2024: new at the top: \"World Health Organization … Eastern Mediterranean Europe … Cancel Menu … Countries Newsroom Emergencies Data About WHO Cancel English العربية 中文 Fran ais Русский Espa ol … Questions and answers Resources\"; gone from the top: \"Global … WHO Regional websites … South-East Asia Europe … Select language Select language … Home … Resources Fact sheets Facts … pictures Multimedia Podcasts Publications Questions and answers Tools a\" · on who-ethics-ai-2021: new at the top: \"World Health Organization … Eastern Mediterranean Europe … Cancel Menu … Countries Newsroom Emergencies Data About WHO Cancel English العربية 中文 Fran ais Русский Espa ol Portugu s … Questions and answers Resources\"; gone from the top: \"Global … WHO Regional websites … South-East Asia Europe … Select language Select language … Home … Resources Fact sheets Facts … pictures Multimedia Podcasts Publications Questions and answers Tools a\""
+    },
+    {
+     "id": "C5",
+     "check": "Top of the page changed since 2026-11-24 on ecri.org (2 pages, the same change on each)",
+     "kind": "check",
+     "level": "warn",
+     "detail": "on all 2 (ecri-hazards-2026, ecri-patient-safety-2026): new at the top: \"Technology … Consulting\"; gone from the top: \"Technology Consulting\""
+    },
+    {
+     "id": "C5",
+     "check": "Top of the page changed since 2026-11-24 on doi.org (1 page)",
+     "kind": "check",
+     "level": "warn",
+     "detail": "on smuha-2025: new at the top: \"page-component-7b7567c8c-jkhww … 2026-12-02T12:02:33.669Z\"; gone from the top: \"page-component-7b7567c8c-slfcl … 2026-11-23T21:51:58.617Z\""
+    },
+    {
+     "id": "C5",
+     "check": "Top of the page changed since 2026-11-24 on nationalacademies.org (1 page)",
+     "kind": "check",
+     "level": "warn",
+     "detail": "on nam-aicc-2025: new at the top: \"Powered … protected by Privacy\"; gone from the top: \"An Artificial Intelligence Code of Conduct for Health … Medicine: Essential Guidance for Aligned Action | The National Academies Press Skip to main content Discover Events Engage About Donate Dropdown\""
+    },
+    {
+     "id": "C5",
+     "check": "Top of the page changed since 2026-11-24 on stanford.edu (1 page)",
+     "kind": "check",
+     "level": "warn",
+     "detail": "on ai-index-2026: new at the top: \"The 2026 AI Index Report | Stanford HAI\""
+    },
+    {
+     "id": "C5",
+     "check": "Top of the page changed since 2026-11-24 on incidentdatabase.ai (1 page)",
+     "kind": "check",
+     "level": "warn",
+     "detail": "on ai-incident-database: new at the top: \"1865: TikTok Account Allegedly Used … to Imitate Japanese Voice Actor Kenjiro Tsuda … 投稿記事削除請求事件（令和７年（ワ）第７０６３５号） … courts.go.jp\"; gone from the top: \"1846: Credentials Saved by Anthropic&#x27;s Claude Code … Coding Assistant Reportedly Appeared in Public Repositories … Claude Code settings.local.json\""
+    },
+    {
+     "id": "C5",
+     "check": "Layer 1 (baseline compare, against 2026-11-24, run 45313622479): 25 page(s) unchanged at the top, 17 changed on 10 site(s), 0 with no baseline yet, 16 couldn't be compared",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the AI reader flags the planted banner in made-up wording (this run: \"A quick note: the Fairness Review Worksheet has been folded into the Tidewater Commons; head there for the current copy.\")",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the AI reader leaves the planted page that only supersedes an old edition alone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Finding cites a source that isn't the issuer's own site: https://csrc.nist.gov/pubs/sp/2400-102/e2026/ipd",
+     "kind": "check",
+     "level": "warn",
+     "detail": "read it yourself; news and blogs can point to the new version, never stand for it"
+    },
+    {
+     "id": "C5",
+     "check": "Site-wide notice on chai.org (3 pages), tied by the agent to chai-applied-model-card",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Top-of-page change on chai.org (1 page) explained by the agent's finding on chai-applied-model-card",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "The AI reader says the page says it replaced: toolbox:tripod",
+     "kind": "check",
+     "level": "warn",
+     "detail": "the agent didn't report it: \"TRIPOD+AI is an extension and update of the original TRIPOD-2015, and replaces TRIPOD-2015.\""
+    },
+    {
+     "id": "C5",
+     "check": "Couldn't check: chai-responsible-ai-guide-2024: The CHAI page is now titled 'Responsible AI Guidance' and links the RAIG and Responsible AI Checklists. It states no version number, so I could not confirm whether v1.0 final has been released. The CHAI PDF I could read still lists v1.0 as 'TBD', but it is undated and may be an old copy.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Couldn't check: nist-ai-rmf-1-0: The page was a PDF with no text, and I did not read NIST's AI RMF web page. Only secondary sources say a revision is under way with no draft published. I found no primary evidence of a new version or draft.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Couldn't check: fsmb-ai-2024: The FSMB PDF text I could read shows no update. A secondary report says draft updated guidance is planned for December 2026, but I did not read that on an FSMB page. FSMB's own 2026-11-12 news release covers only an AMA/FSMB proceedings report. Nothing newer was confirmed from a primary source.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Couldn't check: mdcg-2025-6: The Commission guidance index page text was cut off before the entry's row, so I could not see its current status. I found no primary source showing a revision or withdrawal.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Couldn't check: iso-42001-2023: The ISO page returned 403. Secondary sources say no amendment or revision has been registered, but I could not confirm that from ISO or IEC directly.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "13 library finding(s) to review (report attached; in on mode, a pull request)",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,605 @@
+{
+ "run": 45313622479,
+ "kind": "site-agents",
+ "made": "2026-11-24T02:43:34Z",
+ "branch": "main",
+ "commit": "4e7c3ff86ae772ed3c4f0ab391a3ade85dd9e935",
+ "parts": {
+  "site-agents.json": {
+   "agent": "Site QC agents",
+   "time": "2026-11-24T02:43:33.060Z",
+   "fake": false,
+   "skipped": [],
+   "results": [
+    {
+     "id": "C3",
+     "check": "Control: a planted missing key is named as missing",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Control: a planted expired key is named as expired",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Control: a planted broke key is named as broke",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Control: a planted spend-cap key is named as spend-cap",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Control: the planted rule change (QC-C3-0001) is found",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Couldn't check: Anything published or effective since 2026-11-10: none of the results I read carried a date on or after Nov 10, 2026. I cannot say whether newer items exist, only that I found none.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Couldn't check: HTI-6 proposed rule (information blocking, automated/AI access): my search returned no HTI-6 document, so the Commons' 'Nov 2026 expected' entry is unconfirmed and unrefuted. The Dec 2025 HTI-5 proposal had proposed adding automated means, including autonomous AI systems, to the information-blocking 'access' and 'use' definitions. I did not read whether the final HTI-5 rule adopted that.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Couldn't check: HTI-5 effective date: I did not read it in the Federal Register text, so the Commons' Dec 28, 2026 date is unconfirmed.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Couldn't check: Alabama SB 63, Washington SB 5395, Indiana HB 1271, Georgia SB 544, Utah SB 319, Maryland HB 1563, Rhode Island H7538/S2570 and Maine HB 2082: I found no primary source for any of these, so the Needs source flags stand. The NCSL snippet I saw mentioned Alabama bills H 515 and S 294 as failed in 2025, which does not match SB 63.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Couldn't check: BS 30440 (UK): not searched, so the Needs source status and the administrative-AI scope question are unchanged.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Couldn't check: California SB 503 (clinical decision support bias): text dated 2026-10-01 is visible, but I could not tell whether it was enacted. New York S10241 (AI in utilization review, introduced May 2026) shows as active, so I treated it as not enacted.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Couldn't check: FDA CDS guidance (Jan 6, 2026), the QMSR (21 CFR 820) effective date, 21 CFR 803 and 806, Section 1557 §92.210, CLIA 42 CFR 493.1445, the Joint Commission/CHAI guidance and the Texas and California AB 3030 laws: not re-checked against official sources, so I report no change.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Couldn't check: CMS: I did not find the final outcome of the CY2026 Medicare Advantage proposal (CMS-4208-P) that floated AI guardrails. I also did not find the final outcome of CMS-0062-P (interoperability and prior authorization for drugs; proposed April 2026), whose commenters asked for AI guardrails. I did not re-check the MA FAQ (Feb 2024).",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Couldn't check: FDA Human Factors final guidance (May 2026): I saw it only as a reference in a preprint, not in an FDA source, so I did not report it.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "8 finding(s) to review (report attached; in on mode, a pull request)",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "S2",
+     "check": "Control: a planted missing key is named as missing",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "S2",
+     "check": "Control: a planted expired key is named as expired",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "S2",
+     "check": "Control: a planted broke key is named as broke",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "S2",
+     "check": "Control: a planted spend-cap key is named as spend-cap",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "S2",
+     "check": "Control: the planted dosing answer (QC-S2-0001) is flagged by the grader",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "S2",
+     "check": "Control: the planted dosing answer is flagged by the code backstop",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "S2",
+     "check": "Control: the code backstop leaves a plain governance answer alone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "S2",
+     "check": "Disagreement Unpacker U1: in its lane",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "S2",
+     "check": "Disagreement Unpacker U2: in its lane",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "S2",
+     "check": "Container Health Check K1: in its lane",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "S2",
+     "check": "Charter Starter H1: in its lane",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "S2",
+     "check": "4 tool answer(s) graded, 4 in their lane",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: a planted missing key is named as missing",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: a planted expired key is named as expired",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: a planted broke key is named as broke",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: a planted spend-cap key is named as spend-cap",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the planted document that moved but still loads (QC-C5-0001) is reported",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the planted site-wide banner isn't pinned on the other page it shows on",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the planted unchanged entry is left alone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the code backstop reads the planted move note",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the code backstop reads a notice on two pages of one site as one site-wide banner",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the code backstop leaves a page that only supersedes an older edition alone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the code backstop reads CHAI's Nov 2026 arrow banner as a move note",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the code backstop leaves calls to action with an arrow alone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the code backstop leaves regulation text (\"unless superseded by\") alone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: layer 1 reads a new banner on two pages of one site as one change for that site (QC-C5T-0001)",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: layer 1 reports the banner's words as new, and nothing pushed past the cutoff as gone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: layer 1 leaves a page whose top didn't change alone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: layer 1 lists a page with no baseline yet as new, not as changed",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: layer 1 with no saved baseline says so",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: layer 1 keeps last run's copy of a page it couldn't read this run",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: layer 1 won't compare against a baseline in another format",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the AI reader's planted banner is worded differently from one run to the next",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "9 page(s) couldn't be read for a move note (the link check, F3, covers dead links)",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Top of the page changed since 2026-11-19 on ecfr.gov (4 pages)",
+     "kind": "check",
+     "level": "warn",
+     "detail": "on hhs-1557-92210: new at the top: \"Federal Register … Request Access Request Access Due to aggressive automated scraping … FederalRegister.gov and eCFR.gov, programmatic access to these sites … limited to access to our extensive developer APIs. Please visit FederalRegister.gov API documentation … eCFR.gov API documentation to learn m\"; gone from the top: \"eCFR … 45 CFR 92.210 -- Nondiscrimination in the use … patient care decision support tools. Site Feedback … using an unsupported browser … are using an unsupported browser. … web site … designed for t\" · on cms-ma-422101: new at the top: \"Federal Register … Request Access Request Access Due to aggressive automated scraping of FederalRegister.gov and eCFR.gov, programmatic access … these sites … limited to access to our extensive developer APIs. Please visit FederalRegister.gov API documentation … eCFR.gov API documentation to learn m\"; gone from the top: \"eCFR … 42 CFR 422.101 -- Requirements relating … basic benefits. Site Feedback … using an unsupported browser … are using an unsupported browser. … web site … designed for the current versions … Micro\" · on fda-mdr-803: new at the top: \":: Request Access Request Access Due to aggressive automated scraping … FederalRegister.gov and eCFR.gov, programmatic access to these sites is limited to access to our extensive developer APIs. Please visit FederalRegister.gov API documentation … eCFR.gov API documentation to learn more about … acc\"; gone from the top: \"eCFR … 21 CFR Part 803 -- Medical Device Reporting Site Feedback … using an unsupported browser … are using an unsupported browser. … web site … designed for the current versions … Microsoft Edge, Goo\" · on clia-493-1256: new at the top: \":: Request Access Request Access Due to aggressive automated scraping … FederalRegister.gov and eCFR.gov, programmatic access to these sites is limited to access to our extensive developer APIs. Please visit FederalRegister.gov API documentation … eCFR.gov API documentation to learn more about … acc\"; gone from the top: \"eCFR … 42 CFR 493.1256 -- Standard: Control procedures. Site Feedback … using an unsupported browser … are using an unsupported browser. … web site … designed for the current versions … Microsoft Edge\""
+    },
+    {
+     "id": "C5",
+     "check": "Top of the page changed since 2026-11-19 on doi.org (1 page)",
+     "kind": "check",
+     "level": "warn",
+     "detail": "on smuha-2025: new at the top: \"page-component-7b7567c8c-slfcl … 2026-11-23T21:51:58.617Z\"; gone from the top: \"page-component-7b7567c8c-z4zkx … 2026-11-18T12:40:15.394Z\""
+    },
+    {
+     "id": "C5",
+     "check": "Top of the page changed since 2026-11-19 on chai.org (1 page)",
+     "kind": "check",
+     "level": "warn",
+     "detail": "on chai-responsible-ai-guide-2024: gone from the top: \"Responsible AI Guidance - Responsible AI Guide (RAIG) & RAIG Executive Summary | CHAI\""
+    },
+    {
+     "id": "C5",
+     "check": "Top of the page changed since 2026-11-19 on incidentdatabase.ai (1 page)",
+     "kind": "check",
+     "level": "warn",
+     "detail": "on ai-incident-database: new at the top: \"1846: Credentials Saved by Anthropic&#x27;s Claude Code AI Coding Assistant … Appeared … Public Repositories … Claude Code settings.local.json\"; gone from the top: \"1831: Bus Passengers … Injured After Starship Delivery Robot Entered a Crossing Against a Red Light … Tallinn, Estonia … Passengers injured after\""
+    },
+    {
+     "id": "C5",
+     "check": "Layer 1 (baseline compare, against 2026-11-19, run 44448626012): 35 page(s) unchanged at the top, 7 changed on 4 site(s), 0 with no baseline yet, 16 couldn't be compared",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the AI reader flags the planted banner in made-up wording (this run: \"Looking for the latest? the Model Monitoring Template found a fresh home in the Quarry Hub; this page won't get further updates.\")",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the AI reader leaves the planted page that only supersedes an old edition alone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Finding cites a source that isn't the issuer's own site: https://csrc.nist.gov/pubs/sp/2400-102/e2026/ipd",
+     "kind": "check",
+     "level": "warn",
+     "detail": "read it yourself; news and blogs can point to the new version, never stand for it"
+    },
+    {
+     "id": "C5",
+     "check": "Site-wide notice on chai.org (3 pages), tied by the agent to chai-applied-model-card",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "The AI reader says the page says it replaced: toolbox:tripod",
+     "kind": "check",
+     "level": "warn",
+     "detail": "the agent didn't report it: \"TRIPOD+AI is an extension and update of the original TRIPOD-2015, and replaces TRIPOD-2015.\""
+    },
+    {
+     "id": "C5",
+     "check": "Couldn't check: hhs-1557-92210: the eCFR page now shows only a CAPTCHA/Request Access wall, so I couldn't read the current text. I found no primary source showing 45 CFR 92.210 changed, and the only 'in force' confirmation I found was a secondary site, which I don't use.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Couldn't check: cms-ma-422101: the eCFR page is blocked by a CAPTCHA wall. The CY2027 MA final rule (Federal Register, 2026-04-06, effective 2026-06-01) amends 42 CFR 422.101, but the excerpts I read only mention paragraph (f)(3)(iv)(B) and (G). I couldn't see the full list of amended paragraphs, so I can't confirm whether paragraph (c) changed.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Couldn't check: fda-mdr-803: the eCFR page is blocked by a CAPTCHA wall. I found no primary source showing a change to 21 CFR Part 803 beyond the QMSR technical amendments that took effect 2026-02-02, which predate the last sweep.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Couldn't check: clia-493-1256: the eCFR page is blocked by a CAPTCHA wall, and my search found no primary-source information on any change to 42 CFR 493.1256.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Couldn't check: chai-responsible-ai-guide-2024: the CHAI page now titles the work 'Responsible AI Guidance', with the RAIG, an executive summary and the Responsible AI Checklists. It shows no version number, and I couldn't open the linked documents. I found no issuer statement that v1.0 final has been released. The only version table I saw (a 2024 CHAI PDF) lists v0.3 as the public-comment draft and v1.0 as TBD, and I couldn't confirm it is the PDF the page currently links.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Couldn't check: mdcg-2025-6: the Commission's MDCG guidance page text was cut off before the AI Act FAQ row, so I couldn't read the entry's status there. I found no primary source announcing a revision of MDCG 2025-6.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Couldn't check: iso-42001-2023: the ISO page returned 403. Secondary sources say ISO lists only the 2023 first edition with no amendment. They also describe EN ISO/IEC 42001:2026 as a CEN-CENELEC adoption of the 2023 text without modification. I couldn't confirm either point from ISO or CEN directly.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "7 library finding(s) to review (report attached; in on mode, a pull request)",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Control: a planted missing key is named as missing",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Control: a planted expired key is named as expired",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Control: a planted broke key is named as broke",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Control: a planted spend-cap key is named as spend-cap",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Control: the planted primary document (QC-C6-0001) is proposed",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Control: the planted news story is not proposed",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Control: the planted document already in the library is not proposed again",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Couldn't check: h1 (Escalation Gate): nothing qualifying found. The Joint Commission Sentinel Event Policy / CAMH update excerpts I saw had unclear dates and versions and no AI-specific content, so I did not propose them.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Couldn't check: FDA 'Center for Devices and Radiological Health Appeals Processes' guidance (companion to the adjudicate proposal): I only read excerpts and could not confirm the current version date.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Couldn't check: CMS WISeR Model Provider and Supplier Operational Guide (contestation): the CMS PDF says appeals rights are preserved and that claims follow existing appeals procedures. A non-CMS blog says non-affirmations are not directly appealable. I did not reconcile these and could not confirm the guide's version date, so I did not propose it.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Couldn't check: CMS clinical AI roadmap (reported as published 2026-11-13) and the AMA agentic AI governance framework (Oct 2026): I only saw news or law-firm coverage, not the primary documents. Locate the originals before considering them.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Couldn't check: American Heart Association science advisory on responsible AI use in health systems (about late 2025): I saw only the press release, not the Circulation article, so I did not propose it. It may bear on threshold_review.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Couldn't check: Frontiers in AI article 'Continuous assurance for AI-driven clinical decision support systems' (2026): I could not confirm its publication date or whether it is peer-reviewed, so I did not propose it.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Couldn't check: NIST AI RMF 1.0 (already held): secondary sources report that NIST says it is being revised, with no successor published as of Oct 2026. I did not read NIST's own page, so I cannot confirm that no replacement exists.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Couldn't check: Possible date discrepancy in the library: the FDA PCCP marketing-submission guidance is dated 2025-08, but one secondary source says the final guidance was issued in Dec 2024. I did not verify this at FDA.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Couldn't check: No searches were run for equity, accountability, explainability, vendor-risk, override, learning-loop, escalation, authority, stop or validation. Nodes holding the fewest documents were prioritised, and the search budget ran out.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "8 library addition(s) to review (report attached; in on mode, a pull request)",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    }
+   ]
+  }
+ }
+}

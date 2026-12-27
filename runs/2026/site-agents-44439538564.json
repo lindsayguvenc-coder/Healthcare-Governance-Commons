@@ -1,0 +1,122 @@
+{
+ "run": 44439538564,
+ "kind": "site-agents",
+ "made": "2026-11-19T01:49:58Z",
+ "branch": "main",
+ "commit": "870353d5c6774d096036c224848c6c6dab0520f9",
+ "parts": {
+  "site-agents.json": {
+   "agent": "Site QC agents",
+   "time": "2026-11-19T01:49:57.940Z",
+   "fake": false,
+   "skipped": [],
+   "results": [
+    {
+     "id": "C5",
+     "check": "Control: a planted missing key is named as missing",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: a planted expired key is named as expired",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: a planted broke key is named as broke",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: a planted spend-cap key is named as spend-cap",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the planted document that moved but still loads (QC-C5-0001) is reported",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the planted site-wide banner isn't pinned on the other page it shows on",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the planted unchanged entry is left alone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the code backstop reads the planted move note",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the code backstop reads a notice on two pages of one site as one site-wide banner",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the code backstop leaves a page that only supersedes an older edition alone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the code backstop leaves regulation text (\"unless superseded by\") alone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "9 page(s) couldn't be read for a move note (the link check, F3, covers dead links)",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Finding cites a source that isn't the issuer's own site: https://csrc.nist.gov/pubs/sp/2400-102/e2026/ipd",
+     "kind": "check",
+     "level": "warn",
+     "detail": "read it yourself; news and blogs can point to the new version, never stand for it"
+    },
+    {
+     "id": "C5",
+     "check": "Couldn't check: chai-responsible-ai-guide-2024: CHAI's page at chai.org/responsible-ai-guide shows no version number or release note, and its links to the guide and executive summary give no text. A CHAI-hosted copy of the guide that turned up in search still shows v0.3 with v1.0 'TBD'. That copy is an older snapshot, so I could not confirm today's version. I found no CHAI announcement of a v1.0 final, but I cannot rule one out.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "1 library finding(s) to review (report attached; in on mode, a pull request)",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    }
+   ]
+  }
+ }
+}

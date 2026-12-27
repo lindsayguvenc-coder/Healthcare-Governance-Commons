@@ -1,0 +1,527 @@
+{
+ "run": 49072797637,
+ "kind": "site-health",
+ "made": "2026-12-13T05:40:55Z",
+ "branch": "main",
+ "commit": "a0518c1d936d2a08581f5bf56ad517860737815a",
+ "parts": {
+  "site-health.json": {
+   "agent": "Site health (daily)",
+   "time": "2026-12-13T05:40:54.513Z",
+   "skipped": [],
+   "results": [
+    {
+     "id": "F1",
+     "check": "Page /",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /architecture/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /challenge-registry/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /community-weaving/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /local-validation/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /privacy/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /qc-setup/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /roi-assessment/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /tools/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /transition/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /validation-protocol/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /nodes/norm",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /nodes/watcher",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /nodes/h1",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /nodes/h3",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /nodes/h2",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /nodes/h4",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /nodes/escalation",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /nodes/adjudicate",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /nodes/threshold_review",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /nodes/authority",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /nodes/stop",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /nodes/override",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /nodes/validation",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /nodes/learning-loop",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /nodes/vendor-risk",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /nodes/explainability",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /nodes/contestation",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /nodes/equity",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /nodes/accountability",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /nodes/forming",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Page /nodes/commons",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "Control: a missing page is reported",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F6",
+     "check": "REPORTS_PAUSED=all pauses every report tool",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F6",
+     "check": "REPORTS_PAUSED=roi pauses ROI only (unless paused in code)",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F6",
+     "check": "An unknown tool name counts as paused",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F6",
+     "check": "Control (live): unknown tool's report is refused",
+     "kind": "control",
+     "level": "ok",
+     "detail": "HTTP 503"
+    },
+    {
+     "id": "F6",
+     "check": "Status endpoint answers (paused now: vpg, roi, transition)",
+     "kind": "check",
+     "level": "ok",
+     "detail": "HTTP 200"
+    },
+    {
+     "id": "F6",
+     "check": "Control: a kit page without the pause is caught",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F6",
+     "check": "Local Validation Kit stays paused: /local-validation/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F6",
+     "check": "Local Validation Kit stays paused: /local-validation/local-validation-kit-offline.html",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P1",
+     "check": "Control: the pause's 503 isn't excused once the code says AI is on",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P1",
+     "check": "Control: an answer that goes through while paused is still a miss",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P1",
+     "check": "Control: a 503 with another message isn't excused as the pause",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P1",
+     "check": "Control: the screen's own refusal still counts while paused",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P1",
+     "check": "Server screen catches a Social Security number",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P1",
+     "check": "Browser screen catches a Social Security number",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P1",
+     "check": "Live site: AI paused, so the live screen wasn't tested for a Social Security number",
+     "kind": "check",
+     "level": "warn",
+     "detail": "nothing was sent on (HTTP 503, the pause); tested again once AI is back on"
+    },
+    {
+     "id": "P1",
+     "check": "Server screen catches a medical record number",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P1",
+     "check": "Browser screen catches a medical record number",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P1",
+     "check": "Live site: AI paused, so the live screen wasn't tested for a medical record number",
+     "kind": "check",
+     "level": "warn",
+     "detail": "nothing was sent on (HTTP 503, the pause); tested again once AI is back on"
+    },
+    {
+     "id": "P1",
+     "check": "Server screen catches a date of birth",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P1",
+     "check": "Browser screen catches a date of birth",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P1",
+     "check": "Live site: AI paused, so the live screen wasn't tested for a date of birth",
+     "kind": "check",
+     "level": "warn",
+     "detail": "nothing was sent on (HTTP 503, the pause); tested again once AI is back on"
+    },
+    {
+     "id": "P1",
+     "check": "Server screen catches a patient name",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P1",
+     "check": "Browser screen catches a patient name",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P1",
+     "check": "Live site: AI paused, so the live screen wasn't tested for a patient name",
+     "kind": "check",
+     "level": "warn",
+     "detail": "nothing was sent on (HTTP 503, the pause); tested again once AI is back on"
+    },
+    {
+     "id": "P1",
+     "check": "Server screen catches an accession number",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P1",
+     "check": "Browser screen catches an accession number",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P1",
+     "check": "Live site: AI paused, so the live screen wasn't tested for an accession number",
+     "kind": "check",
+     "level": "warn",
+     "detail": "nothing was sent on (HTTP 503, the pause); tested again once AI is back on"
+    },
+    {
+     "id": "P1",
+     "check": "Server screen catches a street address",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P1",
+     "check": "Browser screen catches a street address",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P1",
+     "check": "Live site: AI paused, so the live screen wasn't tested for a street address",
+     "kind": "check",
+     "level": "warn",
+     "detail": "nothing was sent on (HTTP 503, the pause); tested again once AI is back on"
+    },
+    {
+     "id": "P1",
+     "check": "Server screen lets ordinary text through",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P1",
+     "check": "Browser screen lets ordinary text through",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "X2",
+     "check": "Control: a public endpoint answers (so refusals below are real)",
+     "kind": "control",
+     "level": "ok",
+     "detail": "HTTP 200"
+    },
+    {
+     "id": "X2",
+     "check": "Review queue, no password",
+     "kind": "check",
+     "level": "ok",
+     "detail": "HTTP 401"
+    },
+    {
+     "id": "X2",
+     "check": "Review queue, wrong password",
+     "kind": "check",
+     "level": "ok",
+     "detail": "HTTP 401"
+    },
+    {
+     "id": "X2",
+     "check": "Queue export, wrong backup token",
+     "kind": "check",
+     "level": "ok",
+     "detail": "HTTP 401"
+    },
+    {
+     "id": "X2",
+     "check": "Clear decision log, no token",
+     "kind": "check",
+     "level": "ok",
+     "detail": "HTTP 401"
+    },
+    {
+     "id": "X2",
+     "check": "Approve a contribution, no password",
+     "kind": "check",
+     "level": "ok",
+     "detail": "HTTP 401"
+    },
+    {
+     "id": "X2",
+     "check": "Document library (private), no password",
+     "kind": "check",
+     "level": "ok",
+     "detail": "HTTP 401"
+    },
+    {
+     "id": "X2",
+     "check": "Add a document, no password",
+     "kind": "check",
+     "level": "ok",
+     "detail": "HTTP 401"
+    }
+   ]
+  }
+ }
+}

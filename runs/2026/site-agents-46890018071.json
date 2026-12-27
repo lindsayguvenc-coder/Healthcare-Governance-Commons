@@ -1,0 +1,276 @@
+{
+ "run": 46890018071,
+ "kind": "site-agents",
+ "made": "2026-12-02T13:21:36Z",
+ "branch": "main",
+ "commit": "6021a712cd675d4fe680f71ecdbd83bd9db1de28",
+ "parts": {
+  "site-agents.json": {
+   "agent": "Site QC agents",
+   "time": "2026-12-02T13:21:35.626Z",
+   "fake": false,
+   "skipped": [],
+   "results": [
+    {
+     "id": "C4",
+     "check": "Control: a planted missing key is named as missing",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C4",
+     "check": "Control: a planted expired key is named as expired",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C4",
+     "check": "Control: a planted broke key is named as broke",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C4",
+     "check": "Control: a planted spend-cap key is named as spend-cap",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C4",
+     "check": "Control: the planted misquoted citation (QC-C4-0001) is caught",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C4",
+     "check": "Possible source for a Needs-source claim: reg:threshold_review:required:2",
+     "kind": "check",
+     "level": "warn",
+     "detail": "read it, then label the claim: https://www.managedcarelegaldatabase.org/state-law/sb-63"
+    },
+    {
+     "id": "C4",
+     "check": "Possible source for a Needs-source claim: reg:override:required:3",
+     "kind": "check",
+     "level": "warn",
+     "detail": "read it, then label the claim: https://lawfilesext.leg.wa.gov/Biennium/2025-26/Htm/Bill%20Reports/House/5395-S2.E%20HBR%20APP%2026.htm"
+    },
+    {
+     "id": "C4",
+     "check": "Possible source for a Needs-source claim: reg:override:required:4",
+     "kind": "check",
+     "level": "warn",
+     "detail": "read it, then label the claim: https://iga.in.gov/pdf-documents/124/2026/house/bills/HB1271/HB1271.06.ENGS.pdf"
+    },
+    {
+     "id": "C4",
+     "check": "Source says something narrower: reg:override:required:5",
+     "kind": "check",
+     "level": "warn",
+     "detail": "Georgia's enrolled act (effective Jan 1, 2027) bars an AI tool from issuing an adverse determination until a natural person conducts a utilization review in which a clinical peer participates, and the AI may never override that peer. https://aegisfirma.com/en/compliance/georgia-ai-chatbot"
+    },
+    {
+     "id": "C4",
+     "check": "Possible source for a Needs-source claim: reg:override:required:6",
+     "kind": "check",
+     "level": "warn",
+     "detail": "read it, then label the claim: https://le.utah.gov/Session/2026/bills/enrolled/SB0319.pdf"
+    },
+    {
+     "id": "C4",
+     "check": "Possible source for a Needs-source claim: reg:validation:recommended:3",
+     "kind": "check",
+     "level": "warn",
+     "detail": "read it, then label the claim: https://aistandardshub.org/ai-standards/validation-framework-for-the-use-of-ai-within-healthcare-specification/"
+    },
+    {
+     "id": "C4",
+     "check": "Source says something narrower: reg:explainability:required:4",
+     "kind": "check",
+     "level": "warn",
+     "detail": "Rhode Island S2570, signed June 22, 2026, requires providers using AI to document visits to notify patients and review the AI-generated documentation for accuracy, and the bill text quoted there has no opt-out mechanism. https://hitdoc.substack.com/p/the-feed-june-25-2026"
+    },
+    {
+     "id": "C4",
+     "check": "Possible source for a Needs-source claim: reg:explainability:required:5",
+     "kind": "check",
+     "level": "warn",
+     "detail": "read it, then label the claim: https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1397&item=1&snum=132"
+    },
+    {
+     "id": "C4",
+     "check": "Couldn't check: reg:escalation:recommended:1",
+     "kind": "check",
+     "level": "warn",
+     "detail": "I ran out of search budget before reaching the NIST document."
+    },
+    {
+     "id": "C4",
+     "check": "Couldn't check: reg:escalation:required:0",
+     "kind": "check",
+     "level": "warn",
+     "detail": "I ran out of search budget before reaching the regulation text."
+    },
+    {
+     "id": "C4",
+     "check": "Couldn't check: reg:explainability:practiced:0",
+     "kind": "check",
+     "level": "warn",
+     "detail": "I ran out of search budget before reaching these papers."
+    },
+    {
+     "id": "C4",
+     "check": "Source says something narrower: reg:explainability:required:3",
+     "kind": "check",
+     "level": "warn",
+     "detail": "The HTI-5 final rule, published Oct 28, 2026 and effective Dec 28, 2026, removes the HTI-1 source-attribute requirements and the predictive-DSI risk-management requirements from the decision support criterion. https://www.skovos.ai/guides/hti-1-decision-support-interventions-transparency/"
+    },
+    {
+     "id": "C4",
+     "check": "Source says something narrower: reg:forming:required:0",
+     "kind": "check",
+     "level": "warn",
+     "detail": "California AB 3030 requires a disclaimer on generative-AI patient communications and does not require patient consent, and the Texas HB 149 sources I read likewise describe a disclosure duty with no consent requirement. https://agora.eto.tech/instrument/1552"
+    },
+    {
+     "id": "C4",
+     "check": "Couldn't check: reg:h1:required:0",
+     "kind": "check",
+     "level": "warn",
+     "detail": "I ran out of search budget before reaching the regulation text."
+    },
+    {
+     "id": "C4",
+     "check": "20 of 20 claims checked (pool of 103)",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Control: a planted missing key is named as missing",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Control: a planted expired key is named as expired",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Control: a planted broke key is named as broke",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Control: a planted spend-cap key is named as spend-cap",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Control: the planted cluster (QC-C7-0001) is proposed",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Control: the planted concept an existing node holds is not proposed as new",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Control: a planted library document counts toward a cluster (QC-C7-HELD)",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Couldn't check: Agentic AI authority (what an AI agent may do, under what conditions, and who is accountable): only one primary document found, the AMA 'A governance framework for agentic AI assuming clinical functions' (https://www.ama-assn.org/practice-management/digital-health/governance-framework-agentic-ai-assuming-clinical-functions). I read the AMA web page, not the PDF, and it is dated October 2026, before the scan window. Nothing else I found qualified as a second primary source, so no cluster. It may overlap the authority and stop nodes.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Couldn't check: The HSCC AI Cyber Governance Framework Implementation Guide (May 2026): I only saw the PDF's patient-engagement text. The agentic kill-switch and manual-fallback content reached me only through a trade-press summary, so I did not rely on it.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Couldn't check: CNIL and HAS joint guidance on AI in care (reported 2026-11-27): I saw it only in a newsletter. I could not find the original on cnil.fr or has-sante.fr.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Couldn't check: HTI-5: I located the Federal Register original (https://www.federalregister.gov/documents/2026/10/28/2026-21943/health-data-technology-and-interoperability-onc-deregulatory-actions-to-unleash-prosperity), but my read of the DSI model-card passages was limited to search excerpts. I found no sign that ONC plans to restore the model-card requirement.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Couldn't check: State disclosure and consent laws (Texas HB 149 / TRAIGA, Maine HB 2082): I saw them only through law-firm and trade summaries. I did not find the legislature bill pages, so I did not use them as evidence.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Couldn't check: Mello JAMA Perspective on notifying patients about AI use: I saw only an ASCO interview summary and did not find the JAMA article. Nargesi et al. 2026 (npj Digital Medicine, write-time provenance): I saw it only as a citation in a handbook and did not find the paper.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Couldn't check: FDA AI-enabled device lifecycle guidance: trackers say it is still a draft, but I did not read FDA's own page.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Couldn't check: Several publication dates above are estimates from the search index's reported age, not from the document's own date. These are the dates for the Lancet Digital Health comment, the AJOB paper, the JMIR AI paper, PMC13447542, PMC13629979, the Wiley paper, the FAIR-AI paper and the AI and Ethics paper. The journal and peer-review status of the PMC and ScienceDirect items and of the Comment is also unconfirmed. The Commons should verify before relying on them.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Couldn't check: CHAI playbook and HAIP decommissioning content is taken from the Commons library descriptions and the HAIP guiding-question page snippet. I did not re-read the full documents.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "4 cluster(s) to review (report attached; in on mode, a pull request)",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    }
+   ]
+  }
+ }
+}

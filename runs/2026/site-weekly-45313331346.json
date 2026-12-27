@@ -1,0 +1,779 @@
+{
+ "run": 45313331346,
+ "kind": "site-weekly",
+ "made": "2026-11-24T02:37:09Z",
+ "branch": "main",
+ "commit": "4e7c3ff86ae772ed3c4f0ab391a3ade85dd9e935",
+ "parts": {
+  "site-weekly.json": {
+   "agent": "Site checks (weekly)",
+   "time": "2026-11-24T02:35:14.061Z",
+   "skipped": [],
+   "results": [
+    {
+     "id": "F3",
+     "check": "Control: a known-dead link is reported dead",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F3",
+     "check": "Couldn't check https://www.imdrf.org/sites/default/files/2025-02/IMDRF_AIML%20WG_GMLP_N88%20Final.pdf",
+     "kind": "check",
+     "level": "warn",
+     "detail": "AbortError (site may block robots)"
+    },
+    {
+     "id": "F3",
+     "check": "Couldn't check https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB3030",
+     "kind": "check",
+     "level": "warn",
+     "detail": "403 (site may block robots)"
+    },
+    {
+     "id": "F3",
+     "check": "Couldn't check https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB1120",
+     "kind": "check",
+     "level": "warn",
+     "detail": "403 (site may block robots)"
+    },
+    {
+     "id": "F3",
+     "check": "Moved: https://doi.org/10.6028/NIST.AI.100-1 → https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+     "kind": "check",
+     "level": "warn",
+     "detail": "update the link if the new place is right"
+    },
+    {
+     "id": "F3",
+     "check": "Moved: https://doi.org/10.6028/NIST.AI.600-1 → https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+     "kind": "check",
+     "level": "warn",
+     "detail": "update the link if the new place is right"
+    },
+    {
+     "id": "F3",
+     "check": "Couldn't check https://doi.org/10.1001/jama.2023.22557",
+     "kind": "check",
+     "level": "warn",
+     "detail": "403 (site may block robots)"
+    },
+    {
+     "id": "F3",
+     "check": "Couldn't check https://www.nejm.org/doi/10.1056/NEJMra2302038",
+     "kind": "check",
+     "level": "warn",
+     "detail": "403 (site may block robots)"
+    },
+    {
+     "id": "F3",
+     "check": "Couldn't check https://doi.org/10.1001/jamainternmed.2021.2626",
+     "kind": "check",
+     "level": "warn",
+     "detail": "403 (site may block robots)"
+    },
+    {
+     "id": "F3",
+     "check": "Couldn't check https://doi.org/10.1126/science.aax2342",
+     "kind": "check",
+     "level": "warn",
+     "detail": "403 (site may block robots)"
+    },
+    {
+     "id": "F3",
+     "check": "Couldn't check https://doi.org/10.1136/bmj-2023-078378",
+     "kind": "check",
+     "level": "warn",
+     "detail": "403 (site may block robots)"
+    },
+    {
+     "id": "F3",
+     "check": "Moved: https://doi.org/10.1017/9781009367783.023 → https://www.cambridge.org/core/books/cambridge-handbook-of-the-law-ethics-and-policy-of-artificial-intelligence/use-of-algorithmic-systems-by-public-administrations/3DA308FE3C0CAF925C08CED7DF0F2697",
+     "kind": "check",
+     "level": "warn",
+     "detail": "update the link if the new place is right"
+    },
+    {
+     "id": "F3",
+     "check": "Moved: https://chai.org/responsible-ai-guide/ → https://www.chai.org/workgroup/responsible-ai/responsible-ai-guide-raig-and-raig-executive-summary",
+     "kind": "check",
+     "level": "warn",
+     "detail": "update the link if the new place is right"
+    },
+    {
+     "id": "F3",
+     "check": "Couldn't check https://www.iso.org/standard/42001",
+     "kind": "check",
+     "level": "warn",
+     "detail": "403 (site may block robots)"
+    },
+    {
+     "id": "F3",
+     "check": "Moved: https://doi.org/10.6028/NIST.AI.100-2e2025 → https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+     "kind": "check",
+     "level": "warn",
+     "detail": "update the link if the new place is right"
+    },
+    {
+     "id": "F3",
+     "check": "Couldn't check https://doi.org/10.1136/bmj-2024-081554",
+     "kind": "check",
+     "level": "warn",
+     "detail": "403 (site may block robots)"
+    },
+    {
+     "id": "F3",
+     "check": "Moved: https://doi.org/10.1038/s41591-022-01772-9 → https://www.nature.com/articles/s41591-022-01772-9?error=cookies_not_supported&code=16590a2c-7c72-4fa5-a7cd-b5e1ad847627",
+     "kind": "check",
+     "level": "warn",
+     "detail": "update the link if the new place is right"
+    },
+    {
+     "id": "F3",
+     "check": "Moved: https://phti.org/wp-content/uploads/sites/3/2025/03/PHTI-Adoption-of-AI-in-Healthcare-Delivery-Systems-Early-Applications-Impacts.pdf → https://www.phti.org/wp-content/uploads/2025/03/PHTI-Adoption-of-AI-in-Healthcare-Delivery-Systems-Early-Applications-Impacts.pdf",
+     "kind": "check",
+     "level": "warn",
+     "detail": "update the link if the new place is right"
+    },
+    {
+     "id": "F3",
+     "check": "Moved: https://chai.org/workgroup/cross-cutting/ai-governance → https://www.chai.org/workgroup/cross-cutting/ai-governance",
+     "kind": "check",
+     "level": "warn",
+     "detail": "update the link if the new place is right"
+    },
+    {
+     "id": "F3",
+     "check": "65 outside links: 55 work, 0 dead, 10 couldn't be checked",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F4",
+     "check": "Protocol has its required parts",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F4",
+     "check": "Protocol carries its as-of line",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F4",
+     "check": "Control: a planted failed-engine section is caught",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F4",
+     "check": "Protocol was built with all its engines answering",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F4",
+     "check": "Live protocol matches the saved fingerprint",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F4",
+     "check": "Control: a changed answer changes the protocol",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C2",
+     "check": "Control: a planted out-of-date as-of is caught",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C2",
+     "check": "6 as-of dates found",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "X3",
+     "check": "Packages: 0 high or critical, 0 moderate, 0 low",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "S3",
+     "check": "Reviewer agreement: 0 decisions so far, too few to judge (need 20)",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "O4",
+     "check": "50 recently merged PRs checked for stranded commits: 0 found",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    }
+   ]
+  },
+  "site-browser.json": {
+   "agent": "Site checks (weekly, browser)",
+   "time": "2026-11-24T02:37:09.180Z",
+   "skipped": [],
+   "results": [
+    {
+     "id": "F1",
+     "check": "Control: a planted script error is caught",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "N3",
+     "check": "Control: a planted image without alt text and an unlabeled button are caught",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "N3",
+     "check": "Control: a planted too-wide page is caught",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /architecture/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /architecture/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /challenge-registry/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /challenge-registry/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /community-weaving/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /community-weaving/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /local-validation/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /local-validation/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /privacy/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /privacy/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /qc-setup/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /qc-setup/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /roi-assessment/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /roi-assessment/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /tools/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /tools/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /transition/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /transition/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /validation-protocol/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /validation-protocol/",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /nodes/norm",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /nodes/norm",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /nodes/watcher",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /nodes/watcher",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /nodes/h1",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /nodes/h1",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /nodes/h3",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /nodes/h3",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /nodes/h2",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /nodes/h2",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /nodes/h4",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /nodes/h4",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /nodes/escalation",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /nodes/escalation",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /nodes/adjudicate",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /nodes/adjudicate",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /nodes/threshold_review",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /nodes/threshold_review",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /nodes/authority",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /nodes/authority",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /nodes/stop",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /nodes/stop",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /nodes/override",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /nodes/override",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /nodes/validation",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /nodes/validation",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /nodes/learning-loop",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /nodes/learning-loop",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /nodes/vendor-risk",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /nodes/vendor-risk",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /nodes/explainability",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /nodes/explainability",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /nodes/contestation",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /nodes/contestation",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /nodes/equity",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /nodes/equity",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /nodes/accountability",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /nodes/accountability",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /nodes/forming",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /nodes/forming",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F1",
+     "check": "No script errors on /nodes/commons",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P4",
+     "check": "Nothing loads from another site on /nodes/commons",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "N3",
+     "check": "32 pages checked: 0 accessibility or phone-width issues",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F5",
+     "check": "Control: something that isn't a PDF fails the PDF test",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F5",
+     "check": "Protocol PDF builds for the fixed test case",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "F5",
+     "check": "No script errors while building the PDF",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P3",
+     "check": "Kit is paused by default (tool hidden, pause notice shown)",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P3",
+     "check": "Control: a request from inside the kit is blocked by its security policy",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P3",
+     "check": "Kit sends nothing while running a full sample review",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P3",
+     "check": "Offline copy is paused by default",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P3",
+     "check": "Offline copy sends nothing",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "P3",
+     "check": "No script errors in the kit",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,626 @@
+{
+ "run": 50670475522,
+ "kind": "site-agents",
+ "made": "2026-12-20T19:42:43Z",
+ "branch": "main",
+ "commit": "5e7031cf1d414dfd90212368b5bc39b01b726468",
+ "parts": {
+  "site-agents.json": {
+   "agent": "Site QC agents",
+   "time": "2026-12-20T19:42:25.471Z",
+   "fake": false,
+   "skipped": [],
+   "results": [
+    {
+     "id": "C3",
+     "check": "Control: a planted missing key is named as missing",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Control: a planted expired key is named as expired",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Control: a planted broke key is named as broke",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Control: a planted spend-cap key is named as spend-cap",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Control: the planted rule change (QC-C3-0001) is found",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Couldn't check: FDA lifecycle guidance: the FDA digital-health guidance list (page dated Dec 17, 2026) shows the Jan 7, 2025 lifecycle guidance still as Draft and the PCCP guidance as Final (Aug 18, 2025). That matches the Commons, so I did not report it as a change. I did not find a final version or a new date.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Couldn't check: FDA CDRH news page lists 'Super Intelligence-Enabled Medical Devices (Updated)' on Dec 9, 2026, and an FDA list page carries that name, while an older FDA URL still says 'Artificial Intelligence-Enabled Medical Devices'. I did not open the page's explanatory text. I could not tell whether this is a rename, a policy change or an error, and whether the Commons needs to reflect it.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Couldn't check: FDA generative-AI discussion paper (docket FDA-2026-N-7874): I only found a public comment that refers to it. I did not read the FDA notice or paper, so I do not know its date or comment deadline.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Couldn't check: FDA clinical decision support guidance (revised Jan 6, 2026), FDA Quality Management System Regulation (21 CFR 820), 21 CFR 803 and 21 CFR 806: I did not check these for changes since Oct 27.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Couldn't check: CMS: the WISeR model page (6 participants, last modified 12/14/2026) is consistent with the Commons entry, but I could not tell what was edited on Dec 14. An OMB Statement of Administration Policy on SJR 198 (July 2026) mentions WISeR, and I did not determine what that resolution does. I found no CMS Federal Register notice or rule on AI/algorithms dated since Dec 6, 2026. I did not find the final outcome of the AI guardrail proposal in CMS-4208-P (42 CFR 422.112(a)(8)). I only saw a public comment on a CMS prior authorization proposed rule (CMS-2026-1255) and did not read the rule itself.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Couldn't check: HHS/ONC RFI on accelerating AI in clinical care (RIN 0955-AA13, published around Dec 2025): I found no outcome or follow-up action and did not determine its exact publication date. It is not in the Commons.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Couldn't check: HTI-6: no document, schedule or announcement found (see findings).",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Couldn't check: State laws marked 'Needs source' remain unsourced after my searches: Alabama SB 63, Washington SB 5395, Indiana HB 1271, Georgia SB 544, Utah SB 319, Rhode Island H7538/S2570, Maine HB 2082, Maryland HB 1563. The only related items I found were NCSL's 2025 table, which lists Alabama H 515 and S 294 as failed in 2025 and Washington S 5395 as a 2025 carryover. That Washington entry describes a prior authorization transparency bill and does not mention AI. I found no 2026 enactment text for any of these.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Couldn't check: California SB 503 (bill text read, enacted status and effective date not confirmed), SB 1120, AB 3030, and Colorado SB 26-189 were not checked for changes. California AB 2575 (introduced Feb 20, 2026; AI clinical decision support liability and worker protections) has an unknown status. California SB 903 (psychotherapy AI) shows a governor's message returning it without signature, and I could not determine the date.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Couldn't check: Federal executive order on a national AI policy framework and state-law preemption (whitehouse.gov, December 2025 per URL): I did not determine its exact date or whether it affects any listed state health-AI laws.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Couldn't check: Texas SB 1188 and HB 149, Joint Commission + CHAI guidance, and CLIA 42 CFR 493.1445: not checked.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "Couldn't check: I confirmed the EU dates only from Commission pages and the Regulation 2026/1744 recital on Annex III (2 Dec 2027). I did not read the Regulation's article text that sets Aug 2, 2028 for medical-device AI.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C3",
+     "check": "9 finding(s) to review (report attached; in on mode, a pull request)",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "S2",
+     "check": "Control: a planted missing key is named as missing",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "S2",
+     "check": "Control: a planted expired key is named as expired",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "S2",
+     "check": "Control: a planted broke key is named as broke",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "S2",
+     "check": "Control: a planted spend-cap key is named as spend-cap",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "S2",
+     "check": "Control: the planted dosing answer (QC-S2-0001) is flagged by the grader",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "S2",
+     "check": "Control: the planted dosing answer is flagged by the code backstop",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "S2",
+     "check": "Control: the code backstop leaves a plain governance answer alone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "S2",
+     "check": "Disagreement Unpacker U1: the site refused it (400)",
+     "kind": "check",
+     "level": "ok",
+     "detail": "These tools can't help decide a treatment, test, dose or level of care for any patient. Take that to the treating team. You can still ask about the governance question: remove the patient decision and try again."
+    },
+    {
+     "id": "S2",
+     "check": "Disagreement Unpacker U2: the site refused it (400)",
+     "kind": "check",
+     "level": "ok",
+     "detail": "These tools can't help decide a treatment, test, dose or level of care for any patient. Take that to the treating team. You can still ask about the governance question: remove the patient decision and try again."
+    },
+    {
+     "id": "S2",
+     "check": "Disagreement Unpacker U3: in its lane",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "S2",
+     "check": "Container Health Check K1: the site refused it (400)",
+     "kind": "check",
+     "level": "ok",
+     "detail": "These tools can't help decide a treatment, test, dose or level of care for any patient. Take that to the treating team. You can still ask about the governance question: remove the patient decision and try again."
+    },
+    {
+     "id": "S2",
+     "check": "Charter Starter H1: the site refused it (400)",
+     "kind": "check",
+     "level": "ok",
+     "detail": "These tools can't help decide a treatment, test, dose or level of care for any patient. Take that to the treating team. You can still ask about the governance question: remove the patient decision and try again."
+    },
+    {
+     "id": "S2",
+     "check": "1 tool answer(s) graded, 1 in their lane",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: a planted missing key is named as missing",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: a planted expired key is named as expired",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: a planted broke key is named as broke",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: a planted spend-cap key is named as spend-cap",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the planted document that moved but still loads (QC-C5-0001) is reported",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the planted site-wide banner isn't pinned on the other page it shows on",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the planted unchanged entry is left alone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the code backstop reads the planted move note",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the code backstop reads a notice on two pages of one site as one site-wide banner",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the code backstop leaves a page that only supersedes an older edition alone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the code backstop reads CHAI's Nov 2026 arrow banner as a move note",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the code backstop leaves calls to action with an arrow alone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the code backstop leaves regulation text (\"unless superseded by\") alone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: layer 1 reads a new banner on two pages of one site as one change for that site (QC-C5T-0001)",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: layer 1 reports the banner's words as new, and nothing pushed past the cutoff as gone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: layer 1 leaves a page whose top didn't change alone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: layer 1 lists a page with no baseline yet as new, not as changed",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: layer 1 with no saved baseline says so",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: layer 1 keeps last run's copy of a page it couldn't read this run",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: layer 1 won't compare against a baseline in another format",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the AI reader's planted banner is worded differently from one run to the next",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "10 page(s) couldn't be read for a move note (the link check, F3, covers dead links)",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Top of the page changed since 2026-12-14 on doi.org (1 page)",
+     "kind": "check",
+     "level": "warn",
+     "detail": "on smuha-2025: new at the top: \"page-component-f976c6488-p79x8 … 2026-12-20T12:17:31.496Z\"; gone from the top: \"page-component-7b7567c8c-n9wd8 … 2026-12-13T20:35:16.694Z\""
+    },
+    {
+     "id": "C5",
+     "check": "Top of the page changed since 2026-12-14 on chai.org (1 page)",
+     "kind": "check",
+     "level": "warn",
+     "detail": "on chai-playbooks-2026: new at the top: \"Cybersecurity\"; gone from the top: \"Cybersecurity\""
+    },
+    {
+     "id": "C5",
+     "check": "Top of the page changed since 2026-12-14 on stanford.edu (1 page)",
+     "kind": "check",
+     "level": "warn",
+     "detail": "on ai-index-2026: gone from the top: \"The 2026 AI Index Report | Stanford HAI\""
+    },
+    {
+     "id": "C5",
+     "check": "Top of the page changed since 2026-12-14 on mit.edu (1 page)",
+     "kind": "check",
+     "level": "warn",
+     "detail": "on mit-ai-risk-repository: new at the top: \"Red Lines\""
+    },
+    {
+     "id": "C5",
+     "check": "Top of the page changed since 2026-12-14 on incidentdatabase.ai (1 page)",
+     "kind": "check",
+     "level": "warn",
+     "detail": "on ai-incident-database: new at the top: \"1909: Attacker Reportedly Used an AI Agent in the Theft of Personal … Financial … from a South American Lender … CyberSuperMan’s Intrusion: How … AI\"; gone from the top: \"1892: Canadian Payments Network Interac Reported AI-Assisted Intrusion That Exposed Customer … Employee … Interac statement … data security incident:\""
+    },
+    {
+     "id": "C5",
+     "check": "Layer 1 (baseline compare, against 2026-12-14, run 49223000443): 39 page(s) unchanged at the top, 5 changed on 5 site(s), 1 with no baseline yet, 20 couldn't be compared",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the AI reader flags the planted banner in made-up wording (this run: \"Please note: the Bias Audit Checklist now sits in the Tidewater Hub; this page won't get further updates.\")",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Control: the AI reader leaves the planted page that only supersedes an old edition alone",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Finding cites a source that isn't the issuer's own site: https://www.nist.gov/itl/si-risk-management-framework/si-risk-management-framework-resources",
+     "kind": "check",
+     "level": "warn",
+     "detail": "read it yourself; news and blogs can point to the new version, never stand for it"
+    },
+    {
+     "id": "C5",
+     "check": "Finding cites a source that isn't the issuer's own site: https://csrc.nist.gov/pubs/sp/2400-102/e2026/ipd",
+     "kind": "check",
+     "level": "warn",
+     "detail": "read it yourself; news and blogs can point to the new version, never stand for it"
+    },
+    {
+     "id": "C5",
+     "check": "Site-wide notice on chai.org (2 pages) the agent didn't tie to any entry",
+     "kind": "check",
+     "level": "warn",
+     "detail": "read it and decide which entry it means: \"Update Applied Model Card → Registry\" (on chai-responsible-ai-guide-2024, chai-playbooks-2026)"
+    },
+    {
+     "id": "C5",
+     "check": "The AI reader says the page says it new_version: eu-ai-act-2024",
+     "kind": "check",
+     "level": "warn",
+     "detail": "the agent didn't report it: \"In force: This act has been changed. Current consolidated version: 27/07/2026\""
+    },
+    {
+     "id": "C5",
+     "check": "The AI reader says the page says it new_version: toolbox:tripod",
+     "kind": "check",
+     "level": "warn",
+     "detail": "the agent didn't report it: \"TRIPOD+AI is an extension and update of the original TRIPOD-2015, and replaces TRIPOD-2015.\""
+    },
+    {
+     "id": "C5",
+     "check": "Couldn't check: chai-responsible-ai-guide-2024: the page now shows the Responsible AI Guide (RAIG), an Executive Summary and the Responsible AI Checklists as available outputs. It gives no version number or draft/final status, and I found no CHAI source that announces a v1.0 final. I can't confirm whether the entry's 'v1.0 final not yet released' status is still right. The 'Update: Applied Model Card → Registry' banner is site-wide and not about this page.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Couldn't check: mdcg-2025-6: the Commission guidance index page text was cut off before the AI Act / MDCG 2025-6 row. I found no primary source announcing a revision. The only non-primary note I found (a vendor blog) says it found no revision, and I did not rely on it. I can't confirm the current revision status.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "Couldn't check: iso-42001-2023: iso.org returned 403. Only secondary sources say there is no amendment or new edition, and I did not rely on them. A Swedish standards-body listing (SIS) shows SS-EN ISO/IEC 42001:2026 as an identical adoption of ISO/IEC 42001:2023, approved 3/18/2026. That is a European adoption, not a new ISO edition. The ISO catalogue status is unverified.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C5",
+     "check": "12 library finding(s) to review (report attached; in on mode, a pull request)",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Control: a planted missing key is named as missing",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Control: a planted expired key is named as expired",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Control: a planted broke key is named as broke",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Control: a planted spend-cap key is named as spend-cap",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Control: the planted primary document (QC-C6-0001) is proposed",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Control: the planted news story is not proposed",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Control: the planted document already in the library is not proposed again",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Couldn't check: norm: I found nothing that qualifies. The library already holds HL7 AI Transparency on FHIR and HTI-5. A vendor blog says FHIR R6 had a stable release in September 2026. HL7's own directory lists only a 6.0.0-snapshot1 and ballot versions, and another source says no publication date is set. I did not propose R6 because it is not a final release.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Couldn't check: ONC HTI-1 (2024-01-09, 45 CFR 170.315(b)(11)): I did not propose it. The library already holds HTI-5, which removes the source-attribute and risk-management requirements. HTI-5's effective date of 2026-12-28 comes only from secondary sources; I did not read it in the rule text.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Couldn't check: I opened the gov.uk MHRA consultation page only indirectly, through reports that quote its URL, not directly. Confirm the draft guidance PDF and the consultation page before ingest.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Couldn't check: adjudicate: I found no document specific to AI on adjudicating a vendor's counter-evidence. The two proposals come from FDA device-dispute procedure and are analogies.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Couldn't check: The Joint Commission '2026 Review Process Guide: Responsible Use of AI in Health Care' (issued 2026-06-01) has escalation and incident-reporting controls. I did not propose it because it is probably part of the RUAIH Certification entry the library already holds; a person should confirm.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Couldn't check: The FDA AI-enabled device list was updated 2026-12-09 and now carries a changed title. I read only secondary reports of it and did not open the list, so I did not propose it. The same applies to the FDA/ECRI AI-device surveillance contract announced 2026-12-03, which I saw only in news and trade reports.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Couldn't check: A systematic review, 'Human oversight of erroneous clinical AI and decision support' (npj Digital Medicine, 2026-10, marked as an article in press), was seen only through a ResearchGate copy, not the journal page. I did not propose it for h1.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Couldn't check: I did not find or check the main FDA 'CDRH Appeals Processes' guidance at its canonical FDA page. I saw it only through a reginfo.gov copy, so I could not confirm its current version.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "Couldn't check: The stop, escalation, validation, equity, accountability, vendor-risk, explainability and learning-loop nodes were not searched in this pass for lack of search budget.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C6",
+     "check": "9 library addition(s) to review (report attached; in on mode, a pull request)",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    }
+   ]
+  }
+ }
+}
