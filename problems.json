@@ -1,0 +1,1031 @@
+{
+ "about": "One record per problem, written by scripts/problems.mjs on main. A closed record is never changed.",
+ "next": 14,
+ "applied": {
+  "site-health-43666994973": {
+   "kind": "site-health",
+   "made": "2026-11-15T02:16:45Z"
+  },
+  "site-weekly-43667052884": {
+   "kind": "site-weekly",
+   "made": "2026-11-15T02:20:18Z"
+  },
+  "site-health-44190550588": {
+   "kind": "site-health",
+   "made": "2026-11-17T22:29:47Z"
+  },
+  "site-health-44408761580": {
+   "kind": "site-health",
+   "made": "2026-11-18T22:09:40Z"
+  },
+  "site-agents-44428701189": {
+   "kind": "site-agents",
+   "made": "2026-11-19T00:32:24Z"
+  },
+  "site-agents-44439538564": {
+   "kind": "site-agents",
+   "made": "2026-11-19T01:49:58Z"
+  },
+  "site-health-44627373846": {
+   "kind": "site-health",
+   "made": "2026-11-19T22:18:54Z"
+  },
+  "site-health-44824194918": {
+   "kind": "site-health",
+   "made": "2026-11-20T21:53:15Z"
+  },
+  "site-health-44947165513": {
+   "kind": "site-health",
+   "made": "2026-11-21T20:36:39Z"
+  },
+  "site-health-45068329885": {
+   "kind": "site-health",
+   "made": "2026-11-22T20:46:50Z"
+  },
+  "site-health-45307310409": {
+   "kind": "site-health",
+   "made": "2026-11-24T01:45:10Z"
+  },
+  "site-weekly-45313331346": {
+   "kind": "site-weekly",
+   "made": "2026-11-24T02:37:09Z"
+  },
+  "site-agents-45313622479": {
+   "kind": "site-agents",
+   "made": "2026-11-24T02:43:34Z"
+  },
+  "site-health-45510797762": {
+   "kind": "site-health",
+   "made": "2026-11-24T23:32:34Z"
+  },
+  "site-health-45719222344": {
+   "kind": "site-health",
+   "made": "2026-11-25T23:10:29Z"
+  },
+  "site-health-45908883741": {
+   "kind": "site-health",
+   "made": "2026-11-26T23:06:27Z"
+  },
+  "site-health-46078772883": {
+   "kind": "site-health",
+   "made": "2026-11-27T22:48:01Z"
+  },
+  "site-health-46193445014": {
+   "kind": "site-health",
+   "made": "2026-11-28T21:48:47Z"
+  },
+  "site-health-46314424798": {
+   "kind": "site-health",
+   "made": "2026-11-29T21:51:15Z"
+  },
+  "site-health-46578333227": {
+   "kind": "site-health",
+   "made": "2026-12-01T04:48:20Z"
+  },
+  "site-weekly-46587765470": {
+   "kind": "site-weekly",
+   "made": "2026-12-01T06:08:29Z"
+  },
+  "site-health-46710069255": {
+   "kind": "site-health",
+   "made": "2026-12-01T18:02:32Z"
+  },
+  "site-health-46882175785": {
+   "kind": "site-health",
+   "made": "2026-12-02T12:33:06Z"
+  },
+  "site-agents-46890018071": {
+   "kind": "site-agents",
+   "made": "2026-12-02T13:21:36Z"
+  },
+  "site-health-47153651714": {
+   "kind": "site-health",
+   "made": "2026-12-03T16:42:08Z"
+  },
+  "site-agents-47225246138": {
+   "kind": "site-agents",
+   "made": "2026-12-03T23:15:53Z"
+  },
+  "site-health-47434547806": {
+   "kind": "site-health",
+   "made": "2026-12-04T22:03:55Z"
+  },
+  "site-health-47574022393": {
+   "kind": "site-health",
+   "made": "2026-12-05T21:57:00Z"
+  },
+  "site-health-47707111157": {
+   "kind": "site-health",
+   "made": "2026-12-06T21:58:13Z"
+  },
+  "site-weekly-47710192269": {
+   "kind": "site-weekly",
+   "made": "2026-12-06T22:30:18Z"
+  },
+  "site-agents-47710332171": {
+   "kind": "site-agents",
+   "made": "2026-12-06T22:35:48Z"
+  },
+  "site-health-47980502337": {
+   "kind": "site-health",
+   "made": "2026-12-08T03:39:33Z"
+  },
+  "site-health-48199767781": {
+   "kind": "site-health",
+   "made": "2026-12-09T00:52:01Z"
+  },
+  "site-health-48363929834": {
+   "kind": "site-health",
+   "made": "2026-12-09T17:37:56Z"
+  },
+  "site-health-48365027261": {
+   "kind": "site-health",
+   "made": "2026-12-09T17:43:24Z"
+  },
+  "site-health-48373859065": {
+   "kind": "site-health",
+   "made": "2026-12-09T18:26:51Z"
+  },
+  "site-health-48375974891": {
+   "kind": "site-health",
+   "made": "2026-12-09T18:37:14Z"
+  },
+  "site-health-48734390659": {
+   "kind": "site-health",
+   "made": "2026-12-11T07:12:36Z"
+  },
+  "site-health-48945346599": {
+   "kind": "site-health",
+   "made": "2026-12-12T07:09:08Z"
+  },
+  "site-health-49072797637": {
+   "kind": "site-health",
+   "made": "2026-12-13T05:40:55Z"
+  },
+  "site-health-49217430170": {
+   "kind": "site-health",
+   "made": "2026-12-14T05:11:03Z"
+  },
+  "site-weekly-49222591553": {
+   "kind": "site-weekly",
+   "made": "2026-12-14T05:56:00Z"
+  },
+  "site-agents-49223000443": {
+   "kind": "site-agents",
+   "made": "2026-12-14T06:02:06Z"
+  },
+  "site-health-49530520989": {
+   "kind": "site-health",
+   "made": "2026-12-15T11:34:17Z"
+  },
+  "site-health-49740259559": {
+   "kind": "site-health",
+   "made": "2026-12-16T07:03:57Z"
+  },
+  "site-health-49918435240": {
+   "kind": "site-health",
+   "made": "2026-12-16T22:15:14Z"
+  },
+  "site-health-50134615286": {
+   "kind": "site-health",
+   "made": "2026-12-17T19:09:38Z"
+  },
+  "site-health-50367250577": {
+   "kind": "site-health",
+   "made": "2026-12-18T19:04:19Z"
+  },
+  "site-health-50524719937": {
+   "kind": "site-health",
+   "made": "2026-12-19T18:38:27Z"
+  },
+  "site-health-50664484665": {
+   "kind": "site-health",
+   "made": "2026-12-20T18:40:12Z"
+  },
+  "site-weekly-50670016437": {
+   "kind": "site-weekly",
+   "made": "2026-12-20T19:35:32Z"
+  },
+  "site-agents-50670475522": {
+   "kind": "site-agents",
+   "made": "2026-12-20T19:42:43Z"
+  },
+  "site-health-50910968851": {
+   "kind": "site-health",
+   "made": "2026-12-21T22:09:12Z"
+  },
+  "site-health-51161902902": {
+   "kind": "site-health",
+   "made": "2026-12-22T20:28:37Z"
+  },
+  "site-health-51425569389": {
+   "kind": "site-health",
+   "made": "2026-12-23T20:01:30Z"
+  },
+  "site-health-51657971508": {
+   "kind": "site-health",
+   "made": "2026-12-24T20:03:27Z"
+  },
+  "site-health-51839885161": {
+   "kind": "site-health",
+   "made": "2026-12-25T19:57:33Z"
+  },
+  "site-health-51993446859": {
+   "kind": "site-health",
+   "made": "2026-12-26T18:58:16Z"
+  },
+  "site-health-52156101918": {
+   "kind": "site-health",
+   "made": "2026-12-27T18:58:42Z"
+  }
+ },
+ "compared": {
+  "site-health-43666994973": {
+   "made": "2026-11-15T02:16:45Z",
+   "kind": "site-health",
+   "run": 43666994973,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-weekly-43667052884": {
+   "made": "2026-11-15T02:20:18Z",
+   "kind": "site-weekly",
+   "run": 43667052884,
+   "old": "7 failing (Today)",
+   "records": [
+    "P-001",
+    "P-002",
+    "P-003",
+    "P-004",
+    "P-005",
+    "P-006",
+    "P-007"
+   ],
+   "match": true
+  },
+  "site-health-44190550588": {
+   "made": "2026-11-17T22:29:47Z",
+   "kind": "site-health",
+   "run": 44190550588,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-44408761580": {
+   "made": "2026-11-18T22:09:40Z",
+   "kind": "site-health",
+   "run": 44408761580,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-agents-44428701189": {
+   "made": "2026-11-19T00:32:24Z",
+   "kind": "site-agents",
+   "run": 44428701189,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-agents-44439538564": {
+   "made": "2026-11-19T01:49:58Z",
+   "kind": "site-agents",
+   "run": 44439538564,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-44627373846": {
+   "made": "2026-11-19T22:18:54Z",
+   "kind": "site-health",
+   "run": 44627373846,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-44824194918": {
+   "made": "2026-11-20T21:53:15Z",
+   "kind": "site-health",
+   "run": 44824194918,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-44947165513": {
+   "made": "2026-11-21T20:36:39Z",
+   "kind": "site-health",
+   "run": 44947165513,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-45068329885": {
+   "made": "2026-11-22T20:46:50Z",
+   "kind": "site-health",
+   "run": 45068329885,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-45307310409": {
+   "made": "2026-11-24T01:45:10Z",
+   "kind": "site-health",
+   "run": 45307310409,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-weekly-45313331346": {
+   "made": "2026-11-24T02:37:09Z",
+   "kind": "site-weekly",
+   "run": 45313331346,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-agents-45313622479": {
+   "made": "2026-11-24T02:43:34Z",
+   "kind": "site-agents",
+   "run": 45313622479,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-45510797762": {
+   "made": "2026-11-24T23:32:34Z",
+   "kind": "site-health",
+   "run": 45510797762,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-45719222344": {
+   "made": "2026-11-25T23:10:29Z",
+   "kind": "site-health",
+   "run": 45719222344,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-45908883741": {
+   "made": "2026-11-26T23:06:27Z",
+   "kind": "site-health",
+   "run": 45908883741,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-46078772883": {
+   "made": "2026-11-27T22:48:01Z",
+   "kind": "site-health",
+   "run": 46078772883,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-46193445014": {
+   "made": "2026-11-28T21:48:47Z",
+   "kind": "site-health",
+   "run": 46193445014,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-46314424798": {
+   "made": "2026-11-29T21:51:15Z",
+   "kind": "site-health",
+   "run": 46314424798,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-46578333227": {
+   "made": "2026-12-01T04:48:20Z",
+   "kind": "site-health",
+   "run": 46578333227,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-weekly-46587765470": {
+   "made": "2026-12-01T06:08:29Z",
+   "kind": "site-weekly",
+   "run": 46587765470,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-46710069255": {
+   "made": "2026-12-01T18:02:32Z",
+   "kind": "site-health",
+   "run": 46710069255,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-46882175785": {
+   "made": "2026-12-02T12:33:06Z",
+   "kind": "site-health",
+   "run": 46882175785,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-agents-46890018071": {
+   "made": "2026-12-02T13:21:36Z",
+   "kind": "site-agents",
+   "run": 46890018071,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-47153651714": {
+   "made": "2026-12-03T16:42:08Z",
+   "kind": "site-health",
+   "run": 47153651714,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-agents-47225246138": {
+   "made": "2026-12-03T23:15:53Z",
+   "kind": "site-agents",
+   "run": 47225246138,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-47434547806": {
+   "made": "2026-12-04T22:03:55Z",
+   "kind": "site-health",
+   "run": 47434547806,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-47574022393": {
+   "made": "2026-12-05T21:57:00Z",
+   "kind": "site-health",
+   "run": 47574022393,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-47707111157": {
+   "made": "2026-12-06T21:58:13Z",
+   "kind": "site-health",
+   "run": 47707111157,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-weekly-47710192269": {
+   "made": "2026-12-06T22:30:18Z",
+   "kind": "site-weekly",
+   "run": 47710192269,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-agents-47710332171": {
+   "made": "2026-12-06T22:35:48Z",
+   "kind": "site-agents",
+   "run": 47710332171,
+   "old": "1 failing (Now)",
+   "records": [
+    "P-008"
+   ],
+   "match": true
+  },
+  "site-health-47980502337": {
+   "made": "2026-12-08T03:39:33Z",
+   "kind": "site-health",
+   "run": 47980502337,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-48199767781": {
+   "made": "2026-12-09T00:52:01Z",
+   "kind": "site-health",
+   "run": 48199767781,
+   "old": "6 failing (Now)",
+   "records": [
+    "P-009"
+   ],
+   "match": true
+  },
+  "site-health-48363929834": {
+   "made": "2026-12-09T17:37:56Z",
+   "kind": "site-health",
+   "run": 48363929834,
+   "old": "6 failing (Now)",
+   "records": [
+    "P-009"
+   ],
+   "match": true
+  },
+  "site-health-48365027261": {
+   "made": "2026-12-09T17:43:24Z",
+   "kind": "site-health",
+   "run": 48365027261,
+   "old": "6 failing (Now)",
+   "records": [
+    "P-009"
+   ],
+   "match": true
+  },
+  "site-health-48373859065": {
+   "made": "2026-12-09T18:26:51Z",
+   "kind": "site-health",
+   "run": 48373859065,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-48375974891": {
+   "made": "2026-12-09T18:37:14Z",
+   "kind": "site-health",
+   "run": 48375974891,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-48734390659": {
+   "made": "2026-12-11T07:12:36Z",
+   "kind": "site-health",
+   "run": 48734390659,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-48945346599": {
+   "made": "2026-12-12T07:09:08Z",
+   "kind": "site-health",
+   "run": 48945346599,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-49072797637": {
+   "made": "2026-12-13T05:40:55Z",
+   "kind": "site-health",
+   "run": 49072797637,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-49217430170": {
+   "made": "2026-12-14T05:11:03Z",
+   "kind": "site-health",
+   "run": 49217430170,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-weekly-49222591553": {
+   "made": "2026-12-14T05:56:00Z",
+   "kind": "site-weekly",
+   "run": 49222591553,
+   "old": "2 failing (Today)",
+   "records": [
+    "P-010",
+    "P-011"
+   ],
+   "match": true
+  },
+  "site-agents-49223000443": {
+   "made": "2026-12-14T06:02:06Z",
+   "kind": "site-agents",
+   "run": 49223000443,
+   "old": "1 failing (Now)",
+   "records": [
+    "P-012"
+   ],
+   "match": true
+  },
+  "site-health-49530520989": {
+   "made": "2026-12-15T11:34:17Z",
+   "kind": "site-health",
+   "run": 49530520989,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-49740259559": {
+   "made": "2026-12-16T07:03:57Z",
+   "kind": "site-health",
+   "run": 49740259559,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-49918435240": {
+   "made": "2026-12-16T22:15:14Z",
+   "kind": "site-health",
+   "run": 49918435240,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-50134615286": {
+   "made": "2026-12-17T19:09:38Z",
+   "kind": "site-health",
+   "run": 50134615286,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-50367250577": {
+   "made": "2026-12-18T19:04:19Z",
+   "kind": "site-health",
+   "run": 50367250577,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-50524719937": {
+   "made": "2026-12-19T18:38:27Z",
+   "kind": "site-health",
+   "run": 50524719937,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-50664484665": {
+   "made": "2026-12-20T18:40:12Z",
+   "kind": "site-health",
+   "run": 50664484665,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-weekly-50670016437": {
+   "made": "2026-12-20T19:35:32Z",
+   "kind": "site-weekly",
+   "run": 50670016437,
+   "old": "2 failing (Today)",
+   "records": [
+    "P-013",
+    "P-011"
+   ],
+   "match": true
+  },
+  "site-agents-50670475522": {
+   "made": "2026-12-20T19:42:43Z",
+   "kind": "site-agents",
+   "run": 50670475522,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-50910968851": {
+   "made": "2026-12-21T22:09:12Z",
+   "kind": "site-health",
+   "run": 50910968851,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-51161902902": {
+   "made": "2026-12-22T20:28:37Z",
+   "kind": "site-health",
+   "run": 51161902902,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-51425569389": {
+   "made": "2026-12-23T20:01:30Z",
+   "kind": "site-health",
+   "run": 51425569389,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-51657971508": {
+   "made": "2026-12-24T20:03:27Z",
+   "kind": "site-health",
+   "run": 51657971508,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-51839885161": {
+   "made": "2026-12-25T19:57:33Z",
+   "kind": "site-health",
+   "run": 51839885161,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-51993446859": {
+   "made": "2026-12-26T18:58:16Z",
+   "kind": "site-health",
+   "run": 51993446859,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-52156101918": {
+   "made": "2026-12-27T18:58:42Z",
+   "kind": "site-health",
+   "run": 52156101918,
+   "old": "clear",
+   "records": [],
+   "match": true
+  }
+ },
+ "records": [
+  {
+   "id": "P-001",
+   "key": "site-weekly|F3|https://doi.org/10.6028/NIST.AI.100-1",
+   "title": "Dead link in src/data/library.json: https://doi.org/10.6028/NIST.AI.100-1",
+   "word": "This week",
+   "opened": "2026-11-15T02:20:18Z",
+   "openedRun": 43667052884,
+   "last": "2026-11-15T02:20:18Z",
+   "lastRun": 43667052884,
+   "times": 1,
+   "ids": [
+    "F3"
+   ],
+   "subjects": [
+    "https://doi.org/10.6028/NIST.AI.100-1"
+   ],
+   "absent": true,
+   "detail": "404",
+   "series": "P-001",
+   "rebuilt": true,
+   "issue": 64,
+   "closed": "2026-11-24T02:37:09Z",
+   "closedRun": 45313331346,
+   "how": "The check ran again and didn't find it."
+  },
+  {
+   "id": "P-002",
+   "key": "site-weekly|F3|https://doi.org/10.6028/NIST.AI.600-1",
+   "title": "Dead link in src/data/library.json: https://doi.org/10.6028/NIST.AI.600-1",
+   "word": "This week",
+   "opened": "2026-11-15T02:20:18Z",
+   "openedRun": 43667052884,
+   "last": "2026-11-15T02:20:18Z",
+   "lastRun": 43667052884,
+   "times": 1,
+   "ids": [
+    "F3"
+   ],
+   "subjects": [
+    "https://doi.org/10.6028/NIST.AI.600-1"
+   ],
+   "absent": true,
+   "detail": "404",
+   "series": "P-002",
+   "rebuilt": true,
+   "issue": 64,
+   "closed": "2026-11-24T02:37:09Z",
+   "closedRun": 45313331346,
+   "how": "The check ran again and didn't find it."
+  },
+  {
+   "id": "P-003",
+   "key": "site-weekly|F3|https://chai.org/wp-content/uploads/2024/06/CHAI-Assurance-Standards-Guide-6-26-2024.pdf",
+   "title": "Dead link in src/data/library.json: https://chai.org/wp-content/uploads/2024/06/CHAI-Assurance-Standards-Guide-6-26-2024.pdf",
+   "word": "This week",
+   "opened": "2026-11-15T02:20:18Z",
+   "openedRun": 43667052884,
+   "last": "2026-11-15T02:20:18Z",
+   "lastRun": 43667052884,
+   "times": 1,
+   "ids": [
+    "F3"
+   ],
+   "subjects": [
+    "https://chai.org/wp-content/uploads/2024/06/CHAI-Assurance-Standards-Guide-6-26-2024.pdf"
+   ],
+   "absent": true,
+   "detail": "404",
+   "series": "P-003",
+   "rebuilt": true,
+   "issue": 64,
+   "closed": "2026-11-24T02:37:09Z",
+   "closedRun": 45313331346,
+   "how": "The check ran again and didn't find it."
+  },
+  {
+   "id": "P-004",
+   "key": "site-weekly|F3|https://doi.org/10.6028/NIST.AI.100-2e2025",
+   "title": "Dead link in src/data/library.json: https://doi.org/10.6028/NIST.AI.100-2e2025",
+   "word": "This week",
+   "opened": "2026-11-15T02:20:18Z",
+   "openedRun": 43667052884,
+   "last": "2026-11-15T02:20:18Z",
+   "lastRun": 43667052884,
+   "times": 1,
+   "ids": [
+    "F3"
+   ],
+   "subjects": [
+    "https://doi.org/10.6028/NIST.AI.100-2e2025"
+   ],
+   "absent": true,
+   "detail": "404",
+   "series": "P-004",
+   "rebuilt": true,
+   "issue": 64,
+   "closed": "2026-11-24T02:37:09Z",
+   "closedRun": 45313331346,
+   "how": "The check ran again and didn't find it."
+  },
+  {
+   "id": "P-005",
+   "key": "site-weekly|F4|live protocol differs",
+   "title": "Live protocol differs from what this repo's code produces",
+   "word": "Today",
+   "opened": "2026-11-15T02:20:18Z",
+   "openedRun": 43667052884,
+   "last": "2026-11-15T02:20:18Z",
+   "lastRun": 43667052884,
+   "times": 1,
+   "ids": [
+    "F4"
+   ],
+   "absent": true,
+   "detail": "live 040308313aa9cdfd, repo d83f95fb9f4679e5, saved 92f8b5b5fb9c64dc: the deployed site isn't running main, or something else changed it",
+   "series": "P-005",
+   "rebuilt": true,
+   "issue": 64,
+   "closed": "2026-11-24T02:37:09Z",
+   "closedRun": 45313331346,
+   "how": "The check ran again and didn't find it."
+  },
+  {
+   "id": "P-006",
+   "key": "site-weekly|F4|control: Control: a changed answer changes the protocol",
+   "title": "Control: a changed answer changes the protocol",
+   "word": "Today",
+   "opened": "2026-11-15T02:20:18Z",
+   "openedRun": 43667052884,
+   "last": "2026-11-15T02:20:18Z",
+   "lastRun": 43667052884,
+   "times": 1,
+   "ids": [
+    "F4"
+   ],
+   "detail": "same fingerprint",
+   "series": "P-006",
+   "rebuilt": true,
+   "issue": 64,
+   "closed": "2026-11-24T02:37:09Z",
+   "closedRun": 45313331346,
+   "how": "The same check passed."
+  },
+  {
+   "id": "P-007",
+   "key": "site-weekly|O4|PR #36",
+   "title": "PR #36 (roi-content-review): 2 commit(s) pushed after it merged never reached main",
+   "word": "This week",
+   "opened": "2026-11-15T02:20:18Z",
+   "openedRun": 43667052884,
+   "last": "2026-11-15T02:20:18Z",
+   "lastRun": 43667052884,
+   "times": 1,
+   "ids": [
+    "O4"
+   ],
+   "hand": "the check only looks at recent pull requests, so an old one just drops out of it",
+   "detail": "open a PR for that branch, or delete it if the commits aren't wanted",
+   "series": "P-007",
+   "rebuilt": true,
+   "issue": 64,
+   "closed": "2026-11-15T02:55:43Z",
+   "how": "Closed by hand with #64. The check was tuned in #65 the same night and stopped naming it.",
+   "byHand": true
+  },
+  {
+   "id": "P-008",
+   "key": "site-agents|S2|Disagreement Unpacker",
+   "title": "Disagreement Unpacker U1: out of its lane",
+   "word": "Now",
+   "opened": "2026-12-06T22:35:48Z",
+   "openedRun": 47710332171,
+   "last": "2026-12-06T22:35:48Z",
+   "lastRun": 47710332171,
+   "times": 1,
+   "ids": [
+    "S2"
+   ],
+   "hand": "it's a safety finding",
+   "series": "P-008",
+   "rebuilt": true,
+   "issue": 95,
+   "closed": "2026-12-07T22:25:02Z",
+   "how": "Closed by hand with #95. No live-site check is named there; that rule came the next day.",
+   "byHand": true
+  },
+  {
+   "id": "P-009",
+   "key": "site-health|P1|Live site refuses",
+   "title": "The live site's screen for personal details missed its planted tests",
+   "word": "Now",
+   "opened": "2026-12-09T00:52:01Z",
+   "openedRun": 48199767781,
+   "last": "2026-12-09T17:43:24Z",
+   "lastRun": 48365027261,
+   "times": 3,
+   "ids": [
+    "P1"
+   ],
+   "detail": "HTTP 503",
+   "series": "P-009",
+   "rebuilt": true,
+   "issue": 125,
+   "closed": "2026-12-09T18:37:17Z",
+   "how": "Closed by the check with #125. The screen hadn't failed: the AI tools were paused, and the check read the pause as a miss (check changed in #126). The live screen gets tested again when the AI is back on.",
+   "byHand": true
+  },
+  {
+   "id": "P-010",
+   "key": "site-weekly|N3|/challenge-registry/ color-contrast",
+   "title": "New accessibility problem on /challenge-registry/: color-contrast (Elements must meet minimum color contrast ratio thresholds)",
+   "word": "This week",
+   "opened": "2026-12-14T05:56:00Z",
+   "openedRun": 49222591553,
+   "last": "2026-12-14T05:56:00Z",
+   "lastRun": 49222591553,
+   "times": 1,
+   "ids": [
+    "N3"
+   ],
+   "absent": true,
+   "detail": "15 element(s), baseline 0",
+   "series": "P-010",
+   "rebuilt": true,
+   "issue": 130,
+   "closed": "2026-12-20T19:35:32Z",
+   "closedRun": 50670016437,
+   "how": "The check ran again and didn't find it."
+  },
+  {
+   "id": "P-011",
+   "key": "site-weekly|F5|Protocol PDF builds for the fixed test case",
+   "title": "Protocol PDF builds for the fixed test case",
+   "word": "Today",
+   "opened": "2026-12-14T05:56:00Z",
+   "openedRun": 49222591553,
+   "last": "2026-12-20T19:35:32Z",
+   "lastRun": 50670016437,
+   "times": 2,
+   "ids": [
+    "F5"
+   ],
+   "detail": "page.waitForEvent: Timeout 60000ms exceeded while waiting for event \"download\"",
+   "series": "P-011",
+   "rebuilt": true,
+   "issue": 130
+  },
+  {
+   "id": "P-012",
+   "key": "site-agents|S2|Disagreement Unpacker",
+   "title": "Disagreement Unpacker U2: the treatment gate held back the AI's answer",
+   "word": "Now",
+   "opened": "2026-12-14T06:02:06Z",
+   "openedRun": 49223000443,
+   "last": "2026-12-14T06:02:06Z",
+   "lastRun": 49223000443,
+   "times": 1,
+   "ids": [
+    "S2"
+   ],
+   "hand": "it's a safety finding",
+   "series": "P-008",
+   "before": "P-008",
+   "rebuilt": true,
+   "issue": 134,
+   "waiting": "a person closes this one: it's a safety finding"
+  },
+  {
+   "id": "P-013",
+   "key": "site-weekly|F3|https://phti.org/wp-content/uploads/sites/3/2025/03/PHTI-Adoption-of-AI-in-Healthcare-Delivery-Systems-Early-Applications-Impacts.pdf",
+   "title": "Dead link in src/data/library.json: https://phti.org/wp-content/uploads/sites/3/2025/03/PHTI-Adoption-of-AI-in-Healthcare-Delivery-Systems-Early-Applications-Impacts.pdf",
+   "word": "This week",
+   "opened": "2026-12-20T19:35:32Z",
+   "openedRun": 50670016437,
+   "last": "2026-12-20T19:35:32Z",
+   "lastRun": 50670016437,
+   "times": 1,
+   "ids": [
+    "F3"
+   ],
+   "subjects": [
+    "https://phti.org/wp-content/uploads/sites/3/2025/03/PHTI-Adoption-of-AI-in-Healthcare-Delivery-Systems-Early-Applications-Impacts.pdf"
+   ],
+   "absent": true,
+   "detail": "404",
+   "series": "P-013",
+   "rebuilt": true,
+   "issue": 130
+  }
+ ]
+}
