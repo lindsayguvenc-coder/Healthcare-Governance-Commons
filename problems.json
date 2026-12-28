@@ -245,6 +245,10 @@
   "site-agents-52163762989": {
    "kind": "site-agents",
    "made": "2026-12-27T20:09:44Z"
+  },
+  "site-health-52411956957": {
+   "kind": "site-health",
+   "made": "2026-12-28T23:52:28Z"
   }
  },
  "compared": {
@@ -758,6 +762,14 @@
    "made": "2026-12-27T20:09:44Z",
    "kind": "site-agents",
    "run": 52163762989,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-health-52411956957": {
+   "made": "2026-12-28T23:52:28Z",
+   "kind": "site-health",
+   "run": 52411956957,
    "old": "clear",
    "records": [],
    "match": true
