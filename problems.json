@@ -265,6 +265,10 @@
   "site-health-53201811300": {
    "kind": "site-health",
    "made": "2027-01-01T21:24:12Z"
+  },
+  "site-agents-53205071929": {
+   "kind": "site-agents",
+   "made": "2027-01-01T21:55:07Z"
   }
  },
  "compared": {
@@ -818,6 +822,14 @@
    "made": "2027-01-01T21:24:12Z",
    "kind": "site-health",
    "run": 53201811300,
+   "old": "clear",
+   "records": [],
+   "match": true
+  },
+  "site-agents-53205071929": {
+   "made": "2027-01-01T21:55:07Z",
+   "kind": "site-agents",
+   "run": 53205071929,
    "old": "clear",
    "records": [],
    "match": true
