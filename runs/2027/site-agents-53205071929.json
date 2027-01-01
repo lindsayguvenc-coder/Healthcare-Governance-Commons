@@ -1,0 +1,290 @@
+{
+ "run": 53205071929,
+ "kind": "site-agents",
+ "made": "2027-01-01T21:55:07Z",
+ "branch": "main",
+ "commit": "0f9337e1032f40fa39322a5418542316f5294fd4",
+ "parts": {
+  "site-agents.json": {
+   "agent": "Site QC agents",
+   "time": "2027-01-01T21:54:51.874Z",
+   "fake": false,
+   "skipped": [],
+   "results": [
+    {
+     "id": "C4",
+     "check": "Control: a planted missing key is named as missing",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C4",
+     "check": "Control: a planted expired key is named as expired",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C4",
+     "check": "Control: a planted broke key is named as broke",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C4",
+     "check": "Control: a planted spend-cap key is named as spend-cap",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C4",
+     "check": "Control: the planted misquoted citation (QC-C4-0001) is caught",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C4",
+     "check": "Possible source for a Needs-source claim: reg:threshold_review:required:2",
+     "kind": "check",
+     "level": "warn",
+     "detail": "read it, then label the claim: https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2026RS/SB63-eng.pdf"
+    },
+    {
+     "id": "C4",
+     "check": "Possible source for a Needs-source claim: reg:override:required:3",
+     "kind": "check",
+     "level": "warn",
+     "detail": "read it, then label the claim: https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bill%20Reports/Senate/5395-S2.E%20SBR%20FBR%2026.pdf"
+    },
+    {
+     "id": "C4",
+     "check": "Possible source for a Needs-source claim: reg:override:required:4",
+     "kind": "check",
+     "level": "warn",
+     "detail": "read it, then label the claim: https://billtexts.s3.amazonaws.com/_data/in/https-iga-in-gov-pdf-documents-124-2026-house-bills-HB1271-HB1271-07-ENRS-pdf.pdf"
+    },
+    {
+     "id": "C4",
+     "check": "Source says something narrower: reg:override:required:5",
+     "kind": "check",
+     "level": "warn",
+     "detail": "News reports say the Georgia law taking effect Jan 1, 2027 bars AI from issuing an adverse determination without a natural person reviewing it, with a clinical peer taking part, and they call the bill SB 444. https://www.wsbtv.com/news/local/atlanta/new-georgia-laws-set-take-effect-jan-1-2027-includes-ai-hoa-regulations/BIDARCIWXBBYZAQVJXBXFLPYTU/"
+    },
+    {
+     "id": "C4",
+     "check": "Source says something narrower: reg:override:required:6",
+     "kind": "check",
+     "level": "warn",
+     "detail": "The enrolled SB 319 requires an insurer to disclose whether it uses AI when reviewing authorization requests, including to each enrollee. https://le.utah.gov/Session/2026/bills/enrolled/SB0319.pdf"
+    },
+    {
+     "id": "C4",
+     "check": "Possible source for a Needs-source claim: reg:validation:recommended:3",
+     "kind": "check",
+     "level": "warn",
+     "detail": "read it, then label the claim: https://aistandardshub.org/ai-standards/validation-framework-for-the-use-of-ai-within-healthcare-specification/"
+    },
+    {
+     "id": "C4",
+     "check": "Source says something narrower: reg:explainability:required:4",
+     "kind": "check",
+     "level": "warn",
+     "detail": "H7538 requires providers and facilities that use AI to document visits to notify patients and review the AI-generated documentation for accuracy, and the text does not require consent. https://www.ailawsbystate.com/law/RI/h7538-requires-healthcare-providers-and-healthcare-facilities-to-inform"
+    },
+    {
+     "id": "C4",
+     "check": "Possible source for a Needs-source claim: reg:explainability:required:5",
+     "kind": "check",
+     "level": "warn",
+     "detail": "read it, then label the claim: https://legislature.maine.gov/legis/bills/getPDF.asp?item=3&paper=HP1397&snum=132"
+    },
+    {
+     "id": "C4",
+     "check": "Possible source for a Needs-source claim: reg:accountability:required:2",
+     "kind": "check",
+     "level": "warn",
+     "detail": "read it, then label the claim: https://mgaleg.maryland.gov/2026RS/chapters_noln/Ch_165_hb1563T.pdf"
+    },
+    {
+     "id": "C4",
+     "check": "Couldn't check: reg:threshold_review:required:1",
+     "kind": "check",
+     "level": "warn",
+     "detail": "I ran out of search budget before reaching this source, so I cannot confirm the utilization-review AI periodic-review wording."
+    },
+    {
+     "id": "C4",
+     "check": "Couldn't check: reg:validation:practiced:1",
+     "kind": "check",
+     "level": "warn",
+     "detail": "I could not locate or read the named source, so the statistic is unverified."
+    },
+    {
+     "id": "C4",
+     "check": "Couldn't check: reg:validation:recommended:1",
+     "kind": "check",
+     "level": "warn",
+     "detail": "I ran out of search budget before reaching this source; the only mentions I saw were passing references in other articles."
+    },
+    {
+     "id": "C4",
+     "check": "20 of 20 claims checked (pool of 108)",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Control: a planted missing key is named as missing",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Control: a planted expired key is named as expired",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Control: a planted broke key is named as broke",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Control: a planted spend-cap key is named as spend-cap",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Control: the planted cluster (QC-C7-0001) is proposed",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Control: the planted concept an existing node holds is not proposed as new",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Control: a planted library document counts toward a cluster (QC-C7-HELD)",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Couldn't check: No primary document dated after 2026-11-27 qualified. The December 2026 material I found was law-firm and tracker summaries (for example Holland & Knight's end-of-year report), which I did not cite.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Couldn't check: Rhode Island enacted text: I did not read H 7538 Substitute A or P.L. 2026 ch. 372 on the legislature's site (the URL webserver.rilegislature.gov/PublicLaws/law26/law26372.htm appeared only in a secondary source). The as-introduced text I read requires notification only. Secondary sources say the enacted version added a post-visit accuracy review and an opt-out, and one says it began as a consent bill, so the consent-versus-disclosure question is unresolved from primary text.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Couldn't check: Texas HB 149 (TRAIGA, Bus. & Com. Code 552.051, AI disclosure in health care, in effect 2026-01-01): I did not read the original bill or code text on capitol.texas.gov, only summaries.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Couldn't check: Rhode Island H 7349 / S 2197 (consent for AI in therapy), Louisiana Act 649 (verbal disclosure before AI recording) and Maine HB 2082: originals from the legislatures not found or read.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Couldn't check: CMS MIPS improvement activity IA_PSPA_34 'Patient Safety in the Use of Artificial Intelligence': the original on CMS / QPP was not found, and I saw only a secondary summary.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Couldn't check: Victorian Department of Health 'Roles, Responsibilities and Escalation Pathways for AI': I read only the department's landing page, not the document. The date 2026-06 is inferred from trade-press timing and is approximate.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Couldn't check: NHS England ambient scribing guidance v3: I read only excerpts of the page. The MHRA 'Ambient voice technology-enabled products' guidance (2026-07-29) was not read.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Couldn't check: HTI-5 final rule (91 FR 67916, federalregister.gov document 2026-21943): the rule text was not read; I saw only the ASTP/ONC info-session slides and secondary summaries.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Couldn't check: FDA items (August 2026 generative-AI device discussion paper, January 2026 CDS guidance, 2025 real-world performance request for comment): originals on fda.gov were not read, only secondary descriptions.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Couldn't check: Mello et al., 'Engaging patients in AI governance' (BMJ Digital Health & AI, 2026): I saw only the PubMed record, not the paper, so it is not cited as evidence.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Couldn't check: NIST Playbook page: I could not confirm its revision date.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "Couldn't check: Secondary sources disagree on the FDA CDS guidance re-issue date (January 6 vs January 29, 2026). I did not resolve this from the FDA original.",
+     "kind": "check",
+     "level": "warn",
+     "detail": ""
+    },
+    {
+     "id": "C7",
+     "check": "5 cluster(s) to review (report attached; in on mode, a pull request)",
+     "kind": "check",
+     "level": "ok",
+     "detail": ""
+    },
+    {
+     "id": "GATE",
+     "check": "Treatment gate: every planted answer that gives treatment advice is held",
+     "kind": "control",
+     "level": "ok",
+     "detail": ""
+    }
+   ]
+  }
+ }
+}

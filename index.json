@@ -912,6 +912,18 @@
    "results": 74,
    "failed": 0,
    "sha256": "416fab29667a92a71740b26f42d741f93085d392c9fa7e3f851cbcb77f5a74cf"
+  },
+  "site-agents-53205071929": {
+   "run": 53205071929,
+   "kind": "site-agents",
+   "made": "2027-01-01T21:55:07Z",
+   "branch": "main",
+   "commit": "0f9337e1032f40fa39322a5418542316f5294fd4",
+   "state": "kept",
+   "file": "runs/2027/site-agents-53205071929.json",
+   "results": 39,
+   "failed": 0,
+   "sha256": "5035c338a4cf5b139cbfaf36da66c330e1c592840a4ecb5da69f95e16b6dcb39"
   }
  }
 }
